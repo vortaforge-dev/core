@@ -86,7 +86,7 @@ With the switch off, `packs/` must be empty and new datapack content is refused
 
 ### Earlier decision (2026-11-05)
 
-The datapack programme was retired on 2026-11-05 and the packs were archived. The
+The datapack programme was archived on 2026-11-05 and the packs moved to `archived/`. The
 reasons recorded at that time (no type safety, no security model, no debugging, no
 warnings, and problems for players without a client mod) are kept in
 [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md). The 2026-11-29 restore is a maintainer decision

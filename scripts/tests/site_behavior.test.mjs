@@ -98,4 +98,4 @@ await s.startDownload(modAsset, btn, status);
 assert.equal(fetches, 1);
 assert.match(status.textContent, /404/);
 assert.equal(document.body.children.length, 0, '404 must not start a download');
-console.log('Website retirement, mod list and 404 checks passed.');
+console.log('Website datapack notice, mod list and 404 checks passed.');

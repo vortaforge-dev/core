@@ -42,7 +42,7 @@ own `README.md` for the order):
 ```bash
 git clone https://github.com/vortaforge/core.git
 cd core
-git checkout -b datapacks-retired        # never apply straight to main
+git checkout -b archive-replay        # never apply straight to main
 git am archived/patches/*.patch          # preserves commit messages
 
 # or, to try a single patch first:

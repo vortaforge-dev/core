@@ -36,8 +36,8 @@ Completeness rules
   * Every directory under archived/packs/ and every project directory under
     archived/tools/ has exactly one registry entry pointing at it, and every
     registry path under archived/ exists (bijection).
-  * packs/ must be empty (or absent) apart from its own README.md/.gitkeep:
-    the datapack programme is retired.
+  * packs/ must be empty (or absent) apart from its own README.md/.gitkeep while
+    datapacks.disabled.json is enabled=false; with the switch on it may hold live packs.
   * packs/merge-manifest.json must not exist live; if it does, its "include"
     list must be empty.
   * A live scripts/ or examples/ datapack tool path must not exist
@@ -231,7 +231,7 @@ def main(argv: list[str]) -> int:
                 # under packs/.
                 if not (ROOT / "packs" / succ).exists():
                     warn(f"{tag}: successor '{succ}' is not a live pack under packs/ "
-                         f"(expected while the datapack programme is retired)")
+                         f"(the successor is not live yet)")
             else:
                 # Anything else names a real path (a script, a mod directory).
                 # A successor that does not exist is a dangling pointer: the

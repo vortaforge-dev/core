@@ -9,10 +9,11 @@ instruction files, without requiring an automated AI agent.
 
 ## Project and provenance
 
-**Datapacks are retired (2026-11-05).** This monorepo now ships Fabric mods
-only; every datapack, datapack generator, linter and test harness is archived
-and disarmed in `archived/archive.json` and blocked by
-`scripts/repo/datapack_guard.py`. See `docs/ARCHIVAL.md`. The historical
+**Datapacks are live again (restored 2026-11-29).** This monorepo ships Fabric mods
+and the datapacks under `packs/` while `datapacks.disabled.json` is enabled. The
+datapack generators, linters and test harnesses archived on 2026-11-05 stay in
+`archived/archive.json`, disarmed. `scripts/repo/datapack_guard.py` checks changes
+in `pre-commit` and `pre-push`. See `docs/ARCHIVAL.md`. The historical
 `archived/packs/macroEngine-Datapack-v26.3/THIRD_PARTY_LICENSES.md` is kept
 intact for reference.
 
@@ -94,7 +95,7 @@ current deployment: verify each pack's metadata and deployment separately.
 | Path | Contents |
 |---|---|
 | `mods/` | Fabric mods, each with its own Gradle subproject and version pins. |
-| `packs/` | **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here. |
+| `packs/` | Live datapacks (`vortex/`, `vf-macro-backport/`), restored 2026-11-29 while the switch is enabled. |
 | `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge/.github`). |
 | `scripts/git/hooks/` | `pre-commit` / `pre-push` guard hooks (`git config core.hooksPath scripts/git/hooks`). |
 | `datapacks.disabled.json` | The datapack kill switch (`"enabled": false`). |

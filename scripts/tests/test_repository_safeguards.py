@@ -623,7 +623,7 @@ class SiteDataSnapshot(unittest.TestCase):
     def test_builder_emits_no_pack_fields(self):
         for legacy in ('"packs":', '"release":', '"noRelease":', "downloadUrl"):
             self.assertNotIn(legacy, self.builder, f"{legacy} is datapack-era output")
-        self.assertIn('"datapacksRetired": True', self.builder)
+        self.assertIn('"datapacksRestored": True', self.builder)
 
     def test_builder_has_no_dead_pack_helpers(self):
         for gone in ("packs_from_assets", "pretty_name", "HISTORICAL_PACK_ASSETS",

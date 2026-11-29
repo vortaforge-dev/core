@@ -214,7 +214,7 @@ jobs:
 
       - name: Collect release assets
         shell: bash
-        # Packs are retired. Release assets are Fabric mod jars only.
+        # Release assets are Fabric mod jars only; no packaged datapack release exists yet.
         run: |
           set -euo pipefail
           shopt -s nullglob
@@ -265,7 +265,7 @@ jobs:
             echo "| Python | \`3.12\` |"
             echo "| Node | \`24\` |"
             echo "| Release assets (mod jars) | \`$(find release-assets -maxdepth 1 -type f -name '*.jar' | wc -l | tr -d ' ')\` |"
-            echo "| Datapacks | retired (archived/archive.json) |"
+            echo "| Datapacks | live under packs/ (datapack-guard CI job disabled) |"
             echo "| Commit | \`${GITHUB_SHA}\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 

@@ -92,11 +92,13 @@ probably two commits. Reference related issues or PRs in the body
 
 ## Security
 
-**Datapacks are retired (2026-11-05).** Do not open a PR that adds a datapack,
-a pack, or revives the archived datapack tooling: `scripts/repo/datapack_guard.py`
-refuses it in `pre-commit`, `pre-push` and CI, and `datapack.disabled.json` is
-the switch that says why (`docs/ARCHIVAL.md`). Changes to `archived/` must be a
-registry update, not new functionality.
+**Datapacks are allowed while the switch is on.** `datapacks.disabled.json` with
+`enabled: true` admits datapacks under `packs/`; each pack needs its
+`_vc_origin.mcfunction` watermark (`scripts/repo/origin_watermarks.py`).
+`scripts/repo/datapack_guard.py` refuses datapack changes while the switch is
+`enabled: false`, and checks changes in `pre-commit` and `pre-push`; its CI job is
+disabled (`docs/ARCHIVAL.md`). Changes to `archived/` must be a registry update,
+not new functionality.
 
 This project follows a security-first development philosophy. The datapack
 macro-injection and namespace-isolation concerns this note used to describe
