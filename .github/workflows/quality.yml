@@ -146,10 +146,6 @@ jobs:
           set -euo pipefail
           python3 scripts/repo/check_archive.py --strict
           python3 scripts/repo/datapacks_disable.py verify
-          # Every archived pack must tell the player it is archived. This fails if
-          # a pack that has a load path loses its warning, or if a new archived
-          # pack is added without one.
-          python3 scripts/repo/pack_warning.py --check
 
       - name: Upload guard report
         if: always()

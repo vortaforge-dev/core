@@ -487,18 +487,21 @@ class Wiring(unittest.TestCase):
                     f"quality.yml job '{job_id}' requests {sorted(widened_caller)}, which the "
                     "caller build.yml does not grant - GitHub fails with startup_failure")
 
-    def test_ci_runs_the_guard_before_verification(self):
+    def test_ci_guard_job_is_disabled_and_gate_does_not_wait_for_it(self):
+        # Maintainer request (2026-11-29): the Datapack guard job is disabled.
+        # The job is kept in the file so it can be re-enabled by removing one
+        # line; the gate must then not depend on it.
         quality = self.read(".github", "workflows", "quality.yml")
         self.assertIn("datapack-guard:", quality)
-        self.assertIn("scripts/repo/datapack_guard.py", quality)
-        self.assertIn("needs: [datapack-guard, verify]", quality)
+        self.assertIn("if: ${{ false }}", quality)
+        self.assertIn("needs: [verify]", quality)
+        self.assertNotIn("needs: [datapack-guard, verify]", quality)
         # guigenmc was archived with the datapack programme; it must not come back.
         self.assertNotIn("guigenmc-package", quality)
         self.assertNotIn("gui_generator", quality)
-        # The guard job must appear before the verify job in the file, so a
-        # reader sees it first and the gate wiring is obvious.
-        self.assertLess(quality.index("datapack-guard:"), quality.index("\n  verify:"))
         self.assertIn("scripts/repo/datapacks_disable.py verify", quality)
+        # The disabled job must not call tools that no longer exist.
+        self.assertNotIn("pack_warning.py", quality)
 
     def test_gradle_no_longer_wires_datapack_specific_tasks(self):
         # 2026-11-29: guardArchives and checkDatapackSwitch were removed from Gradle
