@@ -109,7 +109,8 @@ In brief:
 
 ```bash
 ./gradlew verifyProject                  # guard + kill switch + archive registry + tests
-./gradlew checkDatapackSwitch checkArchive
+./gradlew checkArchive
+python3 scripts/repo/datapacks_disable.py verify
 ./gradlew packageProject
 ./gradlew ci
 ./gradlew buildAll
