@@ -16,12 +16,13 @@
 //   lintDatapacks                   archived/tools/lint_datapacks.sh
 //   testDpgen                       archived/tools/dpgen (npm test)
 //   checkPacks                      archived/build/check-packs.gradle
-//   checkOriginWatermarks           archived/build/origin-watermark-helpers.gradle
 //   zipPacks / mergeDatapacks       archived/build/zip-packs.gradle, merge-datapacks.gradle
 //
 // Datapack-specific tasks (guardArchives, checkDatapackSwitch) were removed when
 // datapacks were restored to packs/. The guard and switch still run as Python in CI
 // (job datapack-guard) and in the pre-commit/pre-push hooks.
+// checkOriginWatermarks was restored (2026-11-29) and is part of verifyProject:
+// it runs scripts/repo/origin_watermarks.py --check over packs/ and archived/packs/.
 //
 // Apply this script from the root build.gradle only.
 // =============================================================================
@@ -69,10 +70,19 @@ tasks.register('testRepository', Exec) {
     markSuccess(delegate, marker('repository-tests'))
 }
 
+tasks.register('checkOriginWatermarks', Exec) {
+    group = 'verification'
+    description = 'Verifies the _vc_origin.mcfunction provenance watermarks in packs/ and archived/packs/ (scripts/repo/origin_watermarks.py --check). Read-only.'
+    workingDir repositoryRoot
+    commandLine pythonExecutable, 'scripts/repo/origin_watermarks.py', '--check'
+    configureRepositoryInput(delegate)
+    markSuccess(delegate, marker('origin-watermarks'))
+}
+
 tasks.register('verifyProject') {
     group = 'verification'
-    description = 'Runs repository verification: archive registry, repository tests, mod checks. Never starts a Minecraft server.'
-    dependsOn 'checkArchive', 'testRepository', 'verifyMod'
+    description = 'Runs repository verification: archive registry, provenance watermarks, repository tests, mod checks. Never starts a Minecraft server.'
+    dependsOn 'checkArchive', 'checkOriginWatermarks', 'testRepository', 'verifyMod'
 }
 
 // -----------------------------------------------------------------------------
