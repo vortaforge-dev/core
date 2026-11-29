@@ -28,6 +28,8 @@ permissions:
 jobs:
   datapack-guard:
     name: Datapack guard (new datapacks, blocklist, kill switch)
+    # DISABLED (2026-11-29, maintainer request). Remove this line to re-enable.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -296,7 +298,8 @@ jobs:
 
   gate:
     name: Quality gate
-    needs: [datapack-guard, verify]
+    # datapack-guard is disabled; the gate no longer waits for it.
+    needs: [verify]
     if: always()
     runs-on: ubuntu-latest
     outputs:
@@ -310,7 +313,6 @@ jobs:
         id: gate
         shell: bash
         env:
-          GUARD: ${{ needs.datapack-guard.result }}
           VERIFY: ${{ needs.verify.result }}
         run: |
           set -euo pipefail
@@ -319,11 +321,11 @@ jobs:
             echo
             echo "| Job | Result |"
             echo "|---|---|"
-            echo "| Datapack guard | \`$GUARD\` |"
+            echo "| Datapack guard | disabled |"
             echo "| Verify, test and package | \`$VERIFY\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [ "$GUARD" = success ] && [ "$VERIFY" = success ]; then
+          if [ "$VERIFY" = success ]; then
             echo "verified=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
