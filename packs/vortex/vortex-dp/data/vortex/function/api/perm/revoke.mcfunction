@@ -1,7 +1,7 @@
 # vortex:api/perm/revoke [MACRO]
 execute if data storage vortex:engine modules{perm:0b} run return 0
 execute if entity @s unless entity @s[tag=vortex.admin] run playsound vortex:perm.denied master @s ~ ~ ~ 1 1
-execute if entity @s unless entity @s[tag=vortex.admin] run return run tellraw @s ["",{"text":"\uE000","color":"#00AAAA"},{"text":" ","color":"#00AAAA"},{"text":"✘ ","color":"red"},{"translate":"vortex.msg.permission_denied","color":"red"}]
+execute if entity @s unless entity @s[tag=vortex.admin] run return run tellraw @s ["",{"text":"\u00BB","color":"#00AAAA"},{"text":" ","color":"#00AAAA"},{"text":"✘ ","color":"red"},{"translate":"vortex.msg.permission_denied","color":"red"}]
 
 $data remove storage vortex:engine permissions.$(player).$(perm)
 
