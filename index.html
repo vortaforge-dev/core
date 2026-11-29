@@ -529,7 +529,7 @@
     </div>
 
     <h2 id="packs-heading">Datapacks &amp; resource packs</h2>
-    <div class="banner-box visible" id="datapacks-retired" role="status"
+    <div class="banner-box visible" id="datapacks-restored" role="status"
          style="background: rgba(210, 153, 34, 0.12); border: 1px solid var(--warning); margin-bottom: 16px;">
       <strong style="color: var(--warning);">The datapack programme is restored (2026-11-29).</strong>
       <div class="detail">
@@ -632,7 +632,7 @@
   //     (inv_gui was also claimed in README.md's history - see that file)
   //   - both macroEngine entries and the directories are v26.3, so
   //     the zip names never matched what zipPacks produces
-  // Datapacks are retired (2026-11-05): there is no pack list any more, live
+  // Datapacks are live in packs/ (restored 2026-11-29); no packaged release yet, so there is no pack list to download. Live
   // or fallback. archived/archive.json is the only record; it is not rendered
   // here because nothing in it is downloadable.
   // (no pack list)
@@ -1156,8 +1156,8 @@
     let rateLimited = null;
     const cache = readCache();
 
-    setProgress(20, "Checking mod sources…", "datapacks retired, nothing to fetch");
-    // Datapacks are retired (2026-11-05). There is no release to fetch and no
+    setProgress(20, "Checking mod sources…", "datapacks live in packs/, nothing packaged to fetch");
+    // Datapacks are live in packs/ (restored 2026-11-29). There is no packaged release to fetch and no
     // pack list to populate: the cards are gone from the page, `packs` stays
     // empty, and `noReleasesYet` stays false so the status line reports
     // "datapacks retired" rather than blaming a missing release. The
@@ -1165,7 +1165,7 @@
     // dead `if (false)` wrapper around them were all removed with it - a
     // disabled fetch is still a fetch waiting to be re-enabled by accident.
     packs = [];
-    packsSource = "retired";
+    packsSource = "not packaged";
 
     if (myGeneration !== loadGeneration) return;
     setProgress(55, "Fetching mods directory…", "GET /contents/mods");
@@ -1210,7 +1210,7 @@
       usedCache = true;
     }
 
-    // Datapacks are retired: there is no pack list to fall back to.
+    // No packaged datapack release exists yet: there is no pack list to fall back to.
     if (!packs) packs = [];
     if (!mods) mods = FALLBACK_MODS.slice();
 
@@ -1415,7 +1415,7 @@
     hideLoading();
     currentPacksRaw = [];
     currentModsRaw = FALLBACK_MODS.slice();
-    currentPacksLabel = "retired";
+    currentPacksLabel = "not packaged";
     currentModsLabel = "offline list";
     el.releaseMetaLine.style.display = "none";
     displayPacks();
@@ -1447,7 +1447,7 @@
     hideLoading();
     currentPacksRaw = [];
     currentModsRaw = FALLBACK_MODS.slice();
-    currentPacksLabel = "retired";
+    currentPacksLabel = "not packaged";
     currentModsLabel = "offline list";
     el.releaseMetaLine.style.display = "none";
     displayPacks();

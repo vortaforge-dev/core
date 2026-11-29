@@ -184,12 +184,17 @@ class GuardRules(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_reviving_retired_tooling_is_blocked(self):
-        for path in ("scripts/dpgen/builder.js", "scripts/ward_ci.sh",
-                     "mods/datapack-blocker/build.gradle", ".github/workflows/ward.yml"):
+        for path in ("scripts/ward_ci.sh", ".github/workflows/ward.yml"):
             with self.subTest(path=path):
                 result = guard_with_changes(f"A\t{path}\n")
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("retired-tooling", result.stdout)
+
+    def test_datapack_tooling_is_not_blocked_while_the_switch_is_on(self):
+        # Datapack tooling was archived with the programme; with the switch on it is
+        # no longer a prohibited path (only Ward stays blocked).
+        result = guard_with_changes("A\tscripts/dpgen/builder.js\n")
+        self.assertNotIn("retired-tooling", result.stdout)
 
     def test_merge_manifest_cannot_reappear(self):
         result = guard_with_changes("A\tpacks/merge-manifest.json\n")

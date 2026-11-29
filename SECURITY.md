@@ -35,7 +35,7 @@ This repo consolidates multiple projects with different security postures:
 | Area | Status |
 |---|---|
 | `mods/` | Fabric mods. Compiled, type-safe. |
-| `packs/` | **Empty since 2026-11-05.** The datapack programme was retired; every pack is audited, disarmed and frozen under `archived/packs/` (`archived/archive.json`). New datapack content is refused by `scripts/repo/datapack_guard.py`. |
+| `packs/` | **Live datapacks** `vortex/` and `vf-macro-backport/`, restored 2026-11-29 while `datapacks.disabled.json` is enabled. Archived packs stay frozen under `archived/packs/` (`archived/archive.json`). `scripts/repo/datapack_guard.py` checks changes here in `pre-commit` and `pre-push`; its CI job is disabled. |
 | `scripts/` | Helper tooling. Treat as lower trust; review before running. |
 | `examples/` | Templates and sample code. Not intended for production use. |
 | `archived/` | **Every** retired project, kept for reference only — never deploy without review. Tracked in `archived/archive.json` (schema v2, every entry `"disarmed": true`); see `archived/README.md` and `docs/ARCHIVAL.md`. Nothing here is built, linted, tested or executed. |
@@ -44,7 +44,7 @@ This repo consolidates multiple projects with different security postures:
 Datapacks and Fabric mods carry different security postures by nature; where
 practical, security-sensitive logic belongs in a Fabric mod (compiled and
 type-safe) rather than a datapack. That difference is one of the documented
-reasons the datapack programme was retired: a datapack has no type system and
+reasons the datapack programme was archived on 2026-11-05: a datapack has no type system and
 no enforced permission boundary, so stored-string command execution has to be
 gated by hand in every pack. Projects that have stopped receiving updates are
 frozen and marked archived rather than left in an inconsistent,

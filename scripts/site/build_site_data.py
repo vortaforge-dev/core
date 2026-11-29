@@ -155,7 +155,8 @@ def build(out: str, repository: str, token: str | None) -> int:
     if not mods:
         fail("mods/ contained no mod directories; refusing to publish an empty list")
 
-    # Datapacks are retired (2026-11-05). The page no longer requests any
+    # Datapacks are live in packs/ (restored 2026-11-29), but no packaged release
+    # exists yet. The page no longer requests any
     # release, so the snapshot must not query one either: doing so published
     # pack download URLs into _site/data/, which is exactly the data the
     # retirement removed from the page. The retired packs remain readable in
@@ -164,14 +165,14 @@ def build(out: str, repository: str, token: str | None) -> int:
         "schemaVersion": 1,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "repository": repository,
-        "datapacksRetired": True,
+        "datapacksRestored": True,
         "mods": mods,
     }
     text = json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n"
     write_atomically(out, text)
     print(
         f"build_site_data: wrote {out} "
-        f"({len(mods)} mods; datapacks retired, no pack data emitted)"
+        f"({len(mods)} mods; datapacks live in packs/, no pack download data emitted)"
     )
     return 0
 

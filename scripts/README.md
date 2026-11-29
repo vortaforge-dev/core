@@ -86,10 +86,10 @@ tooling above; the last one, `guigenmc`, was archived on 2026-11-05 because it
 emits datapack output.
 
 `guigenmc` emitted datapack output, so it was a generator all along: its output
-could never be checked into `packs/` (the guard blocks it). It now lives in
+was blocked from `packs/` while the datapack switch is off. It now lives in
 [`archived/tools/gui-generator/`](../archived/tools/gui-generator/) with the
 programme it served, registered in `archived/archive.json`. `archived/tools/dpgen`
-was retired earlier for the same reason.
+was archived earlier for the same reason.
 
 Dependabot watches `archived/tools/gui-generator` for pip updates so the
 archived package does not rot into a vulnerable state while it sits unbuilt;

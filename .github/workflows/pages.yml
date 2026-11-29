@@ -9,8 +9,8 @@
 # GitHub API for the mods/ directory with this workflow's GITHUB_TOKEN and
 # writes data/site-data.json into the artifact.
 #
-# Datapacks are retired, so no release is queried and no pack download data is
-# emitted. index.html does not currently read the snapshot (it calls the API
+# No packaged datapack release exists yet, so no release is queried and no pack
+# download data is emitted. index.html does not currently read the snapshot (it calls the API
 # directly); the file is published as a durable, rate-limit-free record for
 # anything that wants it, and the validation step below refuses to publish it if
 # pack data ever reappears.
@@ -36,7 +36,7 @@ on:
       - .github/workflows/pages.yml
   # Refresh the snapshot after the CI workflow finishes on main. Events created
   # with GITHUB_TOKEN do not start workflows, but workflow_run does. (The
-  # release-publishing job in CI is disabled: datapacks are retired. The
+  # release-publishing job in CI is disabled: no packaged datapack release exists yet. The
   # trigger still keeps the snapshot current after a CI run.)
   workflow_run:
     workflows: [CI]
@@ -94,8 +94,8 @@ jobs:
           data = json.loads(raw)
           if data.get("schemaVersion") != 1 or not data.get("mods"):
               sys.exit("site-data.json failed validation")
-          # Datapacks are retired: the published snapshot must not reintroduce
-          # pack download data that the page itself no longer offers.
+          # No packaged datapack release exists: the published snapshot must not
+          # carry pack download data until one is published.
           if data.get("packs") or data.get("release") or "releases/download" in raw:
               sys.exit("site-data.json still carries datapack download data")
           leaked = [p.name for p in site.rglob("*")

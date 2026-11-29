@@ -63,7 +63,7 @@ datapack part can be redirected to an issue.
 - Packs listed in `archived/archive.json` are frozen and disarmed. Fixes are
   not accepted either: re-enabling anything there is a deliberate, reviewed
   decision with a written reason (`docs/ARCHIVAL.md`).
-- The reasons the programme was retired - no type safety, no security model,
+- The reasons the programme was archived (2026-11-05) - no type safety, no security model,
   no debugging, no warnings, low review score, and real problems for a player
   using a datapack without any client mod - are recorded in
   `archived/README.md`. Read them before proposing a replacement.
