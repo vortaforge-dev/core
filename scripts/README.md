@@ -23,7 +23,7 @@ Grouped by what each script owns, so a reader can tell policy from plumbing:
 
 | Script or test | Role when explicitly run |
 |---|---|
-| [`repo/datapack_guard.py`](repo/datapack_guard.py) | **The gate.** Fail-closed policy: no new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent. Runs in `pre-commit`, `pre-push`, CI (job `datapack-guard`) and Gradle (`guardArchives`). |
+| [`repo/datapack_guard.py`](repo/datapack_guard.py) | **The gate.** Fail-closed policy: no new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent. Runs in `pre-commit`, `pre-push` and CI (job `datapack-guard`). Its switch-dependent rules follow `datapacks.disabled.json`. |
 | [`repo/datapacks_disable.py`](repo/datapacks_disable.py) | The kill-switch CLI: `status`, `disable`, `enable --token ... --reason ...`, `verify`. |
 | [`repo/check_archive.py`](repo/check_archive.py) | Validates `archived/archive.json` (schema v2): shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/`. Stdlib only. |
 | [`tests/`](tests/) | Python regression tests: guard/blocklist/switch behaviour, archive invariants, repository layout, workflow-action pinning, credential patterns, credential-shape scan, the static site's retirement notices, plus offline tests for the archived Ward guard and release builder. |

@@ -184,7 +184,8 @@ def cmd_verify(_args: argparse.Namespace) -> int:
         extras = sorted(p.name for p in packs.iterdir()
                         if p.name not in {"README.md", ".gitkeep"})
         if extras:
-            problems.append(f"packs/ is not empty: {', '.join(extras)}")
+            if not (isinstance(data, dict) and data.get("enabled") is True):
+                problems.append(f"packs/ is not empty: {', '.join(extras)}")
     for live_path in LIVE_DATAPACK_PATHS:
         if (ROOT / live_path).exists():
             problems.append(f"live datapack tooling still exists: {live_path}")

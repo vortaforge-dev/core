@@ -1,9 +1,0 @@
-{
-  "entity": "this",
-  "predicate": {
-    "effects": {
-      "minecraft:bad_omen": {}
-    }
-  },
-  "condition": "minecraft:entity_properties"
-}

@@ -1,9 +1,0 @@
-{
-  "entity": "this",
-  "predicate": {
-    "effects": {
-      "minecraft:weakness": {}
-    }
-  },
-  "condition": "minecraft:entity_properties"
-}

@@ -1,9 +1,0 @@
-{
-  "entity": "this",
-  "predicate": {
-    "effects": {
-      "minecraft:haste": {}
-    }
-  },
-  "condition": "minecraft:entity_properties"
-}

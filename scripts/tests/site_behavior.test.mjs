@@ -48,7 +48,8 @@ const sandbox = {
 vm.runInNewContext(script, sandbox, {filename: 'index.html'});
 const s = sandbox.subject;
 // ---------------------------------------------------------------------------
-// Datapacks are retired (2026-11-05): the page must never offer a pack again.
+// Datapacks were retired on 2026-11-05 and restored on 2026-11-29. Until a packaged
+// release is published, the page must not offer a pack for download.
 // ---------------------------------------------------------------------------
 assert.ok(!('FALLBACK_PACKS' in s), 'the static pack list must be gone');
 
@@ -71,14 +72,14 @@ for (const list of [[], [{name: 'DailyBonus', zip: 'DailyBonus.zip', downloadUrl
   s.renderPacks(list, 'live');
   const nodes = s.el.packsGrid.children;
   assert.equal(nodes.length, 1, 'exactly one notice, never a card');
-  assert.match(nodes[0].textContent, /retired/i);
+  assert.match(nodes[0].textContent, /nothing to download/i);
   assert.ok(!nodes[0].children || nodes[0].children.length === 0, 'no action buttons');
 }
 
-// Retired notice must be present in the markup for no-JS readers too.
-assert.match(html, /datapack programme is retired/i);
+// The restore notice must be present in the markup for no-JS readers too.
+assert.match(html, /datapack programme is restored/i);
 assert.match(html, /core\/tree\/main\/components\/macroengine-modules/);
-assert.match(html, /core\/tree\/main\/archived\/tools\/vortex-source/);
+assert.match(html, /core\/tree\/main\/packs\/vortex/);
 assert.match(html, /generated artifacts are not automatically published/i);
 assert.ok(!html.includes('github.com/vortaforge/vortex'), 'no link to retired standalone Vortex repo');
 assert.ok(!html.includes('github.com/vortaforge/macroengine-modules'), 'no link to standalone modules repo');

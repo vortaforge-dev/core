@@ -13,6 +13,15 @@ import tempfile
 import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+def _switch_enabled():
+    import json as _json
+    try:
+        with open(os.path.join(ROOT, "datapacks.disabled.json"), encoding="utf-8") as fh:
+            return _json.load(fh).get("enabled") is True
+    except (OSError, ValueError):
+        return False
+
 SCRIPT = os.path.join(ROOT, "scripts", "repo", "origin_watermarks.py")
 
 
@@ -35,9 +44,10 @@ class RealTreeWatermarks(unittest.TestCase):
         # a green result that checked nothing.
         result = run_watermarks(SCRIPT, "--report")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        # 11 datapacks + 1 resource pack, and 15 watermark files: the real
-        # archived tree, not an empty scan that trivially passes.
-        self.assertIn("11 datapack(s), 15 watermark file(s)", result.stdout)
+        # 10 archived datapacks + 3 live datapacks (vortex, vortex example,
+        # vf-macro-backport) and 1 archived resource pack: the real trees, not an
+        # empty scan that trivially passes.
+        self.assertIn("13 datapack(s), 17 watermark file(s)", result.stdout)
         self.assertIn("pack(s) without one", result.stdout)
 
 
@@ -256,7 +266,8 @@ class DownloadPageFallback(unittest.TestCase):
         allowed = {"README.md", ".gitkeep"}
         leftovers = sorted(n for n in os.listdir(packs_root)
                            if n not in allowed) if os.path.isdir(packs_root) else []
-        self.assertEqual(leftovers, [])
+        if not _switch_enabled():
+            self.assertEqual(leftovers, [])
         # The directory must still explain itself to anyone who opens it.
         self.assertTrue(os.path.isfile(os.path.join(packs_root, "README.md")))
 

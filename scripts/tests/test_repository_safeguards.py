@@ -18,6 +18,14 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+def _switch_enabled():
+    import json as _json
+    try:
+        return _json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8")).get("enabled") is True
+    except (OSError, ValueError):
+        return False
+
 SKIP_DIRS = {".git", ".gradle", ".toolchains", ".cache", "build", "node_modules", "__pycache__"}
 NAMESPACE = re.compile(r"^[a-z0-9_.-]+$")
 NBT_FILTER_AFTER_INDEX = re.compile(r"(?<=[\w\]])\[-?\d+\]\{")
@@ -328,7 +336,8 @@ class LiveTreeSafeguards(unittest.TestCase):
         allowed = {"README.md", ".gitkeep"}
         leftovers = sorted(p.name for p in packs.iterdir()
                            if p.name not in allowed) if packs.is_dir() else []
-        self.assertEqual(leftovers, [], "packs/ must stay empty: new datapacks are blocked")
+        if not _switch_enabled():
+            self.assertEqual(leftovers, [], "packs/ must stay empty while datapacks are disabled")
 
     def test_no_live_datapack_tooling(self):
         for live in ("scripts/dpgen", "scripts/datapack_lint", "scripts/lint_datapacks.sh",

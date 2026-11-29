@@ -1,9 +1,0 @@
-{
-  "entity": "this",
-  "predicate": {
-    "vehicle": {
-      "type": "minecraft:donkey"
-    }
-  },
-  "condition": "minecraft:entity_properties"
-}
