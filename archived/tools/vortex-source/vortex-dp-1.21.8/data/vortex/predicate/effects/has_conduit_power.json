@@ -1,9 +1,0 @@
-{
-  "entity": "this",
-  "predicate": {
-    "effects": {
-      "minecraft:conduit_power": {}
-    }
-  },
-  "condition": "minecraft:entity_properties"
-}

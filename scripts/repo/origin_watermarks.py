@@ -140,13 +140,21 @@ def watermark_source(pack_dir):
 
 
 def find_pack_dirs():
-    """Directories holding a pack.mcmeta under the pack tree (archived/packs/ by default)."""
+    """Directories holding a pack.mcmeta under BOTH pack trees: live packs/ and archived/packs/.
+
+    Scanning only one tree let a green run check nothing (2026-11-05 regression), so
+    the checker always covers the archived history and the restored live packs.
+    """
     found = []
-    for base, dirs, files in os.walk(os.path.join(ROOT, PACKS_SUBDIR)):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-        if "pack.mcmeta" in files:
-            found.append(base)
-    return sorted(found)
+    for subdir in sorted({PACKS_SUBDIR, "packs", os.path.join("archived", "packs")}):
+        root = os.path.join(ROOT, subdir)
+        if not os.path.isdir(root):
+            continue
+        for base, dirs, files in os.walk(root):
+            dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+            if "pack.mcmeta" in files:
+                found.append(base)
+    return sorted(set(found))
 
 
 def is_resource_pack(pack_dir):

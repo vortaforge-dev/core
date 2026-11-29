@@ -67,7 +67,8 @@ python3 scripts/repo/datapacks_disable.py verify        # 0 problems
 python3 scripts/repo/origin_watermarks.py --check       # 15 watermarks, 11 datapacks
 python3 -m unittest discover -s scripts/tests      # 90 tests
 node scripts/tests/site_behavior.test.mjs
-./gradlew checkDatapackSwitch checkArchive verifyProject
+./gradlew checkArchive verifyProject
+python3 scripts/repo/datapacks_disable.py verify
 ```
 
 Expected end state:
@@ -109,7 +110,7 @@ complete reversal procedure is in [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md).
   moved tree.
 - **Verified:** `check_archive --strict`, `datapacks_disable verify`,
   `origin_watermarks --check`, 90 Python tests, the Node site test, Groovy
-  parsing, and Gradle 9.8.2 (JDK 21) with `guardArchives checkDatapackSwitch
+  parsing, and Gradle 9.8.2 (JDK 21) with `checkArchive
   checkArchive verifyMod testRepository writeProjectInventory` plus
   `printArchiveList`.
 - **Not verified:** a full `./gradlew ci` against a real `mods/` tree (Fabric

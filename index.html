@@ -531,20 +531,20 @@
     <h2 id="packs-heading">Datapacks &amp; resource packs</h2>
     <div class="banner-box visible" id="datapacks-retired" role="status"
          style="background: rgba(210, 153, 34, 0.12); border: 1px solid var(--warning); margin-bottom: 16px;">
-      <strong style="color: var(--warning);">The datapack programme is retired and disabled.</strong>
+      <strong style="color: var(--warning);">The datapack programme is restored (2026-11-29).</strong>
       <div class="detail">
-        Standalone datapack sources and datapack-only tooling are retained in
-        <code>archived/</code> for reference, not offered for installation. The separate
-        macroEngine Modules Fabric build may generate data resources as build inputs;
-        its output is not automatically published here.
+        The live datapacks are in <code>packs/</code>: Vortex (with its example) and VF Macro
+        Backport. No packaged release is published here yet, so there is nothing to download
+        from this page. Older datapack projects stay in <code>archived/</code> for reference.
+        The separate macroEngine Modules Fabric build may generate data resources as build
+        inputs; its output is not automatically published here.
         <br><br>
         <em>Security note:</em> vanilla datapacks cannot launch operating-system
         processes or arbitrarily read files, but commands and data can alter a world.
         Mod or plugin command bridges and software vulnerabilities can introduce
         additional risks. Review third-party content before use.
         <br><br>
-        The experimental staged EOL work is not a validated release and does not
-        automatically affect older installations.
+        EOL lifecycle code has been removed from the datapacks in this repository.
       </div>
     </div>
 
@@ -553,8 +553,9 @@
       <p class="lead" style="font-size: 13px;">
         <a href="https://github.com/vortaforge/core/tree/main/components/macroengine-modules">macroEngine Modules</a>
         is maintained here as a separate Fabric-module build; its generated artifacts are not automatically published.
-        <a href="https://github.com/vortaforge/core/tree/main/archived/tools/vortex-source">Vortex source and historical releases</a>
-        are archived for reference. Datapacks remain retired and are not offered for installation here.
+        <a href="https://github.com/vortaforge/core/tree/main/packs/vortex">Vortex</a> and
+        <a href="https://github.com/vortaforge/core/tree/main/packs/vf-macro-backport">VF Macro Backport</a>
+        are live under <code>packs/</code>. Their packaged releases are not published here yet.
       </p>
     </section>
 
@@ -967,17 +968,17 @@
     }
   }
 
-  // Kept as a function (and out of renderPacks' old body) so the site test can
-  // still call it: rendering a pack list always yields the retired notice,
-  // whatever the API returns. A stale `packs-latest` release must never turn
-  // this page back into a download page.
+  // Kept as a function so the site test can call it. Until a packaged release
+  // is published, rendering a pack list yields the "nothing to download" notice,
+  // whatever the API returns, so a stale `packs-latest` release cannot be
+  // offered for download by accident.
   function renderPacks(packs, sourceLabel) {
     el.packsGrid.classList.remove("skeleton-grid");
     el.packsGrid.innerHTML = "";
     const note = document.createElement("p");
     note.className = "empty-state";
     note.textContent =
-      "Datapacks are retired and disabled; there is nothing to download" +
+      "Datapacks are live in packs/ in the source repository; no packaged release is published yet, so there is nothing to download here" +
       (Array.isArray(packs) && packs.length
         ? " (ignoring " + packs.length + " asset(s) left over in an old release)"
         : "") + ".";
@@ -1008,7 +1009,7 @@
     }
 
     renderPacks(list, currentPacksLabel);
-    el.packsHeading.textContent = "Datapacks & resource packs (retired)";
+    el.packsHeading.textContent = "Datapacks & resource packs";
   }
 
   function displayMods() {

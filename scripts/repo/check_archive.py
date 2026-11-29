@@ -257,9 +257,15 @@ def main(argv: list[str]) -> int:
     if packs_dir.is_dir():
         allowed = {"README.md", ".gitkeep"}
         leftovers = sorted(d.name for d in packs_dir.iterdir() if d.name not in allowed)
-        if leftovers:
-            err(f"packs/ is not empty ({', '.join(leftovers)}); live datapack "
-                f"content must be archived and registered")
+        # packs/ holds live datapacks only while the programme switch is enabled
+        # (datapacks.disabled.json enabled=true). While disabled it must be empty.
+        try:
+            switch_on = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8")).get("enabled") is True
+        except (OSError, ValueError):
+            switch_on = False
+        if leftovers and not switch_on:
+            err(f"packs/ is not empty ({', '.join(leftovers)}) while datapacks are disabled; "
+                f"live datapack content must be archived and registered")
 
     manifest = ROOT / "packs" / "merge-manifest.json"
     if manifest.is_file():

@@ -1,3 +1,8 @@
+> **Status (2026-11-29):** the datapack programme was restored by a maintainer decision.
+> `datapacks.disabled.json` is `"enabled": true` and the live packs are in `packs/`. This
+> document describes the 2026-11-05 retirement and its archive, which is still in force for
+> everything under `archived/`. See the root README, section "Datapacks (restored 2026-11-29)".
+
 # Datapack retirement, kill switch and guard - `docs/ARCHIVAL.md`
 
 > [!IMPORTANT]
@@ -79,7 +84,8 @@ python3 scripts/repo/datapacks_disable.py status
 python3 scripts/repo/datapacks_disable.py verify
 python3 scripts/repo/check_archive.py --strict
 python3 scripts/repo/origin_watermarks.py --check
-./gradlew checkDatapackSwitch checkArchive verifyProject
+./gradlew checkArchive verifyProject
+python3 scripts/repo/datapacks_disable.py verify
 python3 -m unittest discover -s scripts/tests -v
 node scripts/tests/site_behavior.test.mjs
 ```
@@ -144,7 +150,7 @@ project proposal with the review the first one never had.
 |---|---|
 | `datapack_guard ... fail-closed` | The guard could not read an input (missing git ref, broken blocklist). This is a failure, not a skip. |
 | `check_archive: '...' does not exist` | Registry and tree disagree; restore the file or fix the entry. |
-| `checkDatapackSwitch failed` | The switch is not `enabled=false`, or the marker/registry disagree. |
+| `datapacks_disable.py verify` fails | The switch, the marker or the registry disagree. |
 | `pre-push: force-push detected` | Protected branch; add commits instead of rewriting history (`docs/MAINTAINER_GUIDE.md`). |
 | CI `Datapack guard` red | The diff adds datapack content, the account is blocklisted, or an archive rule broke; the artifact `datapack-guard-report` names the rule. |
 | Source tarball, no `.git` | Diff checks are skipped with a warning; registry and blocklist checks still run. |

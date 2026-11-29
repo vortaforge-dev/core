@@ -1,6 +1,0 @@
-{
-  "predicate": {
-    "structures": "#minecraft:village"
-  },
-  "condition": "minecraft:location_check"
-}
