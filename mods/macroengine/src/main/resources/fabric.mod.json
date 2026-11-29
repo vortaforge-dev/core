@@ -8,8 +8,8 @@
     "VortaForge"
   ],
   "contact": {
-    "homepage": "https://vortaforge.github.io/docs/",
-    "sources": "https://github.com/vortaforge/core"
+    "homepage": "https://vortaforge-dev.github.io/docs/",
+    "sources": "https://github.com/vortaforge-dev/core"
   },
   "license": "See LICENSE",
   "environment": "*",

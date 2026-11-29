@@ -21,7 +21,7 @@ Order matters: apply `core` first, then `vortaforge/.github`.
 ## 1. `vortaforge/core`
 
 ```bash
-git clone https://github.com/vortaforge/core.git
+git clone https://github.com/vortaforge-dev/core.git
 cd core
 git checkout -b archive-replay
 git am archived/patches/*.patch        # applied in filename order
@@ -42,7 +42,7 @@ git apply         archived/patches/0001-*.patch
 ## 2. `vortaforge/.github` (after `core`)
 
 ```bash
-git clone https://github.com/vortaforge/.github.git
+git clone https://github.com/vortaforge-dev/.github.git
 cd .github
 git checkout -b datapack-blocklist
 git am /path/to/core/archived/patches-gh/*.patch

@@ -40,7 +40,7 @@ Every change is a `git format-patch` mailbox under `archived/patches/` (see its
 own `README.md` for the order):
 
 ```bash
-git clone https://github.com/vortaforge/core.git
+git clone https://github.com/vortaforge-dev/core.git
 cd core
 git checkout -b archive-replay        # never apply straight to main
 git am archived/patches/*.patch          # preserves commit messages
@@ -56,7 +56,7 @@ git apply         archived/patches/0001-*.patch
 ### 2. `vortaforge/.github` (organisation-wide)
 
 ```bash
-git clone https://github.com/vortaforge/.github.git && cd .github
+git clone https://github.com/vortaforge-dev/.github.git && cd .github
 git checkout -b datapack-blocklist
 git am /path/to/core/archived/patches-gh/*.patch
 ```

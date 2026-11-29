@@ -9,8 +9,8 @@ with the switch off it must be empty (`live-packs-tree`).
 
 | Directory | What it is | Upstream |
 |---|---|---|
-| [`vortex/`](vortex/README.md) | Vortex library pack (`vortex-dp/`) and its example (`examples/vortex-example/`). Full repository copy, `.git` and the nested `.github/` CI removed. | [vortaforge/vortex](https://github.com/vortaforge/vortex) |
-| [`vf-macro-backport/`](vf-macro-backport/README.md) | VF Macro Backport datapack (macro, return and `if_function` API for 1.16-1.20). Full repository copy, `.git` removed. | [vortaforge/vf-macro-backport](https://github.com/vortaforge/vf-macro-backport) |
+| [`vortex/`](vortex/README.md) | Vortex library pack (`vortex-dp/`) and its example (`examples/vortex-example/`). Full repository copy, `.git` and the nested `.github/` CI removed. | [vortaforge/vortex](https://github.com/vortaforge-dev/vortex) |
+| [`vf-macro-backport/`](vf-macro-backport/README.md) | VF Macro Backport datapack (macro, return and `if_function` API for 1.16-1.20). Full repository copy, `.git` removed. | [vortaforge/vf-macro-backport](https://github.com/vortaforge-dev/vf-macro-backport) |
 
 Archived datapacks stay under [`../archived/packs/`](../archived/packs/) and remain
 disarmed in [`../archived/archive.json`](../archived/archive.json).

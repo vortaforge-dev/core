@@ -24,6 +24,6 @@ cannot meet.
 
 **Do not open a public GitHub issue for security vulnerabilities.**
 
-Report vulnerabilities privately via [GitHub's private vulnerability reporting](https://github.com/vortaforge/core/security/advisories/new).
+Report vulnerabilities privately via [GitHub's private vulnerability reporting](https://github.com/vortaforge-dev/core/security/advisories/new).
 
 Declined reports will receive a brief explanation.

@@ -31,7 +31,7 @@ Reusable GitHub Actions are available through the [root action](action.yml) and 
 This opening line is the repository's GitHub description verbatim. Change one,
 change the other:
   curl -X PATCH -H "Authorization: Bearer $TOKEN" \
-    https://api.github.com/repos/vortaforge/core \
+    https://api.github.com/repos/vortaforge-dev/core \
     -d '{"description": "<the new line>"}'
 They had already drifted apart once ("Consolidated monorepo for the
 vortacraftmc ecosystem."), which is circular - the organization *is*
@@ -46,9 +46,9 @@ the live datapacks sit under [`packs/`](packs/README.md):
 
 | Pack | Path | Source |
 |---|---|---|
-| Vortex library pack (`vortex-dp`) | `packs/vortex/vortex-dp/` | [`vortaforge/vortex`](https://github.com/vortaforge/vortex) (full repo copy, `.git` and nested CI removed) |
+| Vortex library pack (`vortex-dp`) | `packs/vortex/vortex-dp/` | [`vortaforge/vortex`](https://github.com/vortaforge-dev/vortex) (full repo copy, `.git` and nested CI removed) |
 | Vortex example | `packs/vortex/examples/vortex-example/` | same |
-| VF Macro Backport | `packs/vf-macro-backport/` | [`vortaforge/vf-macro-backport`](https://github.com/vortaforge/vf-macro-backport) |
+| VF Macro Backport | `packs/vf-macro-backport/` | [`vortaforge/vf-macro-backport`](https://github.com/vortaforge-dev/vf-macro-backport) |
 
 What changed in this restore:
 

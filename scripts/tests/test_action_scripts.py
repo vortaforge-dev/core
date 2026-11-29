@@ -104,7 +104,7 @@ class DownloadAction(unittest.TestCase):
     def test_private_repo_is_rejected(self):
         class Response(io.BytesIO):
             status = 404
-            def geturl(self): return 'https://github.com/vortaforge/core'
+            def geturl(self): return 'https://github.com/vortaforge-dev/core'
             def __enter__(self): return self
             def __exit__(self,*args): self.close()
         with tempfile.TemporaryDirectory() as d, patch.object(dl.urllib.request,'urlopen',return_value=Response(b'')):

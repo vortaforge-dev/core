@@ -109,7 +109,7 @@ jobs:
       SCOPE: ${{ inputs.scope || 'org' }}
       # The script backs up whichever of ORG / ACCOUNT is non-empty, and both
       # when both are. ORG is empty for scope=account, ACCOUNT for scope=org.
-      ORG: ${{ (inputs.scope != 'account' && (vars.BACKUP_ORG || 'vortaforge')) || '' }}
+      ORG: ${{ (inputs.scope != 'account' && (vars.BACKUP_ORG || 'vortaforge-dev')) || '' }}
       ACCOUNT: ${{ ((inputs.scope == 'account' || inputs.scope == 'both') && (inputs.account || vars.BACKUP_ACCOUNT)) || '' }}
       ENCRYPT: ${{ inputs.encrypt || 'gpg' }}
       INCLUDE_GIT: ${{ (inputs.include_git && '1') || '0' }}

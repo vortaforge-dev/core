@@ -41,7 +41,7 @@ INJECTION = [
 LINK = [r"https?://[^\s\"'<>)\]]+", r"\bwww\.[a-z0-9-]+(?:\.[a-z0-9-]+)+"]
 
 KNOWN_HOSTS = {
-    "vortaforge.github.io", "github.com", "raw.githubusercontent.com",
+    "vortaforge-dev.github.io", "github.com", "raw.githubusercontent.com",
     "minecraft.wiki", "minecraft.net",
 }
 
