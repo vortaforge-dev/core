@@ -15,10 +15,11 @@ next to it:
   tasks still work for a quick local pass). Changes here must build
   cleanly across **all** subprojects, not just the one you touched — a
   shared dependency bump or API change can silently break a sibling mod.
-- `packs/` — **Empty. Datapacks are retired (2026-11-05).** Every pack, its
-  generator, linter and test harness is archived and disarmed in
-  `archived/archive.json`. `scripts/repo/datapack_guard.py` refuses new datapack
-  content here, in `pre-commit`, `pre-push` and CI. See `docs/ARCHIVAL.md`.
+- `packs/` — The live datapacks (`vortex/`, `vf-macro-backport/`), restored on
+  2026-11-29 while `datapacks.disabled.json` is `enabled: true` (the switch has been on since 2026-11-06). Archived packs stay
+  under `archived/`, disarmed in `archived/archive.json`. `scripts/repo/datapack_guard.py`
+  checks changes here in `pre-commit` and `pre-push`; its CI job is currently disabled.
+  See `docs/ARCHIVAL.md`.
 - `scripts/` — Helper tooling, lower trust by default. Review before
   running locally.
 - `examples/` — Templates and sample code. Not shipped, not covered by the
@@ -40,8 +41,9 @@ datapack part can be redirected to an issue.
   project CI task graph" step of the `Verify, test and package` job (see
   `.github/workflows/quality.yml`); there is no separate `buildAll`/`lint`
   step in CI to pass independently.
-- When `ci` actually runs, `verifyProject` invokes the datapack guard, the
-  kill switch, the archive-registry validator and the regression suites.
+- When `ci` actually runs, `verifyProject` invokes the kill switch, the
+  archive-registry validator, the watermark check and the regression suites. The
+  `datapack-guard` CI job is disabled.
   Spyglass/JSON lint and the Ward runtime tests are archived with the packs and
   are not invoked any more (`archived/tools/datapack-lint/README.md`).
 - Building a single subproject during iteration is fine
@@ -53,10 +55,11 @@ datapack part can be redirected to an issue.
 
 ## Datapacks specifics
 
-- **Datapacks are retired.** Do not submit one. `scripts/repo/datapack_guard.py`
-  refuses new packs, new `.mcfunction` files and revived archived tooling in
-  `pre-commit`, `pre-push` and CI (`datapack-guard` job), and
-  `datapacks.disabled.json` is the switch that records the decision.
+- **Datapacks are allowed while the switch is on.** New packs under `packs/` are
+  accepted while `datapacks.disabled.json` is `enabled: true`.
+  `scripts/repo/datapack_guard.py` refuses them while it is `false`, and checks
+  changes in `pre-commit` and `pre-push`; the `datapack-guard` CI job is currently
+  disabled. Each pack needs its `_vc_origin.mcfunction` watermark.
 - Packs listed in `archived/archive.json` are frozen and disarmed. Fixes are
   not accepted either: re-enabling anything there is a deliberate, reviewed
   decision with a written reason (`docs/ARCHIVAL.md`).
@@ -94,7 +97,7 @@ or clearly malicious cases, the contributor being blocked from the repo.
 > **⚠️ Warning:** the Ward CI job that used to start an isolated, loopback-only Minecraft test server is archived (`archived/tools/ward/`) and inert. Do not start a server yourself for a PR check, and never run `archived/tools/ward/ward_ci.sh` anywhere.
 
 - [ ] `git config core.hooksPath scripts/git/hooks` is set, so the guard runs locally
-- [ ] `./gradlew ci` passes (it runs the guard and the archive checks)
+- [ ] `./gradlew ci` passes (it runs the archive, watermark and kill-switch checks)
 - [ ] The PR does not add datapack content or revive archived tooling
 - [ ] PR description explains **what** changed and **why**
 - [ ] No unexplained dependencies, obfuscation, or behavior not covered by

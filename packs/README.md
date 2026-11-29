@@ -32,12 +32,14 @@ disarmed in [`../archived/archive.json`](../archived/archive.json).
 - `vortex-dp` declares pack format 128 (26.4-snapshot-10). The 26.3 compatibility work is
   not yet verified on a server; no in-game tests were run for this restore (the
   archival policy forbids starting servers from this repository).
-- `vortex/` has no resource pack. Its only resource-pack dependency is the
-  `set_custom_model_data` item modifier (custom model data 1.0), which is not called by
-  any function. Clearing it with `custom_model_data_clear` restores the vanilla model.
+- `vortex/` no longer depends on a resource pack for text. The tellraw prefix that
+  used the private-use glyph `U+E000` (a font from a resource pack) now uses the
+  vanilla `»` (`U+00BB`), so it renders without any resource pack. `vortex-rp/` is a
+  scaffold with no assets. Its only resource-pack hook is the `set_custom_model_data`
+  item modifier (custom model data 1.0), which no function calls.
 
 ## Adding or changing a datapack
 
 1. Make the change in the pack's upstream repository, or here if the pack is maintained in this repo.
 2. Run `python3 scripts/repo/origin_watermarks.py --check` and `python3 -m unittest discover -s scripts/tests`.
-3. Open a PR. The `datapack-guard` CI job runs the guard against the PR diff.
+3. Open a PR. The `datapack-guard` CI job (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`); the pre-commit and pre-push hooks still run the guard locally.

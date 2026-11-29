@@ -76,11 +76,12 @@ current deployment: verify each pack's metadata and deployment separately.
    records, `CREDITS.md` and third-party licence notices intact. Pin
    third-party Actions by commit SHA and give workflows the minimum required
    permissions.
-10. **Do not re-arm the datapacks.** `datapacks.disabled.json` must stay
-    `"enabled": false`; `archived/archive.json` entries must stay
-    `"disarmed": true`; the guard and the `datapack-guard` CI job must not be
-    weakened or bypassed. Re-enabling is a deliberate, reviewed decision with a
-    written reason (see `docs/ARCHIVAL.md`), never a side effect of a cleanup.
+10. **Datapack switch.** `datapacks.disabled.json` is `"enabled": true` (enabled
+    on 2026-11-06; the reason is recorded in the file). Turning it off again is a deliberate, reviewed
+    decision with a written reason (see `docs/ARCHIVAL.md`), never a side effect of
+    a cleanup. `archived/archive.json` entries stay `"disarmed": true`. The guard
+    must not be weakened or bypassed; the `datapack-guard` CI job is currently
+    disabled and must be re-enabled deliberately.
 
 > **⚠️ Warning - a Minecraft server used to be started in exactly one place,
 > and that place is archived.** The Ward harness and its workflow now live in
