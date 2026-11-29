@@ -54,7 +54,7 @@ assert.ok(!('FALLBACK_PACKS' in s), 'the static pack list must be gone');
 
 // Even a stale packs-latest release with real .zip assets renders no download
 // cards: renderPacks always produces the retired notice.
-const base = 'https://github.com/vortaforge/core/releases/download/packs-latest/';
+const base = 'https://github.com/vortaforge-dev/core/releases/download/packs-latest/';
 
 // The pack-asset shaper is gone, not merely neutered. A function that still
 // accepts release assets is a function that can be re-enabled by deleting one
@@ -80,8 +80,8 @@ assert.match(html, /datapack programme is retired/i);
 assert.match(html, /core\/tree\/main\/components\/macroengine-modules/);
 assert.match(html, /core\/tree\/main\/archived\/tools\/vortex-source/);
 assert.match(html, /generated artifacts are not automatically published/i);
-assert.ok(!html.includes('github.com/vortaforge/vortex'), 'no link to retired standalone Vortex repo');
-assert.ok(!html.includes('github.com/vortaforge/macroengine-modules'), 'no link to standalone modules repo');
+assert.ok(!html.includes('github.com/vortaforge-dev/vortex'), 'no link to retired standalone Vortex repo');
+assert.ok(!html.includes('github.com/vortaforge-dev/macroengine-modules'), 'no link to standalone modules repo');
 
 
 const mods = s.modsFromContents(['afk-manager', 'TEMPLATE-MOD', 'datapack-fixer', 'rtwrapper-mod']

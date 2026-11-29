@@ -12,7 +12,7 @@ pack before it was retired sees exactly nothing.
 This script makes the pack itself say so. On load it emits a chat warning that
 links to
 
-    https://vortaforge.github.io/docs/docs/warnings.html
+    https://vortaforge-dev.github.io/docs/docs/warnings.html
 
 which explains the status, what "disarmed" enforces, and what running an
 archived pack actually means.
@@ -63,7 +63,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 PACKS_DIR = ROOT / "archived" / "packs"
 
-DOCS_URL = "https://vortaforge.github.io/docs/docs/warnings.html"
+DOCS_URL = "https://vortaforge-dev.github.io/docs/docs/warnings.html"
 
 # Data pack format 71 == Minecraft 1.21.5, the release that renamed clickEvent
 # to click_event. Below this the new syntax is a command error, not a feature.

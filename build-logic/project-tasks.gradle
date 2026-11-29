@@ -1,5 +1,5 @@
 // =============================================================================
-// vortaforge/core - build-logic/project-tasks.gradle
+// vortaforge-dev/core - build-logic/project-tasks.gradle
 //
 // Project-level Gradle task graph for this monorepo. The individual Fabric
 // projects keep ownership of their own toolchains and build files; this

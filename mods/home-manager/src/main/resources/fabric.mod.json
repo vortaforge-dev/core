@@ -6,7 +6,7 @@
   "description": "Server-side named homes: /sethome, /home, /delhome and /homes with a per-player limit. Homes are stored in the world folder. Nothing is needed on the client.",
   "authors": ["VortaForge"],
   "contact": {
-    "sources": "https://github.com/vortaforge/core"
+    "sources": "https://github.com/vortaforge-dev/core"
   },
   "license": "Unlicense",
   "environment": "server",

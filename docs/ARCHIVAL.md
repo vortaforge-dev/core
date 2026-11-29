@@ -5,11 +5,11 @@
 
 > [!NOTE]
 > **Patches:** `archived/patches/` (core) and `archived/patches-gh/`
-> (`vortaforge/.github`). Validated with 31 registry entries, 90 Python tests
+> (`vortaforge-dev/.github`). Validated with 31 registry entries, 90 Python tests
 > and Gradle 9.8.2. Installation steps: [`INSTALL.md`](../INSTALL.md).
 
 This document is the operator manual for the 2026-11-05 datapack retirement in
-`vortaforge/core`: what was moved, what is now blocked, how to install and use
+`vortaforge-dev/core`: what was moved, what is now blocked, how to install and use
 the guard, and how to reverse the decision deliberately. Why the programme was
 retired at all is in [`README.md`](../README.md#why-datapacks-are-not-accepted-any-more).
 
@@ -23,7 +23,7 @@ retired at all is in [`README.md`](../README.md#why-datapacks-are-not-accepted-a
 | Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 | Hooks | `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push` | run the guard before a commit/push |
 | CI | `.github/workflows/quality.yml`, job `datapack-guard` | runs the guard + registry + switch; blocks the quality gate |
-| Org-wide mirror | `vortaforge/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
+| Org-wide mirror | `vortaforge-dev/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
 | Extracted Gradle | `archived/build/*.gradle` | the datapack logic that was in the root `build.gradle` |
 ---
 
@@ -35,7 +35,7 @@ Every change is a `git format-patch` mailbox under `archived/patches/` (see its
 own `README.md` for the order):
 
 ```bash
-git clone https://github.com/vortaforge/core.git
+git clone https://github.com/vortaforge-dev/core.git
 cd core
 git checkout -b datapacks-retired        # never apply straight to main
 git am archived/patches/*.patch          # preserves commit messages
@@ -48,10 +48,10 @@ git apply         archived/patches/0001-*.patch
 
 `git am` recreates the commits (new hashes); it does not rewrite `main`.
 
-### 2. `vortaforge/.github` (organisation-wide)
+### 2. `vortaforge-dev/.github` (organisation-wide)
 
 ```bash
-git clone https://github.com/vortaforge/.github.git && cd .github
+git clone https://github.com/vortaforge-dev/.github.git && cd .github
 git checkout -b datapack-blocklist
 git am /path/to/core/archived/patches-gh/*.patch
 ```

@@ -6,7 +6,7 @@
   "description": "Server-side reconnect-flood protection: limits how often one address may complete login within a time window, so connect/disconnect spam cannot repeatedly load players into the world or flood the chat with join messages.",
   "authors": ["VortaForge"],
   "contact": {
-    "sources": "https://github.com/vortaforge/core"
+    "sources": "https://github.com/vortaforge-dev/core"
   },
   "license": "Unlicense",
   "environment": "server",

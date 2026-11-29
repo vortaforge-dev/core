@@ -6,7 +6,7 @@
   "description": "Server-side diagnostics: /lag shows average tick time, TPS and the entity types that dominate each dimension. Read-only, operator-only by default.",
   "authors": ["VortaForge"],
   "contact": {
-    "sources": "https://github.com/vortaforge/core"
+    "sources": "https://github.com/vortaforge-dev/core"
   },
   "license": "Unlicense",
   "environment": "server",

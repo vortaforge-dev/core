@@ -1,4 +1,4 @@
-# Contributing to vortaforge/core
+# Contributing to vortaforge-dev/core
 
 > [!WARNING]
 > **Datapack contributions are not accepted.** Pull requests that add `.mcfunction` files, a `data/<ns>/` tree, a `pack.mcmeta` or a datapack generator are closed automatically. A feature arrives as a Fabric mod; see [`README.md`](README.md#why-datapacks-are-not-accepted-any-more) for the reasoning.
@@ -100,7 +100,7 @@ registry update, not new functionality.
 
 This project follows a security-first development philosophy. The datapack
 macro-injection and namespace-isolation concerns this note used to describe
-were one of the reasons the programme was retired. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
+were one of the reasons the programme was retired. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge-dev/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
 
 ## Provenance watermark (`_vc_origin.mcfunction`)
 

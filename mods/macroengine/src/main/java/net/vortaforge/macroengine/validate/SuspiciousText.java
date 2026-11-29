@@ -106,7 +106,7 @@ public final class SuspiciousText {
 
     /** Hosts that are fine in a pack, and why. Everything else is off-site. */
     private static final Set<String> KNOWN_HOSTS = Set.of(
-            "vortaforge.github.io",
+            "vortaforge-dev.github.io",
             "github.com",
             "raw.githubusercontent.com",
             "minecraft.wiki",

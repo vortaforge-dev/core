@@ -1,4 +1,4 @@
-# vortaforge/core
+# vortaforge-dev/core
 
 Monorepo for VortaForge: **Fabric mods**. The Minecraft datapacks, resource
 packs and the datapack tooling that used to live here are **archived and
@@ -31,7 +31,7 @@ Reusable GitHub Actions are available through the [root action](action.yml) and 
 This opening line is the repository's GitHub description verbatim. Change one,
 change the other:
   curl -X PATCH -H "Authorization: Bearer $TOKEN" \
-    https://api.github.com/repos/vortaforge/core \
+    https://api.github.com/repos/vortaforge-dev/core \
     -d '{"description": "<the new line>"}'
 They had already drifted apart once ("Consolidated monorepo for the
 vortacraftmc ecosystem."), which is circular - the organization *is*
@@ -228,7 +228,7 @@ time.
 - `mods/`        — Fabric mods (Gradle subprojects, auto-discovered by `settings.gradle`)
 - `packs/`       — **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here.
 - `archived/`    — Every retired project, frozen and disarmed: `archived/packs/`, `archived/tools/` (includes the archived `guigenmc` GUI-datapack generator), `archived/build/` (the datapack Gradle logic extracted from the root `build.gradle`), `archived/docs/`, `archived/examples/`. Registry: `archived/archive.json` (schema v2), validate with `scripts/repo/check_archive.py`.
-- `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge/.github`.
+- `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge-dev/.github`.
 - `scripts/`     — Maintainer tooling, grouped by what it owns:
   - `scripts/repo/` — repository policy checks: the guard, the kill switch, the archive validator and the watermark checker.
   - `scripts/git/`  — versioned `pre-commit` / `pre-push` hooks (`git config core.hooksPath scripts/git/hooks`).
@@ -371,6 +371,6 @@ maintained.
 > rather than kept as a caveat about absent code.
 
 **Original source:** this project originated as [`runtoolkit/suite`](https://github.com/runtoolkit/suite)
-by **Runtoolkit**. It is maintained here as `vortaforge/core`; the original
+by **Runtoolkit**. It is maintained here as `vortaforge-dev/core`; the original
 copyright notices in each `LICENSE`/`NOTICE` file are preserved.
 

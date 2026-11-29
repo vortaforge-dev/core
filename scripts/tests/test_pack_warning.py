@@ -20,7 +20,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts" / "repo" / "pack_warning.py"
 PACKS = ROOT / "archived" / "packs"
-DOCS_URL = "https://vortaforge.github.io/docs/docs/warnings.html"
+DOCS_URL = "https://vortaforge-dev.github.io/docs/docs/warnings.html"
 
 
 def load():

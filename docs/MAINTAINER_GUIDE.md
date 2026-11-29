@@ -3,7 +3,7 @@
 > [!TIP]
 > **Before adding a rule, decide where it belongs.** A rule about repository state goes in `scripts/repo/check_archive.py`, a rule about a diff goes in `scripts/repo/datapack_guard.py`, and a rule about an account goes in `blocklist/blocklist.json`.
 
-This is the human-facing project guidance for `vortaforge/core`. It preserves
+This is the human-facing project guidance for `vortaforge-dev/core`. It preserves
 project rules and technical context previously kept in the AI-specific
 instruction files, without requiring an automated AI agent.
 
@@ -94,7 +94,7 @@ current deployment: verify each pack's metadata and deployment separately.
 |---|---|
 | `mods/` | Fabric mods, each with its own Gradle subproject and version pins. |
 | `packs/` | **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here. |
-| `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge/.github`). |
+| `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge-dev/.github`). |
 | `scripts/git/hooks/` | `pre-commit` / `pre-push` guard hooks (`git config core.hooksPath scripts/git/hooks`). |
 | `datapacks.disabled.json` | The datapack kill switch (`"enabled": false`). |
 | `scripts/` | Lint, provenance, audit, backup and self-contained developer tools. |

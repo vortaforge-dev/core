@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vortaforge.github.io/core/sitemap.xml
+Sitemap: https://vortaforge-dev.github.io/core/sitemap.xml
