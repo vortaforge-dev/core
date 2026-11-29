@@ -283,7 +283,7 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
     # 1. The live packs/ tree must stay empty. Deleting from it is the
     #    archiving path and is allowed (check_archive verifies the registry
     #    entry); adding or editing anything in it is blocked.
-    #    Since 2026-12 this follows the programme switch instead of being
+    #    Since 2026-11-29 this follows the programme switch instead of being
     #    unconditional: with datapacks.disabled.json at enabled=true, packs/ is
     #    the live home for datapacks (the rule above still applies while the
     #    switch is off, and rule 3 still requires the switch for any datapack path).

@@ -83,6 +83,42 @@ class WatermarkCheckerBehaviour(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertIn("executable line", result.stdout + result.stderr)
 
+    def _write_mcmeta(self, vortaforge):
+        import json as _json
+        meta = {"pack": {"description": "x", "min_format": 1, "max_format": 1}}
+        if vortaforge is not None:
+            meta["vortaforge"] = vortaforge
+        with open(os.path.join(self.tmp, "packs", "demo", "pack.mcmeta"), "w", encoding="utf-8") as fh:
+            fh.write(_json.dumps(meta))
+
+    def test_bypassed_pack_without_watermark_passes_with_reason(self):
+        self._write_mcmeta({"watermark": "bypass", "reason": "third-party pack, watermark not allowed"})
+        result = run_watermarks(self.script, "--check")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("NOTE", result.stdout)
+        self.assertIn("watermark bypassed", result.stdout)
+
+    def test_bypass_without_reason_fails(self):
+        self._write_mcmeta({"watermark": "bypass"})
+        result = run_watermarks(self.script, "--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("non-empty vortaforge.reason", result.stdout + result.stderr)
+
+    def test_unknown_watermark_value_is_not_a_bypass(self):
+        self._write_mcmeta({"watermark": "skip", "reason": "nope"})
+        result = run_watermarks(self.script, "--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn('must be "bypass"', result.stdout + result.stderr)
+
+    def test_bypassed_pack_still_checks_an_existing_watermark(self):
+        run_watermarks(self.script, "--write")
+        self._write_mcmeta({"watermark": "bypass", "reason": "test"})
+        with open(self.mark, "a", encoding="utf-8") as fh:
+            fh.write("say injected\n")
+        result = run_watermarks(self.script, "--check")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("executable line", result.stdout + result.stderr)
+
 
 class WorkflowPinning(unittest.TestCase):
     USES = re.compile(r"^\s*-?\s*uses:\s*(\S+)")

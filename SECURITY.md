@@ -57,17 +57,18 @@ actually runs, and what each tool does and does not prove:
 
 | Tool | Invoked by | Checks | Does **not** check |
 |---|---|---|---|
-| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml`; run as Python in CI; no Gradle task | No new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
-| `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, the `datapack-guard` CI job | registry shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/` | Historical accuracy of a `reason` field |
-| `python3 scripts/repo/datapacks_disable.py verify` | `datapack-guard` CI job, manual | switch + marker + registry agree, no live datapack tooling | Nothing runtime; it is a repository-state check |
+| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml` (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`); no Gradle task | No new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
+| `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, the `datapack-guard` CI job (disabled) | registry shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/` | Historical accuracy of a `reason` field |
+| `python3 scripts/repo/datapacks_disable.py verify` | manual (the `datapack-guard` CI job is disabled) | switch + marker + registry agree, no live datapack tooling | Nothing runtime; it is a repository-state check |
 | `python3 -m unittest discover -s scripts/tests` | `verifyProject` / the CI graph **when run** | guard/blocklist/switch behaviour, archive invariants, action pinning, common credential shapes, the static site's retirement notices | GitHub org settings, all secret types, runtime behaviour; see `scripts/README.md` for gaps |
 | **Archived:** Spyglass + strict JSON (`archived/tools/datapack-lint/`), `checkPacks`, `checkOriginWatermarks`, `mergeDatapacks`, `build_release.py --check`, Ward (`archived/tools/ward/`) | nothing - archived 2026-11-05 | were the static/runtime datapack checks | not run any more; kept as reference for a future restore |
 | `./gradlew buildAll` | `quality.yml` via `packageProject` in the `ci` graph | the **Gradle** subprojects (mods and other discovered Gradle projects) | Anything non-Gradle |
 
 > **⚠️ Warning:** the Ward workflow (`ward.yml`) used to be the only place in this repository that started a Minecraft server. It is now archived at `archived/tools/ward/ward.yml` and inert, because GitHub only runs workflows under `.github/workflows/`. Nothing live in this repository starts, connects to or tests against a Minecraft server.
 
-A green CI run therefore says the repository *parses and builds*, that the
-datapack guard is engaged, and that the archive registry is consistent. It has
+A green CI run therefore says the repository *parses and builds* and that the
+archive registry is consistent. The datapack guard CI job is disabled, so a green
+run does not say that the guard passed. It has
 never said a datapack behaves correctly, which is why the datapacks were
 retired instead of re-certified.
 

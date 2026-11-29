@@ -105,14 +105,12 @@ were one of the reasons the programme was retired. If you find a security issue,
 ## Provenance watermark (`_vc_origin.mcfunction`)
 
 Every datapack under `packs/` carries a `_vc_origin.mcfunction` file (under
-`data/<namespace>/function/`) that `build.gradle`'s `zipPacks` task checks
-for before packaging. This file is not build output and should not be
-removed, renamed, or hand-edited in `packs/` by a contributor's PR —
-`zipPacks` treats a missing watermark as a build failure, and the project
-maintainers ask that it stay untouched in the source tree. Only `build.gradle`
-itself (via its `build/packs-remap/` working copy, never `packs/`) and
-maintainers acting through the project's own tooling are expected to
-touch these files. That tooling is `scripts/repo/origin_watermarks.py`:
+`data/<namespace>/function/`). This file is not build output and should not be
+removed, renamed, or hand-edited in `packs/` by a contributor's PR. The Gradle
+task `checkOriginWatermarks` (part of `verifyProject` and `ci`) fails the build
+on a missing, altered or executable watermark, and the project maintainers ask
+that it stay untouched in the source tree. Maintainers regenerate these files
+with the project's own tooling, `scripts/repo/origin_watermarks.py`:
 `--write` regenerates every watermark from one template, `--check` (run in CI)
 rejects hand edits and any executable line, `--report` lists packs and namespaces. This is a contribution-conduct expectation, not a
 license restriction — the Unlicense in `LICENSE` continues to govern

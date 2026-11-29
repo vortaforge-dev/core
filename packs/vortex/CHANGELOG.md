@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Changed
+- `vortex-dp`: the tellraw icon prefix `U+E000` (a glyph from a resource pack that did not exist) is now the vanilla `»` (`U+00BB`) in `api/perm/{check,grant,revoke}` and `core/internal/api/cmd/freeze/{apply,remove}`. Text now renders without a resource pack.
+
 ### Fixed
 - `vortex-dp-1.21.8`: `api/cmd/time_of` could never instantiate — the single macro held `time set`/`time add`/`time query $(value)` lines, and the substituted value is parsed against every line's grammar, so all actions (even `pause`/`resume`) failed with "Failed to instantiate function". set/add/query now live in their own `core/internal/api/cmd/time_of/` macro helpers (same split as the 26.4 pack), with the argument quoted in SNBT. Verified end to end on a local 1.21.8 server (pause/resume flip `doDaylightCycle`, set/add/query return the right daytime).
 - `vortex-dp-1.21.8`: removed dead 26.x keys Spyglass flagged and a real 1.21.8 server silently ignores — `clock` in the `is_daytime`/`is_night` time_check predicates (predicates re-verified at day/night boundaries) and `Invisible` on the anvil scratch `chest_minecart` summon (1.21.8 does not store it on minecarts).

@@ -2,6 +2,6 @@
   "pack": {
     "min_format": 128,
     "max_format": 128,
-    "description": "vortex resource pack scaffold (no assets yet). set_custom_model_data writes custom_model_data 1.0; without a matching item model, vanilla models are shown."
+    "description": "vortex resource pack scaffold (no assets yet). Text needs no resource pack (U+00BB fallback). set_custom_model_data writes custom_model_data 1.0; without a matching item model, vanilla models are shown."
   }
 }

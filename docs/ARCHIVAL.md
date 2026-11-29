@@ -27,7 +27,7 @@ retired at all is in [`README.md`](../README.md#why-datapacks-are-not-accepted-a
 | Registry validator | `scripts/repo/check_archive.py` | fail-closed validation incl. disarmed/bijection/no-workflow rules |
 | Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 | Hooks | `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push` | run the guard before a commit/push |
-| CI | `.github/workflows/quality.yml`, job `datapack-guard` | runs the guard + registry + switch; blocks the quality gate |
+| CI | `.github/workflows/quality.yml`, job `datapack-guard` | would run the guard; (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`); the quality gate does not wait for it |
 | Org-wide mirror | `vortaforge/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
 | Extracted Gradle | `archived/build/*.gradle` | the datapack logic that was in the root `build.gradle` |
 ---
@@ -74,8 +74,8 @@ python3 scripts/repo/datapack_guard.py --staged --protect --blocklist   # try it
 ```
 
 `pre-commit` runs on every commit, `pre-push` on every push. `--no-verify`
-bypasses them, which is exactly why the same checks run in CI (job
-`datapack-guard`) and a bypass is caught there.
+bypasses them. The CI job `datapack-guard` would catch a bypass, but it is
+(disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`), so a bypass is not caught in CI until it is re-enabled.
 
 ### 4. Verify
 
@@ -152,5 +152,5 @@ project proposal with the review the first one never had.
 | `check_archive: '...' does not exist` | Registry and tree disagree; restore the file or fix the entry. |
 | `datapacks_disable.py verify` fails | The switch, the marker or the registry disagree. |
 | `pre-push: force-push detected` | Protected branch; add commits instead of rewriting history (`docs/MAINTAINER_GUIDE.md`). |
-| CI `Datapack guard` red | The diff adds datapack content, the account is blocklisted, or an archive rule broke; the artifact `datapack-guard-report` names the rule. |
+| CI `Datapack guard` red (job disabled since 2026-11-29; it cannot fail until re-enabled) | The diff adds datapack content, the account is blocklisted, or an archive rule broke; the artifact `datapack-guard-report` names the rule. |
 | Source tarball, no `.git` | Diff checks are skipped with a warning; registry and blocklist checks still run. |

@@ -5,7 +5,7 @@ Targets Minecraft 26.4-snapshot-10 (data pack format 128.0). Renamed and reorgan
 macroEngine-Datapack-v26.3; old-to-new names for this layout are listed in `RENAMES.md`.
 
 The datapack itself lives in **`vortex-dp/`** (that folder's `pack.mcmeta` + `data/`
-are the pack root; release zips are built from it). This repository root only adds
+are the pack root). This repository root only adds
 docs, scripts, CI and `examples/` around it. The public contract — stable function
 IDs, storage paths and hook tags — is [API.md](API.md); requirements, version
 targets and world assumptions are in [COMPATIBILITY.md](COMPATIBILITY.md).

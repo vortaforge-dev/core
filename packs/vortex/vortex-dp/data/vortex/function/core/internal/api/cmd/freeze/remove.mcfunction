@@ -19,4 +19,4 @@ tag @s remove vortex.frozen
 
 # Notify and play sound
 playsound vortex:ui.unfreeze master @s ~ ~ ~ 0.7 1.3
-tellraw @s ["",{"text":"\uE000","color":"#00AAAA"},{"text":" ","color":"#00AAAA"},{"translate":"vortex.msg.unfreeze","color":"#55ff55","bold":true}]
+tellraw @s ["",{"text":"\u00BB","color":"#00AAAA"},{"text":" ","color":"#00AAAA"},{"translate":"vortex.msg.unfreeze","color":"#55ff55","bold":true}]

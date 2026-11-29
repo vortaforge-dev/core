@@ -62,9 +62,8 @@ What changed in this restore:
   `archived/examples/vortex-example`, `archived/packs/vf_macro`). The canonical copies
   are the ones under `packs/`; history is in git.
 - **Datapack-specific Gradle tasks removed** (`guardArchives`, `checkDatapackSwitch`).
-  The guard and the switch still run as Python in `pre-commit`, `pre-push` and CI
-  (job `datapack-guard`), and `scripts/repo/datapacks_disable.py verify` checks the
-  switch.
+  The guard runs as Python in `pre-commit` and `pre-push`; the CI job
+  `datapack-guard` (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`). `scripts/repo/datapacks_disable.py verify` checks the switch.
 - **`vortex-dp-1.21.8` removed.** It targeted 1.21.7–1.21.8 with the older predicate and
   time syntax; its fixes that apply to 26.x were carried into `vortex-dp`.
 
@@ -147,6 +146,7 @@ per-module Gradle tasks:
 
 # Read-only checks:
 ./gradlew checkArchive            # is archived/archive.json valid and disarmed?
+./gradlew checkOriginWatermarks   # do all datapacks carry an unaltered _vc_origin watermark?
 ./gradlew printArchiveList        # what is archived, and why
 python3 scripts/repo/datapacks_disable.py status
 python3 scripts/repo/datapacks_disable.py verify
@@ -198,9 +198,9 @@ the separate AI Agent workflow and implementation; previous green runs or AI
 comments are not independent human reviews. See the
 [maintainer guide](docs/MAINTAINER_GUIDE.md) for preserved project rules.
 
-`verifyProject` runs the datapack guard, the kill switch, the archive registry
-validation, focused repository safeguards, and the Python/Node regression
-suites. `packageProject` builds the Fabric mods and writes the project
+`verifyProject` runs the kill switch, the archive registry validation, the
+provenance watermark check, focused repository safeguards, and the Python/Node
+regression suites. The `datapack-guard` CI job (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`). `packageProject` builds the Fabric mods and writes the project
 inventory. The old repository and GitHub audit scripts were removed; the
 retained checks and important coverage gaps are listed in
 [scripts/README.md](scripts/README.md).

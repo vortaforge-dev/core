@@ -10,5 +10,5 @@ execute as @a if score @s vortex.pid = $pc_pid vortex.tmp run execute if entity 
 $execute as @a if score @s vortex.pid = $pc_pid vortex.tmp run execute if entity @s[tag=perm.$(perm)] run return 1
 
 execute as @a if score @s vortex.pid = $pc_pid vortex.tmp run playsound vortex:perm.denied master @s ~ ~ ~ 1 1
-$execute as @a if score @s vortex.pid = $pc_pid vortex.tmp run tellraw @s ["",{"text":"\uE000","color":"#00AAAA"},{"text":" ","color":"#00AAAA"},{"text":"✘ ","color":"red"},{"text":"$(perm)","color":"yellow"},{"text":" ","color":"red"},{"translate":"vortex.msg.no_perm","with":[""],"color":"red"}]
+$execute as @a if score @s vortex.pid = $pc_pid vortex.tmp run tellraw @s ["",{"text":"\u00BB","color":"#00AAAA"},{"text":" ","color":"#00AAAA"},{"text":"✘ ","color":"red"},{"text":"$(perm)","color":"yellow"},{"text":" ","color":"red"},{"translate":"vortex.msg.no_perm","with":[""],"color":"red"}]
 return 0

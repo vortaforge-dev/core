@@ -1,6 +1,6 @@
 
 > [!IMPORTANT]
-> **Before opening a pull request:** make sure it adds no datapack content. If it does, the `datapack-guard` CI job fails and the pull request is closed.
+> **Before opening a pull request:** if it adds or changes datapack content, make sure the `datapacks.disabled.json` switch is enabled and the pack has its `_vc_origin.mcfunction` watermark. The `datapack-guard` CI job is currently disabled; the pre-commit and pre-push hooks run the guard locally.
 
 ## 📝 Description
 <!-- Briefly describe the changes introduced in this PR. Why is this change necessary? -->
