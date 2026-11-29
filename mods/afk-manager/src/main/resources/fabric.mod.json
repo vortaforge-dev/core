@@ -6,7 +6,7 @@
   "description": "Server-side idle detection: marks players AFK after a configurable time without movement, looking around, chatting or interacting, announces AFK/return, offers /afk, and can optionally kick long-idle players (operators exempt by default).",
   "authors": ["VortaForge"],
   "contact": {
-    "sources": "https://github.com/vortaforge/core"
+    "sources": "https://github.com/vortaforge-dev/core"
   },
   "license": "Unlicense",
   "environment": "server",

@@ -27,6 +27,12 @@ Usage (from anywhere inside the repo):
 
 Maintainers run --write; contributors do not hand-edit these files (CONTRIBUTING.md).
 Resource packs (assets/ without data/) carry no watermark, same as build.gradle.
+
+Bypass (maintainer decision, 2026-11-29): a datapack whose pack.mcmeta declares
+  "vortaforge": {"watermark": "bypass", "reason": "<non-empty text>"}
+is exempt from the MISSING-watermark error. Any watermark it already has is still
+checked, a bypass without a reason is an error, and every bypass is printed as a
+NOTE in the check output so it stays visible in CI.
 """
 import argparse
 import json
@@ -140,13 +146,21 @@ def watermark_source(pack_dir):
 
 
 def find_pack_dirs():
-    """Directories holding a pack.mcmeta under the pack tree (archived/packs/ by default)."""
+    """Directories holding a pack.mcmeta under BOTH pack trees: live packs/ and archived/packs/.
+
+    Scanning only one tree let a green run check nothing (2026-11-05 regression), so
+    the checker always covers the archived history and the restored live packs.
+    """
     found = []
-    for base, dirs, files in os.walk(os.path.join(ROOT, PACKS_SUBDIR)):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
-        if "pack.mcmeta" in files:
-            found.append(base)
-    return sorted(found)
+    for subdir in sorted({PACKS_SUBDIR, "packs", os.path.join("archived", "packs")}):
+        root = os.path.join(ROOT, subdir)
+        if not os.path.isdir(root):
+            continue
+        for base, dirs, files in os.walk(root):
+            dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
+            if "pack.mcmeta" in files:
+                found.append(base)
+    return sorted(set(found))
 
 
 def is_resource_pack(pack_dir):
@@ -200,6 +214,24 @@ def render(pack_dir, namespace):
     )
 
 
+def bypass_of(pack_dir):
+    """(reason, error) for the pack.mcmeta bypass marker. reason is None when not bypassed."""
+    try:
+        with open(os.path.join(pack_dir, "pack.mcmeta"), encoding="utf-8") as fh:
+            meta = json.load(fh)
+    except (OSError, ValueError):
+        return None, None  # an unreadable pack.mcmeta is not a bypass; the pack is still checked
+    vf = meta.get("vortaforge") if isinstance(meta, dict) else None
+    if not isinstance(vf, dict) or "watermark" not in vf:
+        return None, None
+    if vf.get("watermark") != "bypass":
+        return None, 'pack.mcmeta vortaforge.watermark must be "bypass" when present'
+    reason = vf.get("reason")
+    if not isinstance(reason, str) or not reason.strip():
+        return None, "watermark bypass requires a non-empty vortaforge.reason in pack.mcmeta"
+    return reason.strip(), None
+
+
 def non_comment_lines(text):
     return [(i, l) for i, l in enumerate(text.splitlines(), 1) if l.strip() and not l.lstrip().startswith("#")]
 
@@ -226,11 +258,14 @@ def collect():
     packs = []
     for pack_dir in find_pack_dirs():
         resource = is_resource_pack(pack_dir)
+        reason, error = (None, None) if resource else bypass_of(pack_dir)
         packs.append({
             "pack": os.path.basename(pack_dir),
             "source": watermark_source(pack_dir),
             "resource_pack": resource,
             "watermarks": [] if resource else watermarks_of(pack_dir),
+            "bypass": reason,
+            "bypass_error": error,
             "dir": pack_dir,
         })
     return packs
@@ -241,7 +276,9 @@ def do_check(packs):
     for p in packs:
         if p["resource_pack"]:
             continue
-        if not p["watermarks"]:
+        if p.get("bypass_error"):
+            problems.append(f"{p['source']}: {p['bypass_error']}")
+        if not p["watermarks"] and not p.get("bypass") and not p.get("bypass_error"):
             problems.append(f"{p['source']}: no watermark under data/<namespace>/function/ (run --write)")
         for ns, _f, path in p["watermarks"]:
             problems.extend(check_file(p["dir"], ns, path))
@@ -254,6 +291,9 @@ def do_write(packs):
         if p["resource_pack"]:
             continue
         targets = [(ns, path) for ns, _f, path in p["watermarks"]]
+        if not targets and p.get("bypass"):
+            print(f"skip   {p['source']}: watermark bypassed in pack.mcmeta")
+            continue
         if not targets:
             prim = primary_namespace(p["dir"])
             if prim is None:
@@ -280,7 +320,8 @@ def do_report(packs, as_json):
             rows.append({"pack": p["pack"], "source": p["source"], "kind": "resource pack", "namespaces": []})
         else:
             rows.append({"pack": p["pack"], "source": p["source"], "kind": "datapack",
-                         "namespaces": [ns for ns, _f, _p in p["watermarks"]]})
+                         "namespaces": [ns for ns, _f, _p in p["watermarks"]],
+                         "bypass": p.get("bypass")})
     if as_json:
         print(json.dumps(rows, indent=2))
         return
@@ -288,6 +329,8 @@ def do_report(packs, as_json):
     print(f"{'PACK PATH'.ljust(w)}  KIND           WATERMARK NAMESPACES")
     for r in rows:
         ns = ", ".join(r["namespaces"]) if r["namespaces"] else ("-" if r["kind"] == "resource pack" else "MISSING")
+        if r["kind"] == "datapack" and not r["namespaces"] and r.get("bypass"):
+            ns = "BYPASS (" + r["bypass"] + ")"
         print(f"{r['source'].ljust(w)}  {r['kind'].ljust(13)}  {ns}")
     dp = [r for r in rows if r["kind"] == "datapack"]
     print(f"\n{len(dp)} datapack(s), {sum(len(r['namespaces']) for r in dp)} watermark file(s), "
@@ -316,6 +359,9 @@ def main():
         do_report(packs, a.json)
         return 0
     problems = do_check(packs)
+    for p in packs:
+        if p.get("bypass") and not p["watermarks"] and not p["resource_pack"]:
+            print(f"NOTE   {p['source']}: watermark bypassed - {p['bypass']}")
     for pr in problems:
         print("ERROR  " + pr)
     n = sum(len(p["watermarks"]) for p in packs)

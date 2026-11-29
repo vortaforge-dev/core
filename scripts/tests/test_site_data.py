@@ -131,7 +131,7 @@ class Snapshot(unittest.TestCase):
         self.assertEqual(self.mod.build(out, "vortaforge/core", "secret-token"), 0)
         data = json.loads(pathlib.Path(out).read_text(encoding="utf-8"))
         self.assertEqual(data["schemaVersion"], 1)
-        self.assertTrue(data["datapacksRetired"])
+        self.assertTrue(data["datapacksRestored"])
         self.assertEqual(data["repository"], "vortaforge/core")
         self.assertEqual([m["name"] for m in data["mods"]], ["afk-manager"])
         # No pack/release data may come back into the snapshot.

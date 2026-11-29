@@ -106,7 +106,7 @@ public final class SuspiciousText {
 
     /** Hosts that are fine in a pack, and why. Everything else is off-site. */
     private static final Set<String> KNOWN_HOSTS = Set.of(
-            "vortaforge.github.io",
+            "vortaforge-dev.github.io",
             "github.com",
             "raw.githubusercontent.com",
             "minecraft.wiki",
@@ -199,8 +199,8 @@ public final class SuspiciousText {
 
     private static boolean isKnownHost(String host) {
         for (String known : KNOWN_HOSTS) {
-            // Suffix match so e.g. docs.vortaforge.github.io still counts, but
-            // evil-vortaforge.github.io.evil.com does not (it ends in evil.com).
+            // Suffix match so e.g. docs.vortaforge-dev.github.io still counts, but
+            // evil-vortaforge-dev.github.io.evil.com does not (it ends in evil.com).
             if (host.equals(known) || host.endsWith("." + known)) {
                 return true;
             }

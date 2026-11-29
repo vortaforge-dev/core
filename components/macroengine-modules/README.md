@@ -1,8 +1,8 @@
 # macroengine-modules
 
-The macroEngine Modules project is now maintained inside [vortaforge/core](https://github.com/vortaforge/core/tree/main/components/macroengine-modules). Its historical Git refs are retained in `recovery/macroengine-modules.bundle`. The original nested `.github/workflows` are preserved as historical references; only workflows under the core repository's top-level `.github/workflows` can run.
+The macroEngine Modules project is now maintained inside [vortaforge/core](https://github.com/vortaforge-dev/core/tree/main/components/macroengine-modules). Its historical Git refs are retained in `recovery/macroengine-modules.bundle`. The original nested `.github/workflows` are preserved as historical references; only workflows under the core repository's top-level `.github/workflows` can run.
 
-[![CI](https://github.com/vortaforge/core/actions/workflows/macroengine-modules.yml/badge.svg)](https://github.com/vortaforge/core/actions/workflows/macroengine-modules.yml)
+[![CI](https://github.com/vortaforge-dev/core/actions/workflows/macroengine-modules.yml/badge.svg)](https://github.com/vortaforge-dev/core/actions/workflows/macroengine-modules.yml)
 
 **macroEngine**, split from one data pack into **a core plus independent modules**.
 The arrangement mirrors Fabric API: the core carries the engine, each module

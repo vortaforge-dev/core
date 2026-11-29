@@ -1,8 +1,8 @@
 # vortaforge/core
 
-Monorepo for VortaForge: **Fabric mods**. The Minecraft datapacks, resource
-packs and the datapack tooling that used to live here are **archived and
-hard-disabled** (2026-11-05) - see [Datapacks are disabled](#datapacks-are-disabled).
+Monorepo for VortaForge: **Fabric mods** and, since 2026-11-29, the live datapacks in
+[`packs/`](packs/README.md). Retired datapack projects remain frozen under
+[`archived/`](archived/README.md) - see [Datapacks](#datapacks-restored-2026-11-29).
 
 Reusable GitHub Actions are available through the [root action](action.yml) and individually under [`actions/`](actions/README.md).
 
@@ -31,202 +31,71 @@ Reusable GitHub Actions are available through the [root action](action.yml) and 
 This opening line is the repository's GitHub description verbatim. Change one,
 change the other:
   curl -X PATCH -H "Authorization: Bearer $TOKEN" \
-    https://api.github.com/repos/vortaforge/core \
+    https://api.github.com/repos/vortaforge-dev/core \
     -d '{"description": "<the new line>"}'
 They had already drifted apart once ("Consolidated monorepo for the
 vortacraftmc ecosystem."), which is circular - the organization *is*
 the project name, so the description said nothing about what is in here.
 -->
 
-## Datapacks are disabled
+## Datapacks (restored 2026-11-29)
 
-> [!IMPORTANT]
-> **The datapack programme in this repository is retired and hard-disabled.**
-> `packs/` is empty, every datapack, generator, linter and test harness is
-> archived and disarmed in [`archived/archive.json`](archived/archive.json), and
-> [`datapacks.disabled.json`](datapacks.disabled.json) is the switch that governs
-> the programme. **The switch currently reads `"enabled": true`, and that does
-> not mean datapacks are back** - see
-> [What the switch actually does](#what-the-switch-actually-does) for the exact
-> difference, which is smaller than the flag suggests.
->
-> **Why:** datapacks here had no type safety (every value crossing a function
-> call, storage read, scoreboard comparison or macro expansion is an untyped
-> string), no enforced security model (stored-string command execution at
-> `function-permission-level`), no debugging or inspection tooling, no warning
-> or error surface, and a low review score. It was bad enough that it would have
-> been better not to ship it at all. The maintainer also hit real problems as a
-> plain player using a datapack with **no client mod installed**, and the same
-> class of problems kept coming back in pull requests.
->
-> **Blocked automatically:** new datapack content, new packs, revival of the
-> archived tooling and blocklisted datapack developers are refused by
-> `scripts/repo/datapack_guard.py` in `pre-commit`, `pre-push` and CI
-> (`.github/workflows/quality.yml`, job `datapack-guard`).
->
-> Read [`archived/README.md`](archived/README.md) for the policy and
-> [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) for the whole system, including how to
-> install it and how to re-enable it deliberately.
+Datapacks are back in this repository. The programme switch
+[`datapacks.disabled.json`](datapacks.disabled.json) reads `"enabled": true`, and
+the live datapacks sit under [`packs/`](packs/README.md):
 
-## What the switch actually does
-
-`datapacks.disabled.json` reads `"enabled": true`. The flag does **not** mean the
-datapack programme is running again. It controls exactly one rule, and three other
-rules do the actual work without consulting it at all.
-
-Measured behaviour of `scripts/repo/datapack_guard.py`, for a new file
-(`A`) at each path:
-
-| Path | `enabled: true` | `enabled: false` | Rule |
-| --- | --- | --- | --- |
-| `packs/New/pack.mcmeta` | **blocked** | **blocked** | `live-packs-tree` - unconditional |
-| `mods/<mod>/.../data/ns/function/a.mcfunction` | **blocked** | **blocked** | `embedded-datapack` - unconditional |
-| `mods/<mod>/.../pack.mcmeta` | **blocked** | **blocked** | `embedded-datapack` - unconditional |
-| `archived/packs/.../*.mcfunction` | allowed | allowed | no rule applies |
-| `examples/e/data/ns/function/a.mcfunction` | allowed | **blocked** | `new-datapack` - the switch |
-| `anything/*.mcfunction` (outside all of the above) | allowed | **blocked** | `new-datapack` - the switch |
-
-So `"enabled": true` buys one thing: a `.mcfunction` or `pack.mcmeta` may be
-created outside `packs/`, outside `mods/` and outside `archived/`. It cannot revive
-`packs/`, it cannot put a pack back inside a mod jar, and it does not touch the
-retired-tooling or merge-manifest rules.
-
-**This is deliberate, and the reason is a hole that used to be here.** Before this
-rule, `mods/` embedded datapacks were gated by the same switch, so with
-`"enabled": true` a mod could re-embed a pack and the guard reported a pass.
-`mods/macroengine` was in exactly that state: 1,525 files under `data/` plus a
-`pack.mcmeta`. The switch now governs live-pack production only; a jar embedding a
-pack is refused by a rule that never reads it.
-
-If you want the flag to say what the prose says, setting `"enabled": false` is
-strictly safer and does not change anything measured above except the two `examples/`
-and catch-all rows.
-
-## Why datapacks are not accepted any more
-
-> [!WARNING]
-> **New datapack contributions are not accepted, in any form.** This is a
-> permanent policy decision, not a temporary pause: pull requests that add
-> `.mcfunction` files, a `data/<namespace>/` tree, a `pack.mcmeta`, a datapack
-> generator or a datapack test harness are closed automatically by
-> `scripts/repo/datapack_guard.py`. If a feature cannot be built as a Fabric mod, it
-> is not built here.
-
-The retirement list below is why. It is written from the maintainer's own
-experience shipping, reviewing and *playing with* these packs — not from a
-generic "vanilla vs modded" debate.
-
-### 1. No type safety, anywhere
-
-> [!CAUTION]
-> Everything that crosses a boundary in a datapack is an **untyped string**.
-> A function argument, a `data storage` read, a scoreboard value, a macro
-> expansion, an NBT path — none of them have a type, a schema, or a compiler.
-> A typo in a selector or a storage key is discovered at runtime, by the
-> player, in the world.
-
-| What a mod gives you | What a datapack gives you |
-|---|---|
-| A compile step (`javac`), types, generics | Nothing between your file and the world |
-| IDE completion from the real API | Completion only if a third-party schema is current |
-| Deterministic refactors | `grep` and hope |
-| Unit tests that fail the build | Manual play-testing in a world |
-
-A datapack's "type system" is a JSON schema maintained by volunteers. When
-Mojang changes a format, the schema lags, the tooling lags, and the failure
-mode is a silent no-op: the function runs and does nothing, or throws one line
-into a log nobody reads.
-
-### 2. The security model is not a security model
-
-> [!IMPORTANT]
-> Datapack code is executed by the server at `function-permission-level`
-> (default 2). A pack that stores a string and later feeds it to `function`
-> turns any writable surface — a sign, a book, a name tag, an anvil rename, a
-> chat message, another pack's storage — into a **command execution surface**.
-
-This is not theoretical in this repository: `macroEngine` and `TunnelScript`
-both existed to execute user-authored command strings, which is why their own
-documentation carried warnings that the content is "third-party content, not
-audited, verified or endorsed". Once a pack can execute a string, the trust
-boundary is whatever the weakest installed pack writes into storage. There is:
-
-- **no sandbox** — the pack runs with the server's own authority;
-- **no capability list** — nothing distinguishes "needs to read a scoreboard"
-  from "needs `op`-level commands";
-- **no audit trail** — a command is executed and the log records nothing by
-  default;
-- **no signature** — a datapack is a ZIP of plain files with no provenance.
-
-Mods are not magically safe either (Java is arbitrary code), but a mod at least
-has a reviewable source tree, a build artifact, a hash, and a loader that names
-what it touches. A datapack has none of that and *still* executes commands.
-
-### 3. No debugging, no inspection, no warnings
-
-- There is **no debugger**. The only feedback is `/function` plus watching the
-  world change.
-- Errors are **one line in `latest.log`**, usually swallowed; a failed function
-  call does not stop the caller.
-- There is **no stack trace** and no call-site information — macro-expanded
-  functions are unattributable once the string is built.
-- There is **no lint** in vanilla. A whole ecosystem of third-party linters and
-  language servers had to exist to approximate what `javac` gives for free; two
-  of the packs here depended on exactly that tooling to stay coherent.
-- **No coverage, no assertions, no CI-observable behaviour.** Testing meant
-  standing on a server and clicking things.
-
-> [!TIP]
-> If you are looking for a rule of thumb: **anything you cannot write a failing
-> test for before fixing is not engineering, it is a rehearsal.** That is the
-> single biggest reason the programme is retired.
-
-### 4. Low score on every axis that mattered
-
-| Axis | Datapacks | Fabric mods |
+| Pack | Path | Source |
 |---|---|---|
-| Type safety | none | Java |
-| Security model | server authority, string execution | reviewed source + loader |
-| Debugging | none | debugger, stack traces |
-| Warnings / lint | third-party, version-lagged | compiler |
-| Testing | manual, in-game | JUnit, CI |
-| Client-side features | impossible | first class |
-| Performance ceiling | command interpreter, per tick | native code |
-| Upgrade cost | formats change every major version | mapped APIs |
+| Vortex library pack (`vortex-dp`) | `packs/vortex/vortex-dp/` | [`vortaforge/vortex`](https://github.com/vortaforge-dev/vortex) (full repo copy, `.git` and nested CI removed) |
+| Vortex example | `packs/vortex/examples/vortex-example/` | same |
+| VF Macro Backport | `packs/vf-macro-backport/` | [`vortaforge/vf-macro-backport`](https://github.com/vortaforge-dev/vf-macro-backport) |
 
-### 5. The maintainer's own experience as a player
+What changed in this restore:
 
-> [!NOTE]
-> The decisive argument was not architectural. It was that using these datapacks
-> **without a client mod installed** — the entire selling point of datapacks —
-> still produced real problems: silent breakage, behaviour that depended on
-> another pack in the same world, and no way to tell what had gone wrong. If the
-> unique advantage of the platform does not survive contact with a normal
-> player, the platform is not worth the cost.
+- **EOL lifecycle code removed.** The `vf_eol_*` lifecycle namespaces, the
+  `execute ... vf_eol_*:lifecycle` guards and the `# EOL entry guard` comments are
+  gone from every datapack in the repository. The Fabric-side check
+  (`components/macroengine-modules/tools/check_no_eol.py`) still refuses EOL content in
+  mod output.
+- **Duplicate archived copies removed** (`archived/imported/vortex`,
+  `archived/tools/vortex-source`, `archived/tools/vortex-support`,
+  `archived/examples/vortex-example`, `archived/packs/vf_macro`). The canonical copies
+  are the ones under `packs/`; history is in git.
+- **Datapack-specific Gradle tasks removed** (`guardArchives`, `checkDatapackSwitch`).
+  The guard runs as Python in `pre-commit` and `pre-push`; the CI job
+  `datapack-guard` (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`). `scripts/repo/datapacks_disable.py verify` checks the switch.
+- **`vortex-dp-1.21.8` removed.** It targeted 1.21.7–1.21.8 with the older predicate and
+  time syntax; its fixes that apply to 26.x were carried into `vortex-dp`.
 
-The same class of problems kept arriving in pull requests, which is why the
-guard now refuses the *shape* of the contribution rather than reviewing it each
-time.
+### What is still refused
 
-### What this means for contributors
+The guard (`scripts/repo/datapack_guard.py`) keeps these rules even with the switch on:
 
-> [!TIP]
-> Bring a **Fabric mod**, not a datapack. `mods/` is where features live, the
-> Gradle graph builds it, the tests run in CI, and the release pipeline ships
-> the jar. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+- **Embedded datapacks in mods.** `mods/` must never carry a `data/` tree or a
+  `pack.mcmeta` (`embedded-datapack`). This is independent of the switch.
+- **EOL content anywhere.** `vf_eol_*` namespaces and `# EOL entry guard` lines are not
+  accepted in datapacks or in Fabric output.
+- **Blocklisted accounts** (`blocklist/blocklist.json`, mirrored by `vortaforge/.github`).
+- **Registry drift.** Every archived project must stay registered and disarmed in
+  `archived/archive.json` (`check_archive`).
+- **Archived content is frozen.** New or edited files under `archived/` are not part of
+  the live programme.
 
-- Datapack-shaped trees, `.mcfunction` files, `pack.mcmeta` and datapack
-  tooling are **refused by the guard** in `pre-commit`, `pre-push` and CI.
-- Archived content is **frozen**: it can be read, it cannot be revived. Adding
-  it back is a new project proposal, not a revert.
-- Accounts on the [blocklist](blocklist/blocklist.json) are refused unless a
-  maintainer adds the `datapack-approved` label — and that label does not
-  override the account block itself.
+With the switch off, `packs/` must be empty and new datapack content is refused
+(`live-packs-tree`, `new-datapack`).
+
+### Earlier decision (2026-11-05)
+
+The datapack programme was archived on 2026-11-05 and the packs moved to `archived/`. The
+reasons recorded at that time (no type safety, no security model, no debugging, no
+warnings, and problems for players without a client mod) are kept in
+[`docs/ARCHIVAL.md`](docs/ARCHIVAL.md). The 2026-11-29 restore is a maintainer decision
+that overrides the retirement and is recorded in `datapacks.disabled.json`.
 
 ## Structure
 
 - `mods/`        — Fabric mods (Gradle subprojects, auto-discovered by `settings.gradle`)
-- `packs/`       — **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here.
+- `packs/`       — Live datapacks (`vortex`, `vf-macro-backport`) while the programme switch is enabled; must stay empty while it is disabled. See [`packs/README.md`](packs/README.md).
 - `archived/`    — Every retired project, frozen and disarmed: `archived/packs/`, `archived/tools/` (includes the archived `guigenmc` GUI-datapack generator), `archived/build/` (the datapack Gradle logic extracted from the root `build.gradle`), `archived/docs/`, `archived/examples/`. Registry: `archived/archive.json` (schema v2), validate with `scripts/repo/check_archive.py`.
 - `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge/.github`.
 - `scripts/`     — Maintainer tooling, grouped by what it owns:
@@ -236,9 +105,9 @@ time.
   - `scripts/site/` — the PHP data-snapshot builder for the landing page.
   - `scripts/tests/`— offline regression tests for everything above.
 - `docs/`        — Maintainer notes: [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) explains the retirement, [`docs/MAINTAINER_GUIDE.md`](docs/MAINTAINER_GUIDE.md) the rules, and [`docs/SCORECARD.md`](docs/SCORECARD.md) scores every part of the repository.
-- `examples/`    — Example Fabric mods (the datapack template was archived)
+- `examples/`    — Example Fabric mods
 - `build-logic/` — Shared Gradle script (`shared-fabric-mod.gradle`) applied by the mod subprojects
-- `datapacks.disabled.json` — The programme switch (currently `"enabled": true`; see [What the switch actually does](#what-the-switch-actually-does))
+- `datapacks.disabled.json` — The programme switch (currently `"enabled": true`)
 
 Content that does not fit another category is not given its own directory.
 Register it in `archived/archive.json` with `"kind": "other"` instead; the
@@ -275,11 +144,13 @@ per-module Gradle tasks:
 # The canonical local CI graph: verifyProject + packageProject.
 ./gradlew ci
 
-# Datapack-specific, all read-only:
-./gradlew checkDatapackSwitch     # is the kill switch engaged?
+# Read-only checks:
 ./gradlew checkArchive            # is archived/archive.json valid and disarmed?
+./gradlew checkOriginWatermarks   # do all datapacks carry an unaltered _vc_origin watermark?
 ./gradlew printArchiveList        # what is archived, and why
 python3 scripts/repo/datapacks_disable.py status
+python3 scripts/repo/datapacks_disable.py verify
+python3 scripts/repo/origin_watermarks.py --check
 python3 scripts/repo/datapack_guard.py --staged --protect --blocklist
 ```
 
@@ -327,9 +198,9 @@ the separate AI Agent workflow and implementation; previous green runs or AI
 comments are not independent human reviews. See the
 [maintainer guide](docs/MAINTAINER_GUIDE.md) for preserved project rules.
 
-`verifyProject` runs the datapack guard, the kill switch, the archive registry
-validation, focused repository safeguards, and the Python/Node regression
-suites. `packageProject` builds the Fabric mods and writes the project
+`verifyProject` runs the kill switch, the archive registry validation, the
+provenance watermark check, focused repository safeguards, and the Python/Node
+regression suites. The `datapack-guard` CI job (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`). `packageProject` builds the Fabric mods and writes the project
 inventory. The old repository and GitHub audit scripts were removed; the
 retained checks and important coverage gaps are listed in
 [scripts/README.md](scripts/README.md).

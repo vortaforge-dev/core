@@ -92,27 +92,27 @@ probably two commits. Reference related issues or PRs in the body
 
 ## Security
 
-**Datapacks are retired (2026-11-05).** Do not open a PR that adds a datapack,
-a pack, or revives the archived datapack tooling: `scripts/repo/datapack_guard.py`
-refuses it in `pre-commit`, `pre-push` and CI, and `datapack.disabled.json` is
-the switch that says why (`docs/ARCHIVAL.md`). Changes to `archived/` must be a
-registry update, not new functionality.
+**Datapacks are allowed while the switch is on.** `datapacks.disabled.json` with
+`enabled: true` admits datapacks under `packs/`; each pack needs its
+`_vc_origin.mcfunction` watermark (`scripts/repo/origin_watermarks.py`).
+`scripts/repo/datapack_guard.py` refuses datapack changes while the switch is
+`enabled: false`, and checks changes in `pre-commit` and `pre-push`; its CI job is
+disabled (`docs/ARCHIVAL.md`). Changes to `archived/` must be a registry update,
+not new functionality.
 
 This project follows a security-first development philosophy. The datapack
 macro-injection and namespace-isolation concerns this note used to describe
-were one of the reasons the programme was retired. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
+were one of the reasons the programme was retired. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge-dev/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
 
 ## Provenance watermark (`_vc_origin.mcfunction`)
 
 Every datapack under `packs/` carries a `_vc_origin.mcfunction` file (under
-`data/<namespace>/function/`) that `build.gradle`'s `zipPacks` task checks
-for before packaging. This file is not build output and should not be
-removed, renamed, or hand-edited in `packs/` by a contributor's PR —
-`zipPacks` treats a missing watermark as a build failure, and the project
-maintainers ask that it stay untouched in the source tree. Only `build.gradle`
-itself (via its `build/packs-remap/` working copy, never `packs/`) and
-maintainers acting through the project's own tooling are expected to
-touch these files. That tooling is `scripts/repo/origin_watermarks.py`:
+`data/<namespace>/function/`). This file is not build output and should not be
+removed, renamed, or hand-edited in `packs/` by a contributor's PR. The Gradle
+task `checkOriginWatermarks` (part of `verifyProject` and `ci`) fails the build
+on a missing, altered or executable watermark, and the project maintainers ask
+that it stay untouched in the source tree. Maintainers regenerate these files
+with the project's own tooling, `scripts/repo/origin_watermarks.py`:
 `--write` regenerates every watermark from one template, `--check` (run in CI)
 rejects hand edits and any executable line, `--report` lists packs and namespaces. This is a contribution-conduct expectation, not a
 license restriction — the Unlicense in `LICENSE` continues to govern

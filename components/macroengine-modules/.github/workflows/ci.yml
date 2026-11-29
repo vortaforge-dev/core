@@ -41,7 +41,7 @@ concurrency:
 env:
   # The split is reproducible only if the input is pinned, so the upstream
   # reference is a variable rather than something buried in a checkout step.
-  SOURCE_REPO: vortaforge/core
+  SOURCE_REPO: vortaforge-dev/core
   SOURCE_PACK: archived/packs/macroEngine-Datapack-v26.3
   # Java 25 matches the rest of the organization. Nothing in this build compiles
   # Java, but Gradle 9 itself runs on it and a different major version here than

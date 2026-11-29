@@ -3,13 +3,13 @@
 > [!WARNING]
 > **This file is public and will be read by the person who is blocked.** Every entry must state a *policy decision*, not a personal accusation. An entry without a reason is rejected by the tests.
 
-Account-level blocklist for the retired datapack programme.
+Account-level blocklist for the datapack programme (restored to `packs/` on 2026-11-29 while the switch is enabled).
 
 - `blocklist.json` — the list itself (schema: the file's own `$comment`s and
   the table below). Read by `scripts/repo/datapack_guard.py` and mirrored
   organisation-wide by `vortaforge/.github`.
 - Enforcement points: `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push`, the
-  `datapack-guard` job in `.github/workflows/quality.yml`, and the
+  `datapack-guard` job in `.github/workflows/quality.yml` (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`), and the
   `Datapack blocklist sync` workflow in `vortaforge/.github`.
 
 ## The override label

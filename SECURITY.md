@@ -9,7 +9,7 @@ If you find a security issue in any project under this repository (Fabric
 mods, datapacks, or helper scripts), please report it privately rather than
 opening a public issue.
 
-- Preferred: use [GitHub's private vulnerability reporting](https://github.com/vortaforge/core/security/advisories/new)
+- Preferred: use [GitHub's private vulnerability reporting](https://github.com/vortaforge-dev/core/security/advisories/new)
   for this repo.
 - If that's not available to you, open an issue with minimal detail
   (e.g. "possible command injection in X, details sent privately") and we'll
@@ -35,7 +35,7 @@ This repo consolidates multiple projects with different security postures:
 | Area | Status |
 |---|---|
 | `mods/` | Fabric mods. Compiled, type-safe. |
-| `packs/` | **Empty since 2026-11-05.** The datapack programme was retired; every pack is audited, disarmed and frozen under `archived/packs/` (`archived/archive.json`). New datapack content is refused by `scripts/repo/datapack_guard.py`. |
+| `packs/` | **Live datapacks** `vortex/` and `vf-macro-backport/`, restored 2026-11-29 while `datapacks.disabled.json` is enabled. Archived packs stay frozen under `archived/packs/` (`archived/archive.json`). `scripts/repo/datapack_guard.py` checks changes here in `pre-commit` and `pre-push`; its CI job is disabled. |
 | `scripts/` | Helper tooling. Treat as lower trust; review before running. |
 | `examples/` | Templates and sample code. Not intended for production use. |
 | `archived/` | **Every** retired project, kept for reference only — never deploy without review. Tracked in `archived/archive.json` (schema v2, every entry `"disarmed": true`); see `archived/README.md` and `docs/ARCHIVAL.md`. Nothing here is built, linted, tested or executed. |
@@ -44,7 +44,7 @@ This repo consolidates multiple projects with different security postures:
 Datapacks and Fabric mods carry different security postures by nature; where
 practical, security-sensitive logic belongs in a Fabric mod (compiled and
 type-safe) rather than a datapack. That difference is one of the documented
-reasons the datapack programme was retired: a datapack has no type system and
+reasons the datapack programme was archived on 2026-11-05: a datapack has no type system and
 no enforced permission boundary, so stored-string command execution has to be
 gated by hand in every pack. Projects that have stopped receiving updates are
 frozen and marked archived rather than left in an inconsistent,
@@ -57,17 +57,18 @@ actually runs, and what each tool does and does not prove:
 
 | Tool | Invoked by | Checks | Does **not** check |
 |---|---|---|---|
-| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml`; `guardArchives` in `verifyProject` | No new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
-| `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, the `datapack-guard` CI job | registry shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/` | Historical accuracy of a `reason` field |
-| `python3 scripts/repo/datapacks_disable.py verify` | `datapack-guard` CI job, manual | switch + marker + registry agree, no live datapack tooling | Nothing runtime; it is a repository-state check |
+| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml` (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`); no Gradle task | No new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
+| `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, the `datapack-guard` CI job (disabled) | registry shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/` | Historical accuracy of a `reason` field |
+| `python3 scripts/repo/datapacks_disable.py verify` | manual (the `datapack-guard` CI job is disabled) | switch + marker + registry agree, no live datapack tooling | Nothing runtime; it is a repository-state check |
 | `python3 -m unittest discover -s scripts/tests` | `verifyProject` / the CI graph **when run** | guard/blocklist/switch behaviour, archive invariants, action pinning, common credential shapes, the static site's retirement notices | GitHub org settings, all secret types, runtime behaviour; see `scripts/README.md` for gaps |
 | **Archived:** Spyglass + strict JSON (`archived/tools/datapack-lint/`), `checkPacks`, `checkOriginWatermarks`, `mergeDatapacks`, `build_release.py --check`, Ward (`archived/tools/ward/`) | nothing - archived 2026-11-05 | were the static/runtime datapack checks | not run any more; kept as reference for a future restore |
 | `./gradlew buildAll` | `quality.yml` via `packageProject` in the `ci` graph | the **Gradle** subprojects (mods and other discovered Gradle projects) | Anything non-Gradle |
 
 > **⚠️ Warning:** the Ward workflow (`ward.yml`) used to be the only place in this repository that started a Minecraft server. It is now archived at `archived/tools/ward/ward.yml` and inert, because GitHub only runs workflows under `.github/workflows/`. Nothing live in this repository starts, connects to or tests against a Minecraft server.
 
-A green CI run therefore says the repository *parses and builds*, that the
-datapack guard is engaged, and that the archive registry is consistent. It has
+A green CI run therefore says the repository *parses and builds* and that the
+archive registry is consistent. The datapack guard CI job is disabled, so a green
+run does not say that the guard passed. It has
 never said a datapack behaves correctly, which is why the datapacks were
 retired instead of re-certified.
 

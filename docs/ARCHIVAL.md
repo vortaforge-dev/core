@@ -1,3 +1,8 @@
+> **Status (2026-11-29):** the datapack programme was restored by a maintainer decision.
+> `datapacks.disabled.json` is `"enabled": true` and the live packs are in `packs/`. This
+> document describes the 2026-11-05 retirement and its archive, which is still in force for
+> everything under `archived/`. See the root README, section "Datapacks (restored 2026-11-29)".
+
 # Datapack retirement, kill switch and guard - `docs/ARCHIVAL.md`
 
 > [!IMPORTANT]
@@ -22,7 +27,7 @@ retired at all is in [`README.md`](../README.md#why-datapacks-are-not-accepted-a
 | Registry validator | `scripts/repo/check_archive.py` | fail-closed validation incl. disarmed/bijection/no-workflow rules |
 | Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 | Hooks | `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push` | run the guard before a commit/push |
-| CI | `.github/workflows/quality.yml`, job `datapack-guard` | runs the guard + registry + switch; blocks the quality gate |
+| CI | `.github/workflows/quality.yml`, job `datapack-guard` | would run the guard; (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`); the quality gate does not wait for it |
 | Org-wide mirror | `vortaforge/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
 | Extracted Gradle | `archived/build/*.gradle` | the datapack logic that was in the root `build.gradle` |
 ---
@@ -35,9 +40,9 @@ Every change is a `git format-patch` mailbox under `archived/patches/` (see its
 own `README.md` for the order):
 
 ```bash
-git clone https://github.com/vortaforge/core.git
+git clone https://github.com/vortaforge-dev/core.git
 cd core
-git checkout -b datapacks-retired        # never apply straight to main
+git checkout -b archive-replay        # never apply straight to main
 git am archived/patches/*.patch          # preserves commit messages
 
 # or, to try a single patch first:
@@ -51,7 +56,7 @@ git apply         archived/patches/0001-*.patch
 ### 2. `vortaforge/.github` (organisation-wide)
 
 ```bash
-git clone https://github.com/vortaforge/.github.git && cd .github
+git clone https://github.com/vortaforge-dev/.github.git && cd .github
 git checkout -b datapack-blocklist
 git am /path/to/core/archived/patches-gh/*.patch
 ```
@@ -69,8 +74,8 @@ python3 scripts/repo/datapack_guard.py --staged --protect --blocklist   # try it
 ```
 
 `pre-commit` runs on every commit, `pre-push` on every push. `--no-verify`
-bypasses them, which is exactly why the same checks run in CI (job
-`datapack-guard`) and a bypass is caught there.
+bypasses them. The CI job `datapack-guard` would catch a bypass, but it is
+(disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`), so a bypass is not caught in CI until it is re-enabled.
 
 ### 4. Verify
 
@@ -79,7 +84,8 @@ python3 scripts/repo/datapacks_disable.py status
 python3 scripts/repo/datapacks_disable.py verify
 python3 scripts/repo/check_archive.py --strict
 python3 scripts/repo/origin_watermarks.py --check
-./gradlew checkDatapackSwitch checkArchive verifyProject
+./gradlew checkArchive verifyProject
+python3 scripts/repo/datapacks_disable.py verify
 python3 -m unittest discover -s scripts/tests -v
 node scripts/tests/site_behavior.test.mjs
 ```
@@ -144,7 +150,7 @@ project proposal with the review the first one never had.
 |---|---|
 | `datapack_guard ... fail-closed` | The guard could not read an input (missing git ref, broken blocklist). This is a failure, not a skip. |
 | `check_archive: '...' does not exist` | Registry and tree disagree; restore the file or fix the entry. |
-| `checkDatapackSwitch failed` | The switch is not `enabled=false`, or the marker/registry disagree. |
+| `datapacks_disable.py verify` fails | The switch, the marker or the registry disagree. |
 | `pre-push: force-push detected` | Protected branch; add commits instead of rewriting history (`docs/MAINTAINER_GUIDE.md`). |
-| CI `Datapack guard` red | The diff adds datapack content, the account is blocklisted, or an archive rule broke; the artifact `datapack-guard-report` names the rule. |
+| CI `Datapack guard` red (job disabled since 2026-11-29; it cannot fail until re-enabled) | The diff adds datapack content, the account is blocklisted, or an archive rule broke; the artifact `datapack-guard-report` names the rule. |
 | Source tarball, no `.git` | Diff checks are skipped with a warning; registry and blocklist checks still run. |
