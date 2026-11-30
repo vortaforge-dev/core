@@ -35,7 +35,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REPO: vortaforge-dev/core
+  SOURCE_REPO: vortaforge/core
   SOURCE_PACK: archived/packs/macroEngine-Datapack-v26.3
   # Pinned, and required. The source pack decides what every jar contains, so a
   # release that fetched `main` is not reproducible: the same tag could be built

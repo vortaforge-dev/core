@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REPO: vortaforge-dev/core
+  SOURCE_REPO: vortaforge/core
   SOURCE_PACK: archived/packs/macroEngine-Datapack-v26.3
   JAVA_VERSION: "25"
 

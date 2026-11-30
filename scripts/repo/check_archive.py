@@ -36,8 +36,8 @@ Completeness rules
   * Every directory under archived/packs/ and every project directory under
     archived/tools/ has exactly one registry entry pointing at it, and every
     registry path under archived/ exists (bijection).
-  * packs/ must be empty (or absent) apart from its own README.md/.gitkeep while
-    datapacks.disabled.json is enabled=false; with the switch on it may hold live packs.
+  * packs/ must be empty (or absent) apart from its own README.md/.gitkeep:
+    the datapack programme is retired.
   * packs/merge-manifest.json must not exist live; if it does, its "include"
     list must be empty.
   * A live scripts/ or examples/ datapack tool path must not exist
@@ -231,7 +231,7 @@ def main(argv: list[str]) -> int:
                 # under packs/.
                 if not (ROOT / "packs" / succ).exists():
                     warn(f"{tag}: successor '{succ}' is not a live pack under packs/ "
-                         f"(the successor is not live yet)")
+                         f"(expected while the datapack programme is retired)")
             else:
                 # Anything else names a real path (a script, a mod directory).
                 # A successor that does not exist is a dangling pointer: the
@@ -257,15 +257,9 @@ def main(argv: list[str]) -> int:
     if packs_dir.is_dir():
         allowed = {"README.md", ".gitkeep"}
         leftovers = sorted(d.name for d in packs_dir.iterdir() if d.name not in allowed)
-        # packs/ holds live datapacks only while the programme switch is enabled
-        # (datapacks.disabled.json enabled=true). While disabled it must be empty.
-        try:
-            switch_on = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8")).get("enabled") is True
-        except (OSError, ValueError):
-            switch_on = False
-        if leftovers and not switch_on:
-            err(f"packs/ is not empty ({', '.join(leftovers)}) while datapacks are disabled; "
-                f"live datapack content must be archived and registered")
+        if leftovers:
+            err(f"packs/ is not empty ({', '.join(leftovers)}); live datapack "
+                f"content must be archived and registered")
 
     manifest = ROOT / "packs" / "merge-manifest.json"
     if manifest.is_file():

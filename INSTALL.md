@@ -2,8 +2,8 @@
 
 > [!IMPORTANT]
 > **This is an installation guide, not a rollback guide.** The patches change
-> `main` as it was on 2026-11-05, when the datapack programme was switched off, `packs/` was emptied and 3546
-> files moved into `archived/`. Read [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) §6
+> `main`: the datapack programme is switched off, `packs/` is emptied and 3546
+> files move into `archived/`. Read [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) §6
 > before you plan any reversal.
 
 This page covers the patches that implement the 2026-11-05 datapack retirement
@@ -23,7 +23,7 @@ Order matters: apply `core` first, then `vortaforge/.github`.
 ```bash
 git clone https://github.com/vortaforge-dev/core.git
 cd core
-git checkout -b archive-replay
+git checkout -b datapacks-retired
 git am archived/patches/*.patch        # applied in filename order
 ```
 
@@ -67,8 +67,7 @@ python3 scripts/repo/datapacks_disable.py verify        # 0 problems
 python3 scripts/repo/origin_watermarks.py --check       # 15 watermarks, 11 datapacks
 python3 -m unittest discover -s scripts/tests      # 90 tests
 node scripts/tests/site_behavior.test.mjs
-./gradlew checkArchive verifyProject
-python3 scripts/repo/datapacks_disable.py verify
+./gradlew checkDatapackSwitch checkArchive verifyProject
 ```
 
 Expected end state:
@@ -110,7 +109,7 @@ complete reversal procedure is in [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md).
   moved tree.
 - **Verified:** `check_archive --strict`, `datapacks_disable verify`,
   `origin_watermarks --check`, 90 Python tests, the Node site test, Groovy
-  parsing, and Gradle 9.8.2 (JDK 21) with `checkArchive
+  parsing, and Gradle 9.8.2 (JDK 21) with `guardArchives checkDatapackSwitch
   checkArchive verifyMod testRepository writeProjectInventory` plus
   `printArchiveList`.
 - **Not verified:** a full `./gradlew ci` against a real `mods/` tree (Fabric

@@ -52,7 +52,7 @@ LIVE_DATAPACK_PATHS = (
 MARKER_BODY = """\
 DATAPACKS DISABLED - vortaforge/core
 
-The datapack programme in this repository is switched off (datapacks.disabled.json enabled=false).
+The datapack programme in this repository is retired and HARD-DISABLED.
 Read /datapacks.disabled.json for the switch and archived/README.md for the
 policy, the reason and the list of everything that was archived.
 
@@ -142,7 +142,7 @@ def cmd_verify(_args: argparse.Namespace) -> int:
     """Check that the switch is coherent, whichever way it is set.
 
     This used to assert `enabled is False` unconditionally, so `verify` could only
-    pass while the programme was archived. The moment it was re-enabled through the
+    pass while the programme was retired. The moment it was re-enabled through the
     documented `enable --token ...` path, `verify` failed and so did the CI step
     that runs it - reporting a deliberate decision as a broken repository.
 
@@ -184,8 +184,7 @@ def cmd_verify(_args: argparse.Namespace) -> int:
         extras = sorted(p.name for p in packs.iterdir()
                         if p.name not in {"README.md", ".gitkeep"})
         if extras:
-            if not (isinstance(data, dict) and data.get("enabled") is True):
-                problems.append(f"packs/ is not empty: {', '.join(extras)}")
+            problems.append(f"packs/ is not empty: {', '.join(extras)}")
     for live_path in LIVE_DATAPACK_PATHS:
         if (ROOT / live_path).exists():
             problems.append(f"live datapack tooling still exists: {live_path}")

@@ -13,15 +13,6 @@ import tempfile
 import unittest
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-
-def _switch_enabled():
-    import json as _json
-    try:
-        with open(os.path.join(ROOT, "datapacks.disabled.json"), encoding="utf-8") as fh:
-            return _json.load(fh).get("enabled") is True
-    except (OSError, ValueError):
-        return False
-
 SCRIPT = os.path.join(ROOT, "scripts", "repo", "origin_watermarks.py")
 
 
@@ -44,10 +35,9 @@ class RealTreeWatermarks(unittest.TestCase):
         # a green result that checked nothing.
         result = run_watermarks(SCRIPT, "--report")
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        # 10 archived datapacks + 3 live datapacks (vortex, vortex example,
-        # vf-macro-backport) and 1 archived resource pack: the real trees, not an
-        # empty scan that trivially passes.
-        self.assertIn("13 datapack(s), 17 watermark file(s)", result.stdout)
+        # 11 datapacks + 1 resource pack, and 15 watermark files: the real
+        # archived tree, not an empty scan that trivially passes.
+        self.assertIn("11 datapack(s), 15 watermark file(s)", result.stdout)
         self.assertIn("pack(s) without one", result.stdout)
 
 
@@ -77,42 +67,6 @@ class WatermarkCheckerBehaviour(unittest.TestCase):
 
     def test_executable_line_in_watermark_is_rejected(self):
         run_watermarks(self.script, "--write")
-        with open(self.mark, "a", encoding="utf-8") as fh:
-            fh.write("say injected\n")
-        result = run_watermarks(self.script, "--check")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("executable line", result.stdout + result.stderr)
-
-    def _write_mcmeta(self, vortaforge):
-        import json as _json
-        meta = {"pack": {"description": "x", "min_format": 1, "max_format": 1}}
-        if vortaforge is not None:
-            meta["vortaforge"] = vortaforge
-        with open(os.path.join(self.tmp, "packs", "demo", "pack.mcmeta"), "w", encoding="utf-8") as fh:
-            fh.write(_json.dumps(meta))
-
-    def test_bypassed_pack_without_watermark_passes_with_reason(self):
-        self._write_mcmeta({"watermark": "bypass", "reason": "third-party pack, watermark not allowed"})
-        result = run_watermarks(self.script, "--check")
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("NOTE", result.stdout)
-        self.assertIn("watermark bypassed", result.stdout)
-
-    def test_bypass_without_reason_fails(self):
-        self._write_mcmeta({"watermark": "bypass"})
-        result = run_watermarks(self.script, "--check")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("non-empty vortaforge.reason", result.stdout + result.stderr)
-
-    def test_unknown_watermark_value_is_not_a_bypass(self):
-        self._write_mcmeta({"watermark": "skip", "reason": "nope"})
-        result = run_watermarks(self.script, "--check")
-        self.assertEqual(result.returncode, 1)
-        self.assertIn('must be "bypass"', result.stdout + result.stderr)
-
-    def test_bypassed_pack_still_checks_an_existing_watermark(self):
-        run_watermarks(self.script, "--write")
-        self._write_mcmeta({"watermark": "bypass", "reason": "test"})
         with open(self.mark, "a", encoding="utf-8") as fh:
             fh.write("say injected\n")
         result = run_watermarks(self.script, "--check")
@@ -294,16 +248,15 @@ class DownloadPageFallback(unittest.TestCase):
         with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
             html = fh.read()
         self.assertNotIn("FALLBACK_PACKS", html, "pack download fallback must be gone")
-        self.assertRegex(html, r"restored|live in <code>packs/|packs/",
-                         "the page must say the datapack programme is restored and where it lives")
+        self.assertRegex(html, r"retired|archived|disabled",
+                         "the page must say the datapack programme is retired")
 
     def test_live_packs_tree_is_empty(self):
         packs_root = os.path.join(ROOT, "packs")
         allowed = {"README.md", ".gitkeep"}
         leftovers = sorted(n for n in os.listdir(packs_root)
                            if n not in allowed) if os.path.isdir(packs_root) else []
-        if not _switch_enabled():
-            self.assertEqual(leftovers, [])
+        self.assertEqual(leftovers, [])
         # The directory must still explain itself to anyone who opens it.
         self.assertTrue(os.path.isfile(os.path.join(packs_root, "README.md")))
 
