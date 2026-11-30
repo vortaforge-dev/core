@@ -130,13 +130,8 @@ class ScoreMigration(unittest.TestCase):
                               f"{rel}: reset leaves {h} behind for the migration to restore")
 
     def test_nothing_outside_the_migration_reads_an_old_holder(self):
-        # The one-time world-state migrations are the only legitimate readers of the
-        # old holders: macroEngine (archived) and vortex (live, documented at the top of
-        # its init.mcfunction). Everything else must use the new names.
         allowed = {"archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
-                   "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
-                   "packs/vortex/vortex-dp/data/vortex/function/core/config/init.mcfunction",
-                   "packs/vortex/vortex-dp/data/vortex/function/core/config/reset.mcfunction"}
+                   "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction"}
         hits = []
         for p in _files():
             if p.suffix != ".mcfunction":

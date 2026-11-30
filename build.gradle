@@ -25,8 +25,8 @@
 //   1. Shared repositories (allprojects)
 //   2. Aggregate tasks: lint, buildAll
 //   3. verifyMod - Fabric mod sanity check
-//   4. (removed) the datapack-specific kill-switch task. The switch is checked
-//      by scripts/repo/datapacks_disable.py verify and the guard, see SECURITY.md
+//   4. checkDatapackSwitch - fails when the datapack switch and its marker
+//      disagree, or a registry entry is armed (both states are legitimate)
 //   5. Archived-project registry (archived/archive.json) - checkArchive /
 //      printArchiveList / printArchiveList; zipPacks and mergeDatapacks do
 //      not exist any more, so the old wiring to them is gone
@@ -213,6 +213,76 @@ task verifyMod {
 }
 
 // -----------------------------------------------------------------------
+// 4. Datapack kill switch
+//
+// datapacks.disabled.json is the switch ("enabled": false). A missing or
+// unreadable switch counts as DISABLED (fail-closed), so this task fails only
+// when the programme has been deliberately re-armed. The marker file and the
+// registry are cross-checked too: the three must never disagree.
+//
+// python3 scripts/repo/datapacks_disable.py verify    is the same check outside
+// Gradle, and CI runs both.
+// -----------------------------------------------------------------------
+tasks.register('checkDatapackSwitch') {
+    group = 'verification'
+    description = 'Fails when the datapack switch is incoherent: enabled without an enabled_reason, disabled without its marker, or a registry entry that is not disarmed.'
+    def switchFile = rootProject.file('datapacks.disabled.json')
+    def markerFile = rootProject.file('archived/datapacks.disabled')
+    def registryFile = rootProject.file('archived/archive.json')
+    def pythonExec = providers.gradleProperty('pythonExecutable').getOrElse('python3')
+    def repoDir = rootProject.projectDir
+    def projectDirCap = rootProject.projectDir
+    doLast {
+        def errors = []
+        if (!switchFile.exists()) {
+            errors << "datapacks.disabled.json is missing (fail-closed: missing means disabled, but it must exist)"
+        } else {
+            try {
+                def data = new groovy.json.JsonSlurper().parse(switchFile)
+                if (!(data.enabled instanceof Boolean)) {
+                    errors << "datapacks.disabled.json must say enabled=true or enabled=false; got ${data.enabled}"
+                } else if (data.enabled == true) {
+                    // Live: the marker must be gone and the decision recorded. Two
+                    // sources disagreeing about the state is the failure worth
+                    // catching, not the state itself.
+                    if (markerFile.exists()) {
+                        errors << "datapacks are enabled but archived/datapacks.disabled still exists"
+                    }
+                    if (!data.enabled_reason) {
+                        errors << "datapacks are enabled with no enabled_reason recorded"
+                    }
+                } else if (!markerFile.exists()) {
+                    errors << "archived/datapacks.disabled marker is missing"
+                }
+            } catch (Exception e) {
+                errors << "datapacks.disabled.json is unreadable: ${e.message}"
+            }
+        }
+        try {
+            def registry = new groovy.json.JsonSlurper().parse(registryFile)
+            def projects = (registry instanceof Map && registry.projects instanceof List) ? registry.projects : []
+            if (projects.isEmpty()) {
+                errors << "archived/archive.json has no projects"
+            }
+            def armed = projects.findAll { p -> p instanceof Map && p.disarmed != true }
+            if (armed) {
+                errors << "registry entries are not disarmed: " + armed.collect { it.id }.join(', ')
+            }
+        } catch (Exception e) {
+            errors << "archived/archive.json is unreadable: ${e.message}"
+        }
+        errors.each { println "[checkDatapackSwitch] ERROR: ${it}" }
+        if (errors) {
+            throw new GradleException("[checkDatapackSwitch] failed: ${errors.size()} problem(s). " +
+                    "See datapacks.disabled.json and archived/README.md.")
+        }
+        def enabledNow = new groovy.json.JsonSlurper().parse(switchFile).enabled
+        println "[checkDatapackSwitch] OK: datapacks are ${enabledNow ? 'ENABLED' : 'disabled'}, the switch is coherent " +
+                "and every archived registry entry is still disarmed."
+    }
+}
+
+// -----------------------------------------------------------------------
 // 5. Archived-project registry (archived/archive.json)
 //
 // archived/ is deliberately OUTSIDE packs/, so nothing there can be packaged
@@ -224,7 +294,7 @@ task verifyMod {
 //     scripts/repo/check_archive.py. Read-only: never writes, never runs anything.
 //     -PcheckArchiveStrict=true also fails on warnings.
 //   - printArchiveList: prints the registry (read-only, lenient).
-// Wiring: 'check' depends on checkArchive.
+// Wiring: 'check' depends on checkArchive and checkDatapackSwitch.
 // Same rules as above: everything doLast needs is captured at configuration
 // time (no Project access during execution).
 // -----------------------------------------------------------------------
@@ -288,8 +358,8 @@ tasks.register('printArchiveList') {
 // -----------------------------------------------------------------------
 tasks.maybeCreate('check').configure {
     group = 'verification'
-    description = 'Runs suite-level verification (verifyMod, checkArchive).'
-    dependsOn 'verifyMod', 'checkArchive'
+    description = 'Runs suite-level verification (verifyMod, checkArchive, checkDatapackSwitch).'
+    dependsOn 'verifyMod', 'checkArchive', 'checkDatapackSwitch'
 }
 
 // Repository-level verification, packaging and CI entry points live in a

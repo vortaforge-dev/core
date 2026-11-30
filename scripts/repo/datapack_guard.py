@@ -93,14 +93,15 @@ DATAPACK_FILE_GLOBS = (
 )
 # Live locations of the retired datapack tooling. Re-creating any of them is a
 # resurrection of the programme, not a new file.
-# Ward is the only retired path that stays blocked: it starts a Minecraft server
-# for tests, which the archival policy (archived/eol-kit) forbids in this repo.
-# Datapack tooling (dpgen, datapack_lint, lint_datapacks.sh, datapack-blocker,
-# template-datapack, merge-manifest) is no longer blocked: datapacks are allowed
-# while datapacks.disabled.json is enabled.
 RETIRED_LIVE_PATHS = (
+    "scripts/dpgen",
+    "scripts/datapack_lint",
+    "scripts/lint_datapacks.sh",
     "scripts/ward_ci.sh",
     "scripts/ward_guard.py",
+    "mods/datapack-blocker",
+    "examples/template-datapack",
+    "packs/merge-manifest.json",
     ".github/workflows/ward.yml",
 )
 # Paths where datapack-shaped fixtures are legitimate (tests must be able to
@@ -282,17 +283,10 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
     # 1. The live packs/ tree must stay empty. Deleting from it is the
     #    archiving path and is allowed (check_archive verifies the registry
     #    entry); adding or editing anything in it is blocked.
-    #    Since 2026-11-29 this follows the programme switch instead of being
-    #    unconditional: with datapacks.disabled.json at enabled=true, packs/ is
-    #    the live home for datapacks (the rule above still applies while the
-    #    switch is off, and rule 3 still requires the switch for any datapack path).
     if in_live_packs and p not in LIVE_PACKS_ALLOWED and status in ("A", "M", "C", "T", "R"):
-        enabled, why = datapacks_enabled(REPO_ROOT)
-        if not enabled:
-            return ("error", "live-packs-tree",
-                    f"packs/ must stay empty while datapacks are disabled ({why}); new or "
-                    "edited datapack content is blocked before it lands (archived/ is the "
-                    "only home for it)")
+        return ("error", "live-packs-tree",
+                "packs/ is retired and must stay empty; new or edited datapack content "
+                "is blocked before it lands (archived/ is the only home for it)")
 
     # 2. Deleting a live pack is the archiving step. Allowed, but the registry
     #    must be updated in the same change (check_archive enforces that).
@@ -349,10 +343,10 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
     # 5. Workflows that would run datapack tooling again.
     if p.startswith(".github/workflows/") and status in ("A", "C", "R"):
         stem = p.rsplit("/", 1)[-1].lower()
-        if "ward" in stem:
-            return ("warn", "ward-workflow",
-                    "the workflow name suggests the archived Ward harness, which starts "
-                    "a Minecraft server and must not be revived")
+        if any(word in stem for word in ("ward", "datapack", "pack")):
+            return ("warn", "datapack-workflow",
+                    "the workflow name suggests datapack tooling; the archived Ward "
+                    "harness must not be revived (it starts a Minecraft server)")
 
     # 6. Merge manifest must not reappear.
     if p == "packs/merge-manifest.json" and status != "D":

@@ -9,11 +9,10 @@ instruction files, without requiring an automated AI agent.
 
 ## Project and provenance
 
-**Datapacks are live again (restored 2026-11-29).** This monorepo ships Fabric mods
-and the datapacks under `packs/` while `datapacks.disabled.json` is enabled. The
-datapack generators, linters and test harnesses archived on 2026-11-05 stay in
-`archived/archive.json`, disarmed. `scripts/repo/datapack_guard.py` checks changes
-in `pre-commit` and `pre-push`. See `docs/ARCHIVAL.md`. The historical
+**Datapacks are retired (2026-11-05).** This monorepo now ships Fabric mods
+only; every datapack, datapack generator, linter and test harness is archived
+and disarmed in `archived/archive.json` and blocked by
+`scripts/repo/datapack_guard.py`. See `docs/ARCHIVAL.md`. The historical
 `archived/packs/macroEngine-Datapack-v26.3/THIRD_PARTY_LICENSES.md` is kept
 intact for reference.
 
@@ -77,12 +76,11 @@ current deployment: verify each pack's metadata and deployment separately.
    records, `CREDITS.md` and third-party licence notices intact. Pin
    third-party Actions by commit SHA and give workflows the minimum required
    permissions.
-10. **Datapack switch.** `datapacks.disabled.json` is `"enabled": true` (enabled
-    on 2026-11-06; the reason is recorded in the file). Turning it off again is a deliberate, reviewed
-    decision with a written reason (see `docs/ARCHIVAL.md`), never a side effect of
-    a cleanup. `archived/archive.json` entries stay `"disarmed": true`. The guard
-    must not be weakened or bypassed; the `datapack-guard` CI job is currently
-    disabled and must be re-enabled deliberately.
+10. **Do not re-arm the datapacks.** `datapacks.disabled.json` must stay
+    `"enabled": false`; `archived/archive.json` entries must stay
+    `"disarmed": true`; the guard and the `datapack-guard` CI job must not be
+    weakened or bypassed. Re-enabling is a deliberate, reviewed decision with a
+    written reason (see `docs/ARCHIVAL.md`), never a side effect of a cleanup.
 
 > **⚠️ Warning - a Minecraft server used to be started in exactly one place,
 > and that place is archived.** The Ward harness and its workflow now live in
@@ -95,7 +93,7 @@ current deployment: verify each pack's metadata and deployment separately.
 | Path | Contents |
 |---|---|
 | `mods/` | Fabric mods, each with its own Gradle subproject and version pins. |
-| `packs/` | Live datapacks (`vortex/`, `vf-macro-backport/`), restored 2026-11-29 while the switch is enabled. |
+| `packs/` | **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here. |
 | `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge/.github`). |
 | `scripts/git/hooks/` | `pre-commit` / `pre-push` guard hooks (`git config core.hooksPath scripts/git/hooks`). |
 | `datapacks.disabled.json` | The datapack kill switch (`"enabled": false`). |
@@ -111,8 +109,7 @@ In brief:
 
 ```bash
 ./gradlew verifyProject                  # guard + kill switch + archive registry + tests
-./gradlew checkArchive
-python3 scripts/repo/datapacks_disable.py verify
+./gradlew checkDatapackSwitch checkArchive
 ./gradlew packageProject
 ./gradlew ci
 ./gradlew buildAll

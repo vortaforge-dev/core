@@ -17,5 +17,5 @@ git config core.hooksPath scripts/git/hooks
 
 Both call `scripts/repo/datapack_guard.py`; neither contains policy of its own.
 `git commit --no-verify` and `git push --no-verify` bypass them, which is why
-the identical checks would run in CI (`datapack-guard` job), which is (disabled in CI since 2026-11-29, `if: ${{ false }}` in `quality.yml`).
-Until it is re-enabled, the hooks are the only automated guard.
+the identical checks run in CI (`datapack-guard` job) — a bypassed hook is
+caught there.

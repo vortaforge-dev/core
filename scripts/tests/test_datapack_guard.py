@@ -45,34 +45,6 @@ def guard_with_changes(changes: str) -> subprocess.CompletedProcess:
         os.unlink(handle.name)
 
 
-def guard_disabled_with_changes(changes: str) -> subprocess.CompletedProcess:
-    """Run a copy of the guard whose switch says disabled, against a synthetic change list.
-
-    The live-packs rule only applies while the programme is disabled; with the switch
-    enabled, packs/ is the live home. Testing the disabled behaviour therefore needs a
-    throw-away tree whose datapacks.disabled.json says enabled=false.
-    """
-    tree = tempfile.mkdtemp(prefix="guard-disabled-")
-    try:
-        shutil.copytree(ROOT / "scripts" / "repo", Path(tree) / "scripts" / "repo")
-        shutil.copytree(ROOT / "blocklist", Path(tree) / "blocklist")
-        (Path(tree) / "archived").mkdir()
-        shutil.copy(ROOT / "archived" / "archive.json", Path(tree) / "archived" / "archive.json")
-        switch = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8"))
-        switch["enabled"] = False
-        (Path(tree) / "datapacks.disabled.json").write_text(json.dumps(switch), encoding="utf-8")
-        handle = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8")
-        handle.write(changes)
-        handle.close()
-        try:
-            return run(Path(tree) / "scripts" / "repo" / "datapack_guard.py",
-                       "--files-from", handle.name, "--protect", "--no-remote")
-        finally:
-            os.unlink(handle.name)
-    finally:
-        shutil.rmtree(tree, ignore_errors=True)
-
-
 class DatapackClassification(unittest.TestCase):
     def test_mcfunction_and_pack_mcmeta_are_datapack_content(self):
         for path in ("packs/demo/data/demo/function/x.mcfunction",
@@ -98,8 +70,8 @@ class DatapackClassification(unittest.TestCase):
 
 
 class GuardRules(unittest.TestCase):
-    def test_new_pack_in_live_packs_tree_is_blocked_while_disabled(self):
-        result = guard_disabled_with_changes("A\tpacks/NewPack/pack.mcmeta\n"
+    def test_new_pack_in_live_packs_tree_is_blocked(self):
+        result = guard_with_changes("A\tpacks/NewPack/pack.mcmeta\n"
                                     "A\tpacks/NewPack/data/ns/function/run.mcfunction\n")
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("live-packs-tree", result.stdout)
@@ -184,17 +156,12 @@ class GuardRules(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout)
 
     def test_reviving_retired_tooling_is_blocked(self):
-        for path in ("scripts/ward_ci.sh", ".github/workflows/ward.yml"):
+        for path in ("scripts/dpgen/builder.js", "scripts/ward_ci.sh",
+                     "mods/datapack-blocker/build.gradle", ".github/workflows/ward.yml"):
             with self.subTest(path=path):
                 result = guard_with_changes(f"A\t{path}\n")
                 self.assertEqual(result.returncode, 1, result.stdout)
                 self.assertIn("retired-tooling", result.stdout)
-
-    def test_datapack_tooling_is_not_blocked_while_the_switch_is_on(self):
-        # Datapack tooling was archived with the programme; with the switch on it is
-        # no longer a prohibited path (only Ward stays blocked).
-        result = guard_with_changes("A\tscripts/dpgen/builder.js\n")
-        self.assertNotIn("retired-tooling", result.stdout)
 
     def test_merge_manifest_cannot_reappear(self):
         result = guard_with_changes("A\tpacks/merge-manifest.json\n")
@@ -492,34 +459,27 @@ class Wiring(unittest.TestCase):
                     f"quality.yml job '{job_id}' requests {sorted(widened_caller)}, which the "
                     "caller build.yml does not grant - GitHub fails with startup_failure")
 
-    def test_ci_guard_job_is_disabled_and_gate_does_not_wait_for_it(self):
-        # Maintainer request (2026-11-29): the Datapack guard job is disabled.
-        # The job is kept in the file so it can be re-enabled by removing one
-        # line; the gate must then not depend on it.
+    def test_ci_runs_the_guard_before_verification(self):
         quality = self.read(".github", "workflows", "quality.yml")
         self.assertIn("datapack-guard:", quality)
-        self.assertIn("if: ${{ false }}", quality)
-        self.assertIn("needs: [verify]", quality)
-        self.assertNotIn("needs: [datapack-guard, verify]", quality)
+        self.assertIn("scripts/repo/datapack_guard.py", quality)
+        self.assertIn("needs: [datapack-guard, verify]", quality)
         # guigenmc was archived with the datapack programme; it must not come back.
         self.assertNotIn("guigenmc-package", quality)
         self.assertNotIn("gui_generator", quality)
+        # The guard job must appear before the verify job in the file, so a
+        # reader sees it first and the gate wiring is obvious.
+        self.assertLess(quality.index("datapack-guard:"), quality.index("\n  verify:"))
         self.assertIn("scripts/repo/datapacks_disable.py verify", quality)
-        # The disabled job must not call tools that no longer exist.
-        self.assertNotIn("pack_warning.py", quality)
 
-    def test_gradle_no_longer_wires_datapack_specific_tasks(self):
-        # 2026-11-29: guardArchives and checkDatapackSwitch were removed from Gradle
-        # (datapacks restored). The guard and the switch still run as Python in CI.
+    def test_gradle_wires_guard_and_switch(self):
         tasks = self.read("build-logic", "project-tasks.gradle")
+        self.assertIn("tasks.register('guardArchives'", tasks)
+        self.assertIn("scripts/repo/datapack_guard.py", tasks)
+        self.assertIn("dependsOn 'guardArchives', 'checkDatapackSwitch', 'checkArchive'", tasks)
         root = self.read("build.gradle")
-        self.assertNotIn("tasks.register('guardArchives'", tasks)
-        self.assertNotIn("tasks.register('checkDatapackSwitch')", root)
-        self.assertIn("dependsOn 'checkArchive', 'checkOriginWatermarks', 'testRepository', 'verifyMod'", tasks)
-        self.assertIn("origin_watermarks.py", tasks)
+        self.assertIn("tasks.register('checkDatapackSwitch')", root)
         self.assertIn("scripts/repo/check_archive.py", root)
-        workflow = self.read(".github", "workflows", "quality.yml")
-        self.assertIn("datapack_guard.py", workflow)
 
     def test_default_gradle_graph_has_no_pack_tasks(self):
         root = self.read("build.gradle")
@@ -692,13 +652,9 @@ class LabelCannotBypassContentChecks(unittest.TestCase):
         pack = Path(tmp) / "packs" / "Sneaky"
         (pack / "data" / "sneaky" / "function").mkdir(parents=True)
         (pack / "pack.mcmeta").write_text('{"pack":{"pack_format":121}}', encoding="utf-8")
-        # 'A' = added; an added pack must be refused regardless of any label
-        # while the programme is disabled.
+        # 'A' = added; an added pack must be refused regardless of any label.
         report = datapack_guard.Report("test")
-        from unittest import mock
-        with mock.patch.object(datapack_guard, "datapacks_enabled",
-                               return_value=(False, "test: switch disabled")):
-            datapack_guard.check_changes(report, [
+        datapack_guard.check_changes(report, [
             ("A", "packs/Sneaky/pack.mcmeta"),
             ("A", "packs/Sneaky/data/sneaky/function/a.mcfunction"),
         ])
