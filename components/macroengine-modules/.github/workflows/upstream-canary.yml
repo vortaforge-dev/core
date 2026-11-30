@@ -2,7 +2,7 @@
 #
 # The input to this repository lives in another one.
 #
-# `packs/` is generated from vortaforge/core's archived macroEngine pack. That
+# `packs/` is generated from vortaforge-dev/core's archived macroEngine pack. That
 # means the split can break without a single commit landing here: someone edits a
 # function id, adds a namespace, or renames a folder upstream, and the next CI run
 # is the first anyone hears about it. If that happens on a quiet week, nothing is
@@ -32,7 +32,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REPO: vortaforge/core
+  SOURCE_REPO: vortaforge-dev/core
   SOURCE_PACK: archived/packs/macroEngine-Datapack-v26.3
   JAVA_VERSION: "25"
 

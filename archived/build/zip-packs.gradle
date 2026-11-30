@@ -1,7 +1,7 @@
 // =============================================================================
 // ARCHIVED - Section 4 - zipPacks
 //
-// Extracted verbatim from the root build.gradle of vortaforge/core on
+// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 // 2026-11-05, when the datapack programme was retired (see archived/README.md
 // and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 // the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -88,7 +88,7 @@ tasks.register('zipPacks') {
         // 2. Pre-zip warning + confirmation.
         def watermarks = findOriginWatermarks(packsRoot)
         println "==================================================================="
-        println "vortaforge/core - Unlicense (public domain)"
+        println "vortaforge-dev/core - Unlicense (public domain)"
         println "See LICENSE for full license text and NOTICE.md / CONTRIBUTING.md"
         println "for the project's usage and _vc_origin.mcfunction watermark policy."
         println "-------------------------------------------------------------------"

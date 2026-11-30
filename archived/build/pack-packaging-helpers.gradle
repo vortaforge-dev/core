@@ -1,7 +1,7 @@
 // =============================================================================
 // ARCHIVED - Section 3b - copy/zip helpers used by zipPacks
 //
-// Extracted verbatim from the root build.gradle of vortaforge/core on
+// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 // 2026-11-05, when the datapack programme was retired (see archived/README.md
 // and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 // the live build: settings.gradle does not scan archived/, and no build.gradle

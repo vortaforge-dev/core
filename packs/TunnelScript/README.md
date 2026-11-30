@@ -1,6 +1,6 @@
 # TunnelScript
 
-> ⚠️ **Archived.** This pack is archived and no longer maintained. The `vortaforge/core` datapacks are being superseded by [Fabric](https://fabricmc.net/) mods. Existing worlds using this pack will continue to work, but no new features or fixes are planned.
+> ⚠️ **Archived.** This pack is archived and no longer maintained. The `vortaforge-dev/core` datapacks are being superseded by [Fabric](https://fabricmc.net/) mods. Existing worlds using this pack will continue to work, but no new features or fixes are planned.
 
 A small command-running library for Minecraft data packs. The idea is simple:
 instead of copy-pasting the same `execute`/`function` boilerplate everywhere,

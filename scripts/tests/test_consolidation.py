@@ -23,5 +23,5 @@ class Consolidation(unittest.TestCase):
   for a in manifest:
    p=base/(str(a['id'])+'-'+a['name']);self.assertEqual(p.stat().st_size,a['size']);self.assertEqual(digest(p),a['sha256']);self.assertTrue(a['digest_verified'])
  def test_components_are_separate_and_no_server_job_is_added(self):
-  settings=(ROOT/'settings.gradle').read_text(encoding='utf-8');self.assertNotIn("'components'",settings);workflow=(ROOT/'.github/workflows/macroengine-modules.yml').read_text(encoding='utf-8');self.assertIn('tools/test_module_removal.py',workflow);self.assertIn('check dist',workflow);self.assertNotIn('server.jar',workflow);self.assertNotIn('eula=true',workflow);self.assertNotIn('vortaforge/macroengine-modules',workflow)
+  settings=(ROOT/'settings.gradle').read_text(encoding='utf-8');self.assertNotIn("'components'",settings);workflow=(ROOT/'.github/workflows/macroengine-modules.yml').read_text(encoding='utf-8');self.assertIn('tools/test_module_removal.py',workflow);self.assertIn('check dist',workflow);self.assertNotIn('server.jar',workflow);self.assertNotIn('eula=true',workflow);self.assertNotIn('vortaforge-dev/macroengine-modules',workflow)
 if __name__=='__main__':unittest.main()

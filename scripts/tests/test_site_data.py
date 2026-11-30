@@ -83,7 +83,7 @@ class FailClosed(unittest.TestCase):
         self._patch(handler)
         self.mod.time.sleep = lambda _s: None
         out = os.path.join(tempfile.mkdtemp(), "site-data.json")
-        self.assertEqual(self.mod.build(out, "vortaforge/core", None), 0)
+        self.assertEqual(self.mod.build(out, "vortaforge-dev/core", None), 0)
         self.assertEqual(calls["n"], 3)
 
     def test_gives_up_after_three_attempts(self):
@@ -91,7 +91,7 @@ class FailClosed(unittest.TestCase):
         self.mod.time.sleep = lambda _s: None
         out = os.path.join(tempfile.mkdtemp(), "site-data.json")
         with self.assertRaises(self.mod.BuildError):
-            self.mod.build(out, "vortaforge/core", None)
+            self.mod.build(out, "vortaforge-dev/core", None)
         self.assertEqual(len(self.requests), 3)
         self.assertFalse(os.path.exists(out), "a failed build must not write a snapshot")
 
@@ -99,14 +99,14 @@ class FailClosed(unittest.TestCase):
         self._patch(lambda url, token: (200, []))
         out = os.path.join(tempfile.mkdtemp(), "site-data.json")
         with self.assertRaises(self.mod.BuildError):
-            self.mod.build(out, "vortaforge/core", None)
+            self.mod.build(out, "vortaforge-dev/core", None)
         self.assertFalse(os.path.exists(out))
 
     def test_missing_mods_directory_is_fatal(self):
         self._patch(lambda url, token: (404, None))
         out = os.path.join(tempfile.mkdtemp(), "site-data.json")
         with self.assertRaises(self.mod.BuildError):
-            self.mod.build(out, "vortaforge/core", None)
+            self.mod.build(out, "vortaforge-dev/core", None)
 
     def test_bad_repository_form_is_rejected_before_any_request(self):
         self._patch(lambda url, token: (200, []))
@@ -128,12 +128,12 @@ class Snapshot(unittest.TestCase):
 
     def test_snapshot_marks_enabled_packs_unpublished_and_is_deterministic(self):
         out = os.path.join(tempfile.mkdtemp(), "nested", "site-data.json")
-        self.assertEqual(self.mod.build(out, "vortaforge/core", "secret-token"), 0)
+        self.assertEqual(self.mod.build(out, "vortaforge-dev/core", "secret-token"), 0)
         data = json.loads(pathlib.Path(out).read_text(encoding="utf-8"))
         self.assertEqual(data["schemaVersion"], 1)
         self.assertTrue(data["datapacksEnabled"])
         self.assertFalse(data["datapacksPublished"])
-        self.assertEqual(data["repository"], "vortaforge/core")
+        self.assertEqual(data["repository"], "vortaforge-dev/core")
         self.assertEqual([m["name"] for m in data["mods"]], ["afk-manager"])
         # No pack/release data may come back into the snapshot.
         raw = pathlib.Path(out).read_text(encoding="utf-8")
@@ -142,7 +142,7 @@ class Snapshot(unittest.TestCase):
 
     def test_token_is_never_written_into_the_snapshot(self):
         out = os.path.join(tempfile.mkdtemp(), "site-data.json")
-        self.mod.build(out, "vortaforge/core", "ghp_SHOULD_NOT_APPEAR")
+        self.mod.build(out, "vortaforge-dev/core", "ghp_SHOULD_NOT_APPEAR")
         self.assertNotIn("ghp_SHOULD_NOT_APPEAR", pathlib.Path(out).read_text(encoding="utf-8"))
 
 

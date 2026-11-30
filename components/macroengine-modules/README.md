@@ -1,8 +1,8 @@
 # macroengine-modules
 
-The macroEngine Modules project is now maintained inside [vortaforge/core](https://github.com/vortaforge/core/tree/main/components/macroengine-modules). Its historical Git refs are retained in `recovery/macroengine-modules.bundle`. The original nested `.github/workflows` are preserved as historical references; only workflows under the core repository's top-level `.github/workflows` can run.
+The macroEngine Modules project is now maintained inside [vortaforge-dev/core](https://github.com/vortaforge-dev/core/tree/main/components/macroengine-modules). Its historical Git refs are retained in `recovery/macroengine-modules.bundle`. The original nested `.github/workflows` are preserved as historical references; only workflows under the core repository's top-level `.github/workflows` can run.
 
-[![CI](https://github.com/vortaforge/core/actions/workflows/macroengine-modules.yml/badge.svg)](https://github.com/vortaforge/core/actions/workflows/macroengine-modules.yml)
+[![CI](https://github.com/vortaforge-dev/core/actions/workflows/macroengine-modules.yml/badge.svg)](https://github.com/vortaforge-dev/core/actions/workflows/macroengine-modules.yml)
 
 **macroEngine**, split from one data pack into **a core plus independent modules**.
 The arrangement mirrors Fabric API: the core carries the engine, each module
@@ -233,7 +233,7 @@ overwritten — people have downloaded those jars.
 
 The awkward thing all three have in common: `packs/` is not committed, so a fresh
 checkout has nothing to build. Each job fetches the source pack from
-`vortaforge/core` and re-runs the split. That is deliberate — the split is the
+`vortaforge-dev/core` and re-runs the split. That is deliberate — the split is the
 product, and a CI that only built previously generated output would never catch a
 regression in the splitter itself.
 
@@ -244,7 +244,7 @@ that nobody reviewed. The only way to notice is to diff against the layout a hum
 looked at once — which is what `tools/check_shape.py` does.
 
 Fork pull requests need no secrets: the source pack is public, so the token falls
-back to the workflow's own. If `vortaforge/core` ever goes private, set
+back to the workflow's own. If `vortaforge-dev/core` ever goes private, set
 `SOURCE_READ_TOKEN`.
 
 ## Writing your own module

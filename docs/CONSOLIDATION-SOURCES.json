@@ -11,6 +11,7 @@
       "source": ".github/ISSUE_TEMPLATE/config.yml",
       "destination": "archived/tools/vortex-source/ci-source/ISSUE_TEMPLATE/config.yml",
       "sha256": "6acd5aad91c13ae56f6f854e1546554f1402173e696a354dd54f7300da4bff49",
+      "migrated_sha256": "38a1be10e188208c698bfe008d1c0a654fbace6e617d44099146007a3b4a4ba0",
       "mode": "0o664"
     },
     {
@@ -139,7 +140,8 @@
       "source": "README.md",
       "destination": "archived/tools/vortex-source/README.md",
       "sha256": "550330e153901947d36ac4987c65aef2258e7ac1a4acb4b5b2948374c7dc7c55",
-      "mode": "0o664"
+      "mode": "0o664",
+      "migrated_sha256": "8f9f72bfa8d3be7feb2474fa40e8a77559a795c95ee2330f21a9f0fa3f8a38d2"
     },
     {
       "repository": "vortex",
@@ -3994,7 +3996,7 @@
       "destination": "archived/tools/vortex-source/vortex-dp-1.21.8/data/vortex/function/api/notice/show.mcfunction",
       "sha256": "d7895b5b22f29007c0a50c8af8fdcf96787d4afd0e44d9fd961b1497679f70a2",
       "mode": "0o664",
-      "migrated_sha256": "60bba5e588144e1099b74dffd0159994588e641ca362ed3cbc174803acb0065e",
+      "migrated_sha256": "6b7bf63d7deeaaae46dc580df66d6a060b19199c726509788caf27d44631fd5f",
       "post_migration_change": "experimental EOL lifecycle guard"
     },
     {
@@ -20932,7 +20934,7 @@
       "destination": "archived/tools/vortex-source/vortex-dp/data/vortex/function/api/notice/show.mcfunction",
       "sha256": "d7895b5b22f29007c0a50c8af8fdcf96787d4afd0e44d9fd961b1497679f70a2",
       "mode": "0o664",
-      "migrated_sha256": "a78ead801a3a22d5d84ac071ff2d69107abd80caeed11d85953bdccf8c18a7c8",
+      "migrated_sha256": "b1617394359e4d79c2188862c7a599e18bbbccd566f1bb7236bb21e50c9ae5be",
       "post_migration_change": "experimental EOL lifecycle guard"
     },
     {
@@ -34331,7 +34333,8 @@
       "source": ".github/workflows/ci.yml",
       "destination": "components/macroengine-modules/.github/workflows/ci.yml",
       "sha256": "c1a61459f16746aa8a04dc1fde98c8da2ee671e4931a53f8b16c737f48fb1a5e",
-      "mode": "0o664"
+      "mode": "0o664",
+      "migrated_sha256": "3f6bc9a7efd3276715a4d45c076b118e260dc8eec79fbf3be7e0e6555a5caeff"
     },
     {
       "repository": "macroengine-modules",
@@ -34339,7 +34342,8 @@
       "source": ".github/workflows/release.yml",
       "destination": "components/macroengine-modules/.github/workflows/release.yml",
       "sha256": "c8157ddda4dfc78a6dbcb09cb18c0a02d7228e4be7e43b17fb9a8ee70babeb27",
-      "mode": "0o664"
+      "mode": "0o664",
+      "migrated_sha256": "7b6ed2f9ba385df7a87eb9941b31acad5dbfa570804d1af16cd907d156545c6d"
     },
     {
       "repository": "macroengine-modules",
@@ -34347,7 +34351,8 @@
       "source": ".github/workflows/upstream-canary.yml",
       "destination": "components/macroengine-modules/.github/workflows/upstream-canary.yml",
       "sha256": "f6c27548e33f2a32a6fffc4090fe042e324b1def5e969225de327709c63d9635",
-      "mode": "0o664"
+      "mode": "0o664",
+      "migrated_sha256": "e0b3850ef7544c9f7362dfe9639c9c9d3f9b3010f21953df968d38b921e2d15b"
     },
     {
       "repository": "macroengine-modules",
@@ -34380,7 +34385,7 @@
       "destination": "components/macroengine-modules/README.md",
       "sha256": "e21d2f3c8296977ab4b69163f0e903c0f51a74930e4966d92aee415997720e89",
       "mode": "0o664",
-      "migrated_sha256": "eca8d0ad5e7c61c3ed8fc3f50b0f59f63c4339804f2af0a8a74bb1f7959160a9",
+      "migrated_sha256": "99739b4e5c170870303c3c416bc71593cca4d58e0ff8fe8bf44676e4cd4e8561",
       "change": "Updated project location and CI links; original bytes retained in Git history and recovery bundle."
     },
     {
@@ -34511,7 +34516,8 @@
       "source": "tools/summarize.py",
       "destination": "components/macroengine-modules/tools/summarize.py",
       "sha256": "2cd150174283ac56b2be1a22dee618150fcf8cfea063ccdb816712c178b1f4ea",
-      "mode": "0o664"
+      "mode": "0o664",
+      "migrated_sha256": "4dc4dc72cdb8b9b2b29ca78f2e479d8f4ae0c3bc620781c927da2455af3468ac"
     },
     {
       "repository": "macroengine-modules",

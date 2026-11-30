@@ -2,7 +2,7 @@ name: Download public VortaForge repository
 description: Clone a public vortaforge repository at a chosen ref into a new workspace directory.
 inputs:
   repository:
-    description: Repository name or vortaforge/name; only public repositories in vortaforge are accepted.
+    description: Repository name or vortaforge-dev/name; only public repositories in vortaforge are accepted.
     required: true
   ref:
     description: Branch, tag, or full commit SHA; pin to a reviewed SHA for reproducibility.

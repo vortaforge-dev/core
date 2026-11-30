@@ -7,18 +7,18 @@
 > before you plan any reversal.
 
 This page covers the patches that implement the 2026-11-05 datapack retirement
-in `vortaforge/core`. The full system description, in one language, is
+in `vortaforge-dev/core`. The full system description, in one language, is
 [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md). The policy itself is
 [`archived/README.md`](archived/README.md).
 
 | Repository | Patch |
 |---|---|
-| `vortaforge/core` | `archived/patches/0001-chore-datapacks-retire-the-datapack-programme-arm-th.patch` |
-| `vortaforge/.github` | `archived/patches-gh/0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch` |
+| `vortaforge-dev/core` | `archived/patches/0001-chore-datapacks-retire-the-datapack-programme-arm-th.patch` |
+| `vortaforge-dev/.github` | `archived/patches-gh/0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch` |
 
-Order matters: apply `core` first, then `vortaforge/.github`.
+Order matters: apply `core` first, then `vortaforge-dev/.github`.
 
-## 1. `vortaforge/core`
+## 1. `vortaforge-dev/core`
 
 ```bash
 git clone https://github.com/vortaforge-dev/core.git
@@ -39,7 +39,7 @@ git apply --check archived/patches/0001-*.patch
 git apply         archived/patches/0001-*.patch
 ```
 
-## 2. `vortaforge/.github` (after `core`)
+## 2. `vortaforge-dev/.github` (after `core`)
 
 ```bash
 git clone https://github.com/vortaforge-dev/.github.git

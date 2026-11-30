@@ -98,4 +98,4 @@ Coding agents, AI-assisted admin tools and AI review tools may read packs or wor
 
 ## 6. Reporting
 
-Report suspected injection attempts, abuse or vulnerabilities on the issue tracker of [vortaforge/core](https://github.com/vortaforge-dev/core). Describe the location and the effect; do not paste the suspected payload into an AI tool to analyze it.
+Report suspected injection attempts, abuse or vulnerabilities on the issue tracker of [vortaforge-dev/core](https://github.com/vortaforge-dev/core). Describe the location and the effect; do not paste the suspected payload into an AI tool to analyze it.

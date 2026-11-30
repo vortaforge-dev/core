@@ -6,7 +6,7 @@ declare(strict_types=1);
  *
  * STATUS: ARCHIVED, and superseded. This script belonged to the GitHub Pages
  * download page that this repository no longer publishes; the documentation
- * build moved to the `vortaforge/docs` repository, where
+ * build moved to the `vortaforge-dev/docs` repository, where
  * `tools/build_docs_index.php` generates the page index instead. The file is
  * kept because it is the record of how the old snapshot was produced, not
  * because anything runs it. `archived/` is not a build root.
@@ -20,7 +20,7 @@ declare(strict_types=1);
  *
  * Usage:   php scripts/site/build_site_data.php --out=_site/data/site-data.json
  * Env:     GITHUB_TOKEN       optional, raises the API rate limit; never printed
- *          GITHUB_REPOSITORY  optional, "owner/repo" (default vortaforge/core)
+ *          GITHUB_REPOSITORY  optional, "owner/repo" (default vortaforge-dev/core)
  * Exit:    0 on success, 1 on any API/IO failure (so a bad snapshot is never
  *          deployed over a good one).
  *
@@ -142,7 +142,7 @@ if (!is_string($out) || $out === '') {
     fail('missing --out=<path>');
 }
 
-$repository = getenv('GITHUB_REPOSITORY') ?: 'vortaforge/core';
+$repository = getenv('GITHUB_REPOSITORY') ?: 'vortaforge-dev/core';
 if (!preg_match('#^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$#', $repository)) {
     fail('GITHUB_REPOSITORY is not in owner/repo form');
 }

@@ -1,6 +1,6 @@
 # Vortex and macroEngine Modules consolidation
 
-This change moves the source trees to `vortaforge/core` while preserving their original main histories as merge parents. Complete observed upstream Git refs, including pull-request refs, are retained in verified recovery bundles:
+This change moves the source trees to `vortaforge-dev/core` while preserving their original main histories as merge parents. Complete observed upstream Git refs, including pull-request refs, are retained in verified recovery bundles:
 
 - `archived/tools/vortex-source/recovery/vortex.bundle`
 - `components/macroengine-modules/recovery/macroengine-modules.bundle`

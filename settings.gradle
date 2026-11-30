@@ -1,5 +1,5 @@
 // =============================================================================
-// vortaforge/core - settings.gradle
+// vortaforge-dev/core - settings.gradle
 //
 // Responsible for:
 //   1. Plugin repositories (pluginManagement).

@@ -1,4 +1,4 @@
-# Location in vortaforge/core
+# Location in vortaforge-dev/core
 
 This directory contains the macroengine-modules project, including its own standalone Gradle build and Fabric-module generator. It remains separate from the root Gradle scan, so the move does not silently change existing `mods/` projects or their build.
 

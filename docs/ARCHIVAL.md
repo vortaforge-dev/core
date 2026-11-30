@@ -5,7 +5,7 @@
 
 > [!NOTE]
 > **Patches:** `archived/patches/` (core) and `archived/patches-gh/`
-> (`vortaforge/.github`). Validated with 31 registry entries, 90 Python tests
+> (`vortaforge-dev/.github`). Validated with 31 registry entries, 90 Python tests
 > and Gradle 9.8.2. Installation steps: [`INSTALL.md`](../INSTALL.md).
 
 This document describes the 2026-11-05 retirement and the bounded reactivation
@@ -23,7 +23,7 @@ validation. The original retirement rationale is in
 | Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 | Hooks | `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push` | run the guard before a commit/push |
 | CI | `.github/workflows/quality.yml`, `verify` job | passes the PR/push base SHA into Gradle `guardArchives`; the canonical graph checks registry, switch and tests |
-| Org-wide mirror | `vortaforge/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
+| Org-wide mirror | `vortaforge-dev/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
 | Preserved Gradle sources | `archived/build/*.gradle` | selected scripts are applied to validate/package the live allowlisted packs |
 ---
 
@@ -48,7 +48,7 @@ git apply         archived/patches/0001-*.patch
 
 `git am` recreates the commits (new hashes); it does not rewrite `main`.
 
-### 2. `vortaforge/.github` (organisation-wide)
+### 2. `vortaforge-dev/.github` (organisation-wide)
 
 ```bash
 git clone https://github.com/vortaforge-dev/.github.git && cd .github

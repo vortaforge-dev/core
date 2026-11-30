@@ -552,7 +552,7 @@ Decision (maintainer): the project is Unlicense; older repos that carried MIT ar
 
 | Path | Change |
 |---|---|
-| `mods/*/fabric.mod.json`, `packs/RTWrapper/rtwrapper-fabric/.../fabric.mod.json` | `authors` entry `vortacraftmc` -> `VortaForge` (the `Runtoolkit (original source)` credit is kept); `contact.sources` now `https://github.com/vortaforge/core`. `datapack-fixer` gained a `contact` block. |
+| `mods/*/fabric.mod.json`, `packs/RTWrapper/rtwrapper-fabric/.../fabric.mod.json` | `authors` entry `vortacraftmc` -> `VortaForge` (the `Runtoolkit (original source)` credit is kept); `contact.sources` now `https://github.com/vortaforge-dev/core`. `datapack-fixer` gained a `contact` block. |
 | `packs/*/NOTICE`, `scripts/origin_watermarks.py` (+ 20 regenerated watermark headers) | Copyright holder now `Legends11 / VortaForge (formerly Runtoolkit)` / `VortaForge (formerly Runtoolkit)`. |
 | `packs/DailyBonus`, `packs/QuickShare` `pack.mcmeta` | Description credits VortaForge. |
 | `scripts/gui_generator/pyproject.toml`, `scripts/dpgen/package.json` | Author set to `VortaForge`. |
@@ -728,7 +728,7 @@ kept), the datapack Gradle logic was extracted verbatim from the root
 rebuilt as schema v2 with a `reason` for every entry, and the enforcement was
 added: `scripts/datapack_guard.py`, `scripts/datapacks_disable.py`,
 `blocklist/blocklist.json`, `.githooks/`, the `datapack-guard` CI job and the
-org-wide sync in `vortaforge/.github`.
+org-wide sync in `vortaforge-dev/.github`.
 
 **Verified (run here):** `python3 scripts/check_archive.py --strict` (28
 entries, 0 errors), `scripts/datapacks_disable.py verify` (0 problems), the
@@ -742,7 +742,7 @@ throw-away copy) against Gradle 9.8.2 on JDK 21.
 `guigenmc` install), a full `./gradlew ci` with the real `mods/` tree (Fabric
 Loom needs network and a long build), the archived Ward runtime tests (a
 Minecraft server must not be started), and any in-game behaviour. The
-`vortaforge/.github` workflow was validated as YAML only; it has not run.
+`vortaforge-dev/.github` workflow was validated as YAML only; it has not run.
 
 **Not a claim of quality:** the retirement reason records that the datapacks
 lacked type safety, a security model, debugging and warnings and scored low in

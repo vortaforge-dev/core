@@ -1,6 +1,6 @@
 # LeftClickDetection
 
-> ⚠️ **Archived.** This pack is archived and no longer maintained. The `vortaforge/core` datapacks are being superseded by [Fabric](https://fabricmc.net/) mods. Existing worlds using this pack will continue to work, but no new features or fixes are planned.
+> ⚠️ **Archived.** This pack is archived and no longer maintained. The `vortaforge-dev/core` datapacks are being superseded by [Fabric](https://fabricmc.net/) mods. Existing worlds using this pack will continue to work, but no new features or fixes are planned.
 
 A datapack for detecting left-clicks
 
