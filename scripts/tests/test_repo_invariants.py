@@ -138,7 +138,12 @@ class ReleaseAssetPreservationInvariants(unittest.TestCase):
         self.assertIn("\n  publish:\n", build)
         publish = build.split("\n  publish:\n", 1)[1]
         publish = re.split(r"(?m)^  [A-Za-z_][A-Za-z0-9_-]*:\s*$", publish, maxsplit=1)[0]
-        self.assertRegex(publish, r"(?m)^    if: \$\{\{ false \}\}$")
+        self.assertRegex(
+            publish,
+            r"(?m)^    if: \$\{\{ github\.ref == 'refs/heads/main' "
+            r"&& \(github\.event_name == 'push' "
+            r"\|\| github\.event_name == 'workflow_dispatch'\) \}\}$",
+        )
         self.assertIn("          overwrite_files: false", publish)
         self.assertNotIn("gh release delete-asset", publish)
         self.assertIn("Retained older release assets", publish)
