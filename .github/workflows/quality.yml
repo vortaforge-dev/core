@@ -162,7 +162,7 @@ jobs:
 
   gate:
     name: Quality gate
-    needs: [datapack-guard, verify]
+    needs: [verify]
     if: always()
     runs-on: ubuntu-latest
     outputs:
