@@ -247,3 +247,14 @@ tasks.register('checkOriginWatermarks') {
     }
 }
 
+[
+    findOriginWatermarks: findOriginWatermarks,
+    findPackDirs: findPackDirs,
+    findMissingWatermarks: findMissingWatermarks,
+    copyDirRecursive: copyDirRecursive,
+    zipDirectory: zipDirectory,
+    isLicenseNoticeName: isLicenseNoticeName,
+].each { name, helper ->
+    rootProject.ext.set(name.toString(), helper)
+}
+

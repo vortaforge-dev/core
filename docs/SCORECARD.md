@@ -6,6 +6,9 @@ its row, the defects behind a low score are listed, and the ones that were
 fixed in this same change say so. Nothing here is aspirational: an unqualified
 score means the state of the tree as committed.
 
+This is a historical snapshot from 2026-11-05, before datapack support was
+re-enabled on 2026-11-30; it is not a description of the current live pack tree.
+
 **Scoring scale:** 9–10 exemplary · 7–8 good, minor gaps · 5–6 adequate, real
 gaps · 3–4 weak · 0–2 broken or unfit.
 

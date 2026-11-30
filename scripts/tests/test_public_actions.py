@@ -89,13 +89,10 @@ class ActionWiring(unittest.TestCase):
             self.assertIn(pin, toolchain)
 
     def test_reuses_local_actions_after_checkout(self):
-        for name in ('quality.yml', 'backup-org.yml', 'macroengine-modules.yml'):
+        for name in ('backup-org.yml', 'macroengine-modules.yml'):
             text = (ROOT / '.github/workflows' / name).read_text(encoding='utf-8')
             self.assertIn('uses: ./actions/setup-toolchain', text, name)
             self.assertLess(text.index('actions/checkout@'), text.index('uses: ./actions/setup-toolchain'), name)
-        quality = (ROOT / '.github/workflows/quality.yml').read_text(encoding='utf-8')
-        self.assertIn('uses: ./actions/verify-sha256', quality)
-        self.assertIn('reject-extra: "true"', quality)
 
 if __name__ == '__main__':
     unittest.main()

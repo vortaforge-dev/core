@@ -71,6 +71,16 @@ def vcReadTagValues = { groovy.json.JsonSlurper slurper, File tagFile ->
     }
 }
 
+[
+    vcIsValidNamespace: vcIsValidNamespace,
+    vcSanitizePackId: vcSanitizePackId,
+    vcJsonEscape: vcJsonEscape,
+].each { name, helper ->
+    rootProject.ext.set(name.toString(), helper)
+}
+
+def findPackDirs = rootProject.ext.get('findPackDirs')
+
 tasks.register('checkPacks') {
     group = 'verification'
     description = 'Validates every pack under packs/: pack.mcmeta (format range, description, overlays, filter), every JSON under data/, namespace rules, and load/tick + function reference resolution. Warnings fail the build only with -PcheckPacksStrict=true; -PcheckPacksJson=mcmeta checks pack.mcmeta files only; -PcheckPacksReport=<path> also writes a JSON summary to that path.'

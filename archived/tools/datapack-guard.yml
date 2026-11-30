@@ -1,0 +1,133 @@
+  datapack-guard:
+    name: Datapack guard (new datapacks, blocklist, kill switch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    # Read-only by design: the guard never writes to the repository, it only
+    # reads the diff, the registry and the blocklist through `git` and the
+    # event payload.
+    #
+    # Do NOT add `pull-requests:` here. A called (reusable) workflow may only
+    # narrow the permissions granted by its caller, never widen them: build.yml
+    # grants `contents: read` and requesting more made the whole CI run fail
+    # with an unexplained `startup_failure`. PR metadata arrives through the
+    # event payload (github.event.pull_request.*), which needs no token scope.
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: ./actions/setup-toolchain
+        with:
+          python-version: "3.12"
+
+      - name: Guard the archive (diff, blocklist, registry, kill switch)
+        shell: bash
+        env:
+          # Metadata only, never credentials. The numeric id is the
+          # rename-proof identifier: a blocked account that changes its login
+          # still matches its `user_ids` entry.
+          PR_AUTHOR: ${{ github.event.pull_request.user.login || github.actor }}
+          PR_AUTHOR_ID: ${{ github.event.pull_request.user.id || github.event.sender.id }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          # Fail-closed: an unknown base or label state must not silently pass.
+          if [ -n "${GITHUB_BASE_REF:-}" ]; then
+            base="$(git merge-base "origin/${GITHUB_BASE_REF}" "$PR_SHA" 2>/dev/null || true)"
+            if [ -z "$base" ]; then
+              echo "::error title=Guard base ref::Could not compute a merge base for ${GITHUB_BASE_REF}."
+              exit 1
+            fi
+            args=(--base "$base")
+          else
+            base="$(git rev-list --max-parents=0 HEAD | tail -n 1)"
+            args=(--base "$base")
+          fi
+
+          # A present `datapack-approved` label is the only documented override.
+          case ",${PR_LABELS:-}," in
+            *",datapack-approved,"*) export DATAPACK_GUARD_LABEL_PRESENT=1 ;;
+          esac
+
+          # The id is optional: when the event does not carry one the login
+          # check still runs. Never *invent* an id - a wrong id would match the
+          # wrong account.
+          id_args=()
+          if [ -n "${PR_AUTHOR_ID:-}" ]; then
+            id_args=(--login-id "$PR_AUTHOR_ID")
+          fi
+
+          python3 scripts/repo/datapack_guard.py "${args[@]}" \
+            --protect --blocklist --pr --check-archive \
+            --login "$PR_AUTHOR" "${id_args[@]}" \
+            --json --report datapack-guard-report.json | tee guard.json || status=$?
+
+          # Human-readable summary in the job log and on the PR summary.
+          python3 - <<'SUMMARY_EOF'
+          import json, sys
+          try:
+              report = json.load(open("datapack-guard-report.json"))
+          except Exception:
+              report = {"errors": [], "warnings": [], "checked": 0}
+          lines = ["## Datapack guard", "", f"Checked: {report.get('checked', 0)}", ""]
+          if report.get("errors"):
+              lines += ["### Blocked", ""]
+              lines += [f"- **{e['rule']}** `{e['path']}` — {e['message']}" for e in report["errors"]]
+          if report.get("warnings"):
+              lines += ["", "### Warnings", ""]
+              lines += [f"- {w['rule']} `{w['path']}` — {w['message']}" for w in report["warnings"][:25]]
+          if not report.get("errors") and not report.get("warnings"):
+              lines.append("No findings.")
+          print("\n".join(lines))
+          with open("guard-summary.md", "w", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + "\n")
+          for e in report.get("errors", []):
+              print(f"::error title=Datapack guard::{e['rule']}: {e['path']} - {e['message']}")
+          SUMMARY_EOF
+
+          if [ -f guard-summary.md ]; then
+            cat guard-summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "${status:-0}"
+
+      - name: Ref policy (branch and tag names)
+        shell: bash
+        # `--audit-refs` existed but only ever ran when a human typed it, so the
+        # ref_patterns policy in the blocklist was documentation rather than
+        # enforcement. This runs it on every PR and push.
+        #
+        # It is a separate step from the guard so a ref-policy failure is
+        # reported as itself rather than buried in the blocklist output.
+        run: |
+          set -euo pipefail
+          python3 scripts/repo/datapack_guard.py --audit-refs
+
+      - name: Archive verification (kill switch + registry)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/repo/check_archive.py --strict
+          python3 scripts/repo/datapacks_disable.py verify
+          # Every archived pack must tell the player it is archived. This fails if
+          # a pack that has a load path loses its warning, or if a new archived
+          # pack is added without one.
+          python3 scripts/repo/pack_warning.py --check
+
+      - name: Upload guard report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: datapack-guard-report
+          path: |
+            datapack-guard-report.json
+            guard-summary.md
+          if-no-files-found: ignore
+          retention-days: 14

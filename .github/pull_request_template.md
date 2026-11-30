@@ -1,6 +1,6 @@
 
 > [!IMPORTANT]
-> **Before opening a pull request:** make sure it adds no datapack content. If it does, the `datapack-guard` CI job fails and the pull request is closed.
+> **Before opening a pull request:** changes under `packs/` must stay within a root in `datapacks.disabled.json` and match `archived/archive.json`; a new root requires both files to be updated. Restored tools must be listed in `restored_paths`. Datapacks embedded in `mods/` are always blocked.
 
 ## 📝 Description
 <!-- Briefly describe the changes introduced in this PR. Why is this change necessary? -->

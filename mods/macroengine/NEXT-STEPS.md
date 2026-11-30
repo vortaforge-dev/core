@@ -43,9 +43,13 @@ The pack's text engine and storage are scoreboard-backed scratch space. Java has
 
 *Done when:* the existing `SuspiciousText` scanner and the ported input validator agree on a corpus of test strings.
 
-### 5. Keep the archived pack runnable
+### 5. Keep the datapack separate from the mod jar
 
-The pack stays in `archived/` and stays installable by hand. Nothing in the port may require it to be deleted, and nothing in the mod may silently ship it again — `scripts/repo/datapack_guard.py` now fails the build if `data/*/function/**.mcfunction` or `pack.mcmeta` reappears under `mods/`, which is the structural version of that promise.
+The datapack is maintained separately under `packs/` and its historical copy
+stays frozen in `archived/`. Nothing in the port may require it to be deleted,
+and nothing in the mod may silently ship it — `scripts/repo/datapack_guard.py`
+fails the build if `data/*/function/**.mcfunction` or `pack.mcmeta` reappears
+under `mods/`.
 
 *Done when:* the guard test fails on a deliberately planted pack and passes on the tree as it is.
 

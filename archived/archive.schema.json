@@ -31,6 +31,7 @@
           "deploy": { "enum": ["not_recommended", "review_required", "ok"] },
           "path": { "type": ["string", "null"], "description": "Path inside this repo, null if the code is not kept here. MUST start with archived/ when set." },
           "original_path": { "type": ["string", "null"], "description": "Where the project lived before it was archived, e.g. packs/guikitfw." },
+          "restored_paths": { "type": "array", "items": { "type": "string" }, "description": "Explicit live paths restored from this historical archive while the datapack switch is enabled. These paths do not reactivate the archived copy." },
           "source_url": { "type": ["string", "null"] },
           "successor": { "type": ["string", "null"] },
           "disarmed": { "type": "boolean", "description": "true = hard-disabled: the build, CI and packaging must ignore this project. Absent is treated as true." },

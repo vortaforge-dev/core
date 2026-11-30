@@ -155,23 +155,22 @@ def build(out: str, repository: str, token: str | None) -> int:
     if not mods:
         fail("mods/ contained no mod directories; refusing to publish an empty list")
 
-    # datapacks are restored (2026-11-05). The page no longer requests any
-    # release, so the snapshot must not query one either: doing so published
-    # pack download URLs into _site/data/, which is exactly the data the
-    # retirement removed from the page. The retired packs remain readable in
-    # archived/packs and registered in archived/archive.json.
+    # Pack downloads are not published by the site until release assets have
+    # been verified. Live sources remain under packs/; the archive registry
+    # records historical copies and explicitly restored tool paths.
     snapshot = {
         "schemaVersion": 1,
         "generatedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "repository": repository,
-        "datapacksRetired": True,
+        "datapacksEnabled": True,
+        "datapacksPublished": False,
         "mods": mods,
     }
     text = json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n"
     write_atomically(out, text)
     print(
         f"build_site_data: wrote {out} "
-        f"({len(mods)} mods; datapacks restored; pack data emitted)"
+        f"({len(mods)} mods; datapacks enabled; pack release data omitted)"
     )
     return 0
 

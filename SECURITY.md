@@ -35,16 +35,17 @@ This repo consolidates multiple projects with different security postures:
 | Area | Status |
 |---|---|
 | `mods/` | Fabric mods. Compiled, type-safe. |
-| `packs/` | **Empty since 2026-11-05.** The datapack programme was retired; every pack is audited, disarmed and frozen under `archived/packs/` (`archived/archive.json`). New datapack content is refused by `scripts/repo/datapack_guard.py`. |
+| `packs/` | 12 active roots, allowlisted by `datapacks.disabled.json` and mapped to frozen historical copies in `archived/archive.json`. Unlisted roots are refused by `scripts/repo/datapack_guard.py`. |
 | `scripts/` | Helper tooling. Treat as lower trust; review before running. |
 | `examples/` | Templates and sample code. Not intended for production use. |
-| `archived/` | **Every** retired project, kept for reference only — never deploy without review. Tracked in `archived/archive.json` (schema v2, every entry `"disarmed": true`); see `archived/README.md` and `docs/ARCHIVAL.md`. Nothing here is built, linted, tested or executed. |
-| `blocklist/`, `scripts/repo/datapack_guard.py`, `datapacks.disabled.json` | The retirement's enforcement: account blocklist, fail-closed guard and kill switch. Weakening them is a security-relevant change. |
+| `archived/` | Historical project copies remain frozen and disarmed in `archived/archive.json` (schema v2). Selected `archived/build/*.gradle` scripts are applied to live packs; see `archived/README.md` and `docs/ARCHIVAL.md`. |
+| `blocklist/`, `scripts/repo/datapack_guard.py`, `datapacks.disabled.json` | The account blocklist, fail-closed pack allowlist and programme switch. Weakening them is a security-relevant change. |
 
 Datapacks and Fabric mods carry different security postures by nature; where
 practical, security-sensitive logic belongs in a Fabric mod (compiled and
 type-safe) rather than a datapack. That difference is one of the documented
-reasons the datapack programme was retired: a datapack has no type system and
+reasons the datapack programme was originally retired. It has since been
+re-enabled for a bounded set, but a datapack still has no type system and
 no enforced permission boundary, so stored-string command execution has to be
 gated by hand in every pack. Projects that have stopped receiving updates are
 frozen and marked archived rather than left in an inconsistent,
@@ -57,19 +58,18 @@ actually runs, and what each tool does and does not prove:
 
 | Tool | Invoked by | Checks | Does **not** check |
 |---|---|---|---|
-| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml`; `guardArchives` in `verifyProject` | No new datapack content, no revived archived tooling, no blocklisted accounts, kill-switch closed, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
-| `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, the `datapack-guard` CI job | registry shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/` | Historical accuracy of a `reason` field |
-| `python3 scripts/repo/datapacks_disable.py verify` | `datapack-guard` CI job, manual | switch + marker + registry agree, no live datapack tooling | Nothing runtime; it is a repository-state check |
-| `python3 -m unittest discover -s scripts/tests` | `verifyProject` / the CI graph **when run** | guard/blocklist/switch behaviour, archive invariants, action pinning, common credential shapes, the static site's retirement notices | GitHub org settings, all secret types, runtime behaviour; see `scripts/README.md` for gaps |
-| **Archived:** Spyglass + strict JSON (`archived/tools/datapack-lint/`), `checkPacks`, `checkOriginWatermarks`, `mergeDatapacks`, `build_release.py --check`, Ward (`archived/tools/ward/`) | nothing - archived 2026-11-05 | were the static/runtime datapack checks | not run any more; kept as reference for a future restore |
+| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the Gradle `guardArchives` task in CI | Allowlisted pack roots, registered restored paths, no datapacks embedded in mods, no blocklisted accounts | Whether an allowlisted pack is safe at runtime; public-profile scan completeness |
+| `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, Gradle CI graph | Registry shape, hard-disable flags, path bijection, allowlisted roots and restored paths; no workflows under `archived/` | Historical accuracy of a `reason` field |
+| `python3 scripts/repo/datapacks_disable.py verify` | Gradle CI graph, manual | switch + marker + archive registry agree | Nothing runtime; it is a repository-state check |
+| `python3 -m unittest discover -s scripts/tests` | `verifyProject` / CI graph **when run** | guard/blocklist/switch behavior, archive invariants, action pinning, common credential shapes, the static site's unpublished-pack notice | GitHub org settings, all secret types, runtime behavior; see `scripts/README.md` for gaps |
+| **Historical copies:** Spyglass/strict JSON, `build_release.py --check`, Ward | no direct build of archived copies; live counterparts and isolated Ward CI are registered separately | reference code and historical validation behavior | Does not certify any pack's runtime safety |
 | `./gradlew buildAll` | `quality.yml` via `packageProject` in the `ci` graph | the **Gradle** subprojects (mods and other discovered Gradle projects) | Anything non-Gradle |
 
-> **⚠️ Warning:** the Ward workflow (`ward.yml`) used to be the only place in this repository that started a Minecraft server. It is now archived at `archived/tools/ward/ward.yml` and inert, because GitHub only runs workflows under `.github/workflows/`. Nothing live in this repository starts, connects to or tests against a Minecraft server.
+> **⚠️ Warning:** the Ward workflow starts a Minecraft server only in isolated GitHub-hosted CI. Preserve network isolation, whitelist, verification and cleanup; never run it locally or against a real world.
 
-A green CI run therefore says the repository *parses and builds*, that the
-datapack guard is engaged, and that the archive registry is consistent. It has
-never said a datapack behaves correctly, which is why the datapacks were
-retired instead of re-certified.
+A green CI run says the repository *parses and builds*, the allowlist and
+archive registry are consistent, and static pack checks pass. It does not
+certify a datapack's runtime behavior or safety.
 
 ## Prohibited content and practices
 

@@ -9,12 +9,12 @@ instruction files, without requiring an automated AI agent.
 
 ## Project and provenance
 
-**datapacks are restored (2026-11-05).** This monorepo now ships Fabric mods
-only; every datapack, datapack generator, linter and test harness is archived
-and disarmed in `archived/archive.json` and blocked by
-`scripts/repo/datapack_guard.py`. See `docs/ARCHIVAL.md`. The historical
-`archived/packs/macroEngine-Datapack-v26.3/THIRD_PARTY_LICENSES.md` is kept
-intact for reference.
+**Datapack support was re-enabled on 2026-11-30.** The 12 live roots in `packs/`
+are allowlisted in `datapacks.disabled.json` and mapped to disarmed historical
+copies in `archived/archive.json`. Restored tools are declared with
+`restored_paths`; unlisted pack roots and datapacks embedded in mods remain
+blocked. See `docs/ARCHIVAL.md`. Preserve the historical
+`archived/packs/macroEngine-Datapack-v26.3/THIRD_PARTY_LICENSES.md`.
 
 It also contains historical reference material and example Fabric mods. It is
 independent of Mojang and Microsoft. The repository uses the Unlicense
@@ -72,31 +72,31 @@ current deployment: verify each pack's metadata and deployment separately.
    written; rewriting it would falsify the record. Same for
    `archived/patches/*.patch`, which is a `git am` series and must apply.
 9. **Preserve notices and provenance.** Keep `LICENSE`, `NOTICE.md`, the
-   `_vc_origin.mcfunction` watermarks (now under `archived/`), historical
-   records, `CREDITS.md` and third-party licence notices intact. Pin
+   `_vc_origin.mcfunction` watermarks in live packs and historical records,
+   `CREDITS.md` and third-party licence notices intact. Pin
    third-party Actions by commit SHA and give workflows the minimum required
    permissions.
-10. **Do not re-arm the datapacks.** `datapacks.disabled.json` must stay
-    `"enabled": false`; `archived/archive.json` entries must stay
-    `"disarmed": true`; the guard and the `datapack-guard` CI job must not be
-    weakened or bypassed. Re-enabling is a deliberate, reviewed decision with a
-    written reason (see `docs/ARCHIVAL.md`), never a side effect of a cleanup.
+10. **Keep the restored datapack scope explicit.** The switch must remain
+    `"enabled": true` with only reviewed roots in `allowlist`; historical
+    archive records stay `"disarmed": true`, and every restored tool path must
+    be listed in `restored_paths`. Preserve guard enforcement and its CI base
+    diff. Changing the enabled state or allowlist is a deliberate policy change
+    with a written reason, not a side effect of cleanup.
 
-> **⚠️ Warning - a Minecraft server used to be started in exactly one place,
-> and that place is archived.** The Ward harness and its workflow now live in
-> `archived/tools/ward/` and are inert (no workflow file under
-> `.github/workflows/`). Never run `ward_ci.sh` on a developer machine, a
-> production host or a real world. Nothing live starts a Minecraft server.
+> **⚠️ Warning: Ward starts a Minecraft server only in its isolated GitHub-hosted CI
+> workflow.** Preserve its isolation, whitelist, verification and cleanup.
+> Never run `scripts/ward_ci.sh` on a developer machine, production host or
+> real world.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `mods/` | Fabric mods, each with its own Gradle subproject and version pins. |
-| `packs/` | **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here. |
+| `packs/` | 12 active pack roots; only switch-allowlisted and registry-mapped roots are permitted. |
 | `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge/.github`). |
 | `scripts/git/hooks/` | `pre-commit` / `pre-push` guard hooks (`git config core.hooksPath scripts/git/hooks`). |
-| `datapacks.disabled.json` | The datapack kill switch (`"enabled": false`). |
+| `datapacks.disabled.json` | The programme switch and `packs/` root allowlist (`"enabled": true`). |
 | `scripts/` | Lint, provenance, audit, backup and self-contained developer tools. |
 | `examples/` | Example mods and packs. |
 | `archived/` | Every retired project and the extracted datapack Gradle logic; do not deploy without review. |
@@ -117,20 +117,17 @@ In brief:
 python3 scripts/repo/datapacks_disable.py verify
 python3 scripts/repo/datapack_guard.py --staged --protect --blocklist
 python3 -m unittest discover -s scripts/tests -v
-# guigenmc's suite is archived with it and is not run by CI.
+# guigenmc's suite remains in the historical archive and is not run by CI.
 python3 -m pytest archived/tools/gui-generator/tests   # optional, manual
-# Archived (nothing invokes these): archived/tools/lint_datapacks.sh,
-# archived/tools/ward/ward_ci.sh, archived/tools/build-release/build_release.py,
-# scripts/repo/origin_watermarks.py --check (still present, no longer wired)
+# Historical, inactive tools include archived/tools/build-release/build_release.py.
+# Do not run Ward locally; the live workflow is isolated CI only.
 ```
 
 `verifyProject` is the canonical repository-validation graph: the datapack
-guard, the kill switch, the archive registry, the mod checks and the Python/Node
-suites. `packageProject` builds the Fabric modules and the inventory. Nothing
-in the live graph touches a datapack. The archived Spyglass/JSON linter
-(`archived/tools/datapack-lint/README.md`) and the archived Ward harness are
-reference only; the Ward harness **starts a Minecraft server and must never be
-run by hand**.
+guard, switch, archive registry, live pack checks, mod checks and Python/Node
+suites. `packageProject -PconfirmZip=yes` builds Fabric modules, allowlisted
+pack archives and the inventory. The Ward harness starts a Minecraft server
+only in its isolated GitHub workflow; it must never be run by hand.
 
 Workflow enablement is a GitHub setting, not a Git file. On 2026-10-29, the
 GitHub API showed CI (`build.yml`), CodeQL, Reusable Quality, Organization

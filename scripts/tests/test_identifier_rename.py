@@ -96,11 +96,8 @@ class ScoreMigration(unittest.TestCase):
     def test_each_old_score_is_copied_before_it_is_dropped(self):
         for rel in (
             "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
+            "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
         ):
-            # The mod used to carry a byte-identical copy of this file. It no longer
-            # carries a datapack at all, so the archived pack is the only copy and
-            # the only copy that has to be right; asserting against two files that
-            # must stay identical was always a way of hoping they would.
             text = self._init(rel)
             for h in self.HOLDERS:
                 copy = (f"scoreboard players operation #vortaforge.{h} macroengine.meta "
@@ -114,15 +111,19 @@ class ScoreMigration(unittest.TestCase):
     def test_the_migration_runs_before_the_version_is_overwritten(self):
         # `version` is set unconditionally a few lines later. If the copy came
         # after it, there would be nothing left to copy.
-        text = self._init("archived/packs/macroEngine-Datapack-v26.3/data/macroengine/"
-                          "function/core/config/init.mcfunction")
-        copy = text.index("scoreboard players operation #vortaforge.packs.macroengine.version")
-        setv = text.index("scoreboard players set #vortaforge.packs.macroengine.version macroengine.meta")
-        self.assertLess(copy, setv)
+        for rel in (
+            "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
+            "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
+        ):
+            text = self._init(rel)
+            copy = text.index("scoreboard players operation #vortaforge.packs.macroengine.version")
+            setv = text.index("scoreboard players set #vortaforge.packs.macroengine.version macroengine.meta")
+            self.assertLess(copy, setv)
 
     def test_reset_cannot_let_an_old_score_walk_back_in(self):
         for rel in (
             "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
+            "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
         ):
             text = (ROOT / rel).read_text(encoding="utf-8")
             for h in self.HOLDERS:
@@ -131,7 +132,9 @@ class ScoreMigration(unittest.TestCase):
 
     def test_nothing_outside_the_migration_reads_an_old_holder(self):
         allowed = {"archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
-                   "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction"}
+                   "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
+                   "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
+                   "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction"}
         hits = []
         for p in _files():
             if p.suffix != ".mcfunction":

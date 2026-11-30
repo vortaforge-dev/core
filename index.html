@@ -535,7 +535,7 @@
       <h2 id="consolidated-heading">Consolidated projects</h2>
       <p class="lead" style="font-size: 13px;">
         <a href="https://github.com/vortaforge-dev/core/tree/main/components/macroengine-modules">macroEngine Modules</a>
-        is maintained here as a separate Fabric-module build; its generated artifacts are available alongside the rest of the monorepo.
+        is maintained here as a separate Fabric-module build; its generated artifacts are built with the monorepo but are not automatically published.
         <a href="https://github.com/vortaforge-dev/core/tree/main/archived/tools/vortex-source">Vortex source and historical releases</a>
         are archived for reference. Datapacks are available under packs/; tooling lives under scripts/ and mods/.
       </p>
@@ -614,9 +614,9 @@
   //     (inv_gui was also claimed in README.md's history - see that file)
   //   - both macroEngine entries and the directories are v26.3, so
   //     the zip names never matched what zipPacks produces
-  // datapacks are restored (2026-11-05): there is no pack list any more, live
-  // or fallback. archived/archive.json is the only record; it is not rendered
-  // here because nothing in it is downloadable.
+  // Datapack support is re-enabled, but this page does not publish pack
+  // downloads until verified release assets are available. The archive
+  // registry records historical sources; live packs are maintained under packs/.
   // (no pack list)
   // Current mod source directories only; TEMPLATE-MOD is a scaffold. The
   // historical RTWrapper Fabric source under packs/ remains excluded from
@@ -951,25 +951,24 @@
   }
 
   // Kept as a function (and out of renderPacks' old body) so the site test can
-  // still call it: rendering a pack list always yields the retired notice,
-  // whatever the API returns. A stale `packs-latest` release must never turn
-  // this page back into a download page.
+  // still call it: rendering a pack list always reports that no verified
+  // release is published, even if a stale `packs-latest` tag exists.
   function renderPacks(packs, sourceLabel) {
     el.packsGrid.classList.remove("skeleton-grid");
     el.packsGrid.innerHTML = "";
     const note = document.createElement("p");
     note.className = "empty-state";
     note.textContent =
-      "datapacks are restored and disabled; there is nothing to download" +
+      "Datapack support is enabled, but no verified pack releases are published here yet" +
       (Array.isArray(packs) && packs.length
-        ? " (ignoring " + packs.length + " asset(s) left over in an old release)"
+        ? " (ignoring " + packs.length + " unverified asset(s))"
         : "") + ".";
     el.packsGrid.appendChild(note);
     return el.packsGrid;
   }
 
-  // The packs toolbar (search + sort) was removed with the programme, so every
-  // element access below is optional. renderPacks ignores its list anyway.
+  // Pack downloads remain unpublished, so the optional controls only affect
+  // the empty-state rendering.
   function displayPacks() {
     const q = (el.packsSearch && el.packsSearch.value ? el.packsSearch.value : "").trim().toLowerCase();
     let list = currentPacksRaw.slice();
@@ -991,7 +990,7 @@
     }
 
     renderPacks(list, currentPacksLabel);
-    el.packsHeading.textContent = "Datapacks & resource packs (retired)";
+    el.packsHeading.textContent = "Datapacks & resource packs (not published)";
   }
 
   function displayMods() {
@@ -1138,16 +1137,11 @@
     let rateLimited = null;
     const cache = readCache();
 
-    setProgress(20, "Checking mod sources…", "datapacks retired, nothing to fetch");
-    // datapacks are restored (2026-11-05). There is no release to fetch and no
-    // pack list to populate: the cards are gone from the page, `packs` stays
-    // empty, and `noReleasesYet` stays false so the status line reports
-    // "datapacks retired" rather than blaming a missing release. The
-    // packs-latest fetch, its 404 fallback to the newest release, and the
-    // dead `if (false)` wrapper around them were all removed with it - a
-    // disabled fetch is still a fetch waiting to be re-enabled by accident.
+    setProgress(20, "Checking mod sources…", "pack releases are not published");
+    // The programme is enabled, but this page intentionally has no pack
+    // release feed until the assets have been reviewed and published.
     packs = [];
-    packsSource = "retired";
+    packsSource = "unpublished";
 
     if (myGeneration !== loadGeneration) return;
     setProgress(55, "Fetching mods directory…", "GET /contents/mods");
@@ -1192,7 +1186,7 @@
       usedCache = true;
     }
 
-    // datapacks are restored: there is no pack list to fall back to.
+    // Pack release data is not published by this page.
     if (!packs) packs = [];
     if (!mods) mods = FALLBACK_MODS.slice();
 
@@ -1215,7 +1209,7 @@
 
     currentPacksRaw = packs;
     currentModsRaw = mods;
-    currentPacksLabel = packOk ? "live" : (packsSource === "cache" ? "cached" : (noReleasesYet ? "no release yet" : "offline list"));
+    currentPacksLabel = packOk ? "live" : (packsSource === "cache" ? "cached" : (noReleasesYet ? "no release yet" : "not published"));
     currentModsLabel = modOk ? "live" : (modsSource === "cache" ? "cached" : "offline list");
 
     if (packsReleaseMeta) {
@@ -1397,7 +1391,7 @@
     hideLoading();
     currentPacksRaw = [];
     currentModsRaw = FALLBACK_MODS.slice();
-    currentPacksLabel = "retired";
+    currentPacksLabel = "not published";
     currentModsLabel = "offline list";
     el.releaseMetaLine.style.display = "none";
     displayPacks();
@@ -1429,7 +1423,7 @@
     hideLoading();
     currentPacksRaw = [];
     currentModsRaw = FALLBACK_MODS.slice();
-    currentPacksLabel = "retired";
+    currentPacksLabel = "not published";
     currentModsLabel = "offline list";
     el.releaseMetaLine.style.display = "none";
     displayPacks();

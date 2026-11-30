@@ -16,6 +16,11 @@
 // Original line range in build.gradle: 1034-1915.
 // =============================================================================
 
+def vcIsValidNamespace = rootProject.ext.get('vcIsValidNamespace')
+def vcSanitizePackId = rootProject.ext.get('vcSanitizePackId')
+def vcJsonEscape = rootProject.ext.get('vcJsonEscape')
+def zipDirectory = rootProject.ext.get('zipDirectory')
+
 // -----------------------------------------------------------------------
 // 6. mergeDatapacks
 //

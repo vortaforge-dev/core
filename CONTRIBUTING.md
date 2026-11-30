@@ -1,7 +1,11 @@
 # Contributing to vortaforge/core
 
 > [!WARNING]
-> **Datapack contributions are not accepted.** Pull requests that add `.mcfunction` files, a `data/<ns>/` tree, a `pack.mcmeta` or a datapack generator are closed automatically. A feature arrives as a Fabric mod; see [`README.md`](README.md#why-datapacks-are-not-accepted-any-more) for the reasoning.
+> Datapack support is enabled for the 12 roots in `datapacks.disabled.json`.
+> Keep changes within those roots; a new root requires both an allowlist entry
+> and an archive registry record. Datapacks embedded in `mods/` are always
+> blocked. The historical risks remain documented in
+> [`README.md`](README.md#historical-reason-for-the-2026-retirement).
 
 Thanks for your interest in contributing to this project.
 
@@ -14,7 +18,9 @@ already read it. The [maintainer guide](docs/MAINTAINER_GUIDE.md) contains
 project-wide preservation, credential, review and testing rules; it applies to
 all contributors as well as maintainers.
 
-> **⚠️ Warning - a Minecraft server was started in exactly one place, and that place is archived.** The Ward (mcward) harness in `archived/tools/ward/` is inert: its workflow is no longer under `.github/workflows/`, so GitHub does not run it, and nothing live starts, connects to or tests against a Minecraft server. Never run `ward_ci.sh` on a developer machine, a production host or next to a real world.
+> **⚠️ Warning: Ward starts a Minecraft server only in isolated GitHub-hosted CI.**
+> Preserve its network isolation, whitelist, verification and cleanup. Never
+> run `scripts/ward_ci.sh` on a developer machine, production host or real world.
 
 ## Getting started
 
@@ -30,9 +36,9 @@ all contributors as well as maintainers.
    ```bash
    ./gradlew ci -PconfirmZip=yes
    ```
-   This runs `verifyProject` (provenance, repository audit, offline tests,
-   guard, kill switch and archive-registry checks) and `packageProject`
-   (subprojects plus the individual/merged pack archives). `buildAll` and
+   This runs `verifyProject` (guard, switch, archive registry, pack validation
+   and offline tests) and `packageProject` (subprojects plus individual/merged
+   pack archives). `buildAll` and
    `lint` are still available as narrower, faster compatibility tasks if you
    only touched `mods/` or only want the Checkstyle pass.
 
@@ -92,11 +98,10 @@ probably two commits. Reference related issues or PRs in the body
 
 ## Security
 
-**datapacks are restored (2026-11-05).** Do not open a PR that adds a datapack,
-a pack, or revives the archived datapack tooling: `scripts/repo/datapack_guard.py`
-refuses it in `pre-commit`, `pre-push` and CI, and `datapack.disabled.json` is
-the switch that says why (`docs/ARCHIVAL.md`). Changes to `archived/` must be a
-registry update, not new functionality.
+Datapack support is enabled for the switch allowlist and registered restored
+paths. `scripts/repo/datapack_guard.py` blocks unlisted roots, undeclared
+tooling and datapacks embedded in mods in `pre-commit`, `pre-push` and CI.
+Changes to historical copies under `archived/` must update the registry.
 
 This project follows a security-first development philosophy. The datapack
 macro-injection and namespace-isolation concerns this note used to describe

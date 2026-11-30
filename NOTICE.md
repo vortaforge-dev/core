@@ -15,21 +15,22 @@ next to it:
   tasks still work for a quick local pass). Changes here must build
   cleanly across **all** subprojects, not just the one you touched — a
   shared dependency bump or API change can silently break a sibling mod.
-- `packs/` — **Empty. datapacks are restored (2026-11-05).** Every pack, its
-  generator, linter and test harness is archived and disarmed in
-  `archived/archive.json`. `scripts/repo/datapack_guard.py` refuses new datapack
-  content here, in `pre-commit`, `pre-push` and CI. See `docs/ARCHIVAL.md`.
+- `packs/` — 12 active roots, explicitly allowlisted in
+  `datapacks.disabled.json` and mapped to frozen historical copies in
+  `archived/archive.json`. New roots require both registry and switch updates;
+  datapacks embedded in mods are always refused.
 - `scripts/` — Helper tooling, lower trust by default. Review before
   running locally.
 - `examples/` — Templates and sample code. Not shipped, not covered by the
-  same security posture as `mods/`. The datapack template was archived.
-- `archived/` — Frozen, reference only, hard-disarmed.
+  same security posture as `mods/`.
+- `archived/` — Historical project copies, frozen and hard-disarmed. Preserved
+  Gradle sources are applied only to the live allowlisted packs.
 - `blocklist/` — Account blocklist enforced by the guard.
 - `scripts/git/hooks/` — `pre-commit` / `pre-push` guard hooks.
 
-If your change spans both a mod and a datapack, it will be refused: the
-datapack half cannot land. Say so in the PR description instead, so the
-datapack part can be redirected to an issue.
+If your change spans a mod and a datapack, describe both scopes in the PR.
+Datapack content may only live under an allowlisted root; no mod jar may embed
+it.
 
 ## Gradle specifics
 
@@ -40,10 +41,9 @@ datapack part can be redirected to an issue.
   project CI task graph" step of the `Verify, test and package` job (see
   `.github/workflows/quality.yml`); there is no separate `buildAll`/`lint`
   step in CI to pass independently.
-- When `ci` actually runs, `verifyProject` invokes the datapack guard, the
-  kill switch, the archive-registry validator and the regression suites.
-  Spyglass/JSON lint and the Ward runtime tests are archived with the packs and
-  are not invoked any more (`archived/tools/datapack-lint/README.md`).
+- When `ci` runs, `verifyProject` invokes the datapack guard, switch,
+  archive-registry validator, allowlisted pack checks and regression suites.
+  `packageProject` builds pack ZIPs; Ward is a separate isolated workflow.
 - Building a single subproject during iteration is fine
   (`./gradlew :mods:<subproject-name>:build`), but run the full `ci`
   before opening the PR — cross-subproject breakage is the most common
@@ -53,13 +53,13 @@ datapack part can be redirected to an issue.
 
 ## Datapacks specifics
 
-- **datapacks are restored.** Do not submit one. `scripts/repo/datapack_guard.py`
-  refuses new packs, new `.mcfunction` files and revived archived tooling in
-  `pre-commit`, `pre-push` and CI (`datapack-guard` job), and
-  `datapacks.disabled.json` is the switch that records the decision.
-- Packs listed in `archived/archive.json` are frozen and disarmed. Fixes are
-  not accepted either: re-enabling anything there is a deliberate, reviewed
-  decision with a written reason (`docs/ARCHIVAL.md`).
+- **Datapack support is enabled for a bounded set.** Existing allowlisted roots
+  and registered restored tools may be changed. New pack roots require switch
+  and registry updates; embedded packs in mods and unregistered tools are
+  refused by `scripts/repo/datapack_guard.py`.
+- Historical copies in `archived/archive.json` stay frozen and disarmed.
+  Their live counterparts are separate paths and are not an endorsement of
+  safety; historical risks are documented in `archived/README.md`.
 - The reasons the programme was retired - no type safety, no security model,
   no debugging, no warnings, low review score, and real problems for a player
   using a datapack without any client mod - are recorded in
@@ -91,11 +91,14 @@ or clearly malicious cases, the contributor being blocked from the repo.
 
 ## Before opening a PR
 
-> **⚠️ Warning:** the Ward CI job that used to start an isolated, loopback-only Minecraft test server is archived (`archived/tools/ward/`) and inert. Do not start a server yourself for a PR check, and never run `archived/tools/ward/ward_ci.sh` anywhere.
+> **⚠️ Warning:** Ward starts an isolated, loopback-only Minecraft test server
+> on GitHub-hosted runners. Do not start a server yourself for a PR check, and
+> never run `scripts/ward_ci.sh` locally or against a real world.
 
 - [ ] `git config core.hooksPath scripts/git/hooks` is set, so the guard runs locally
-- [ ] `./gradlew ci` passes (it runs the guard and the archive checks)
-- [ ] The PR does not add datapack content or revive archived tooling
+- [ ] `./gradlew ci -PconfirmZip=yes` passes (guard, archive checks, packs and mods)
+- [ ] Pack changes stay within the switch allowlist; restored tooling is registered;
+      no datapack is embedded in a mod
 - [ ] PR description explains **what** changed and **why**
 - [ ] No unexplained dependencies, obfuscation, or behavior not covered by
       the description

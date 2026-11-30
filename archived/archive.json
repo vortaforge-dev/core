@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-11-05",
-  "summary": "Every datapack, datapack generator, datapack linter, datapack test harness and datapack-focused mod in vortaforge/core is archived here and hard-disarmed: nothing under archived/ is built, merged, zipped or executed by the Gradle build or CI.",
+  "updated_on": "2026-11-30",
+  "summary": "Historical datapack sources remain frozen and disarmed under archived/. The datapack programme is deliberately re-enabled by datapacks.disabled.json; active pack roots are listed in its allowlist and restored tooling paths are declared on their archive records.",
   "projects": [
     {
       "id": "dailybonus",
@@ -169,7 +169,7 @@
       "is_datapack": true,
       "original_path": "packs/RTWrapper",
       "pack_format": "[107, 1]",
-      "description": "RTWrapper 26.3 macro-command wrapper API (container with a nested datapack and a retired Fabric implementation).",
+      "description": "RTWrapper 26.3 macro-command wrapper API. Byte-identical files are deduplicated against packs/RTWrapper; archived/packs/RTWrapper/README.md records the mapping.",
       "last_commit": "2026-10-30 (Arena.ai agent)",
       "known_issues": [
         "No type safety: untyped strings everywhere (macros, storage, scoreboards), nothing validates at load or run time.",
@@ -288,6 +288,9 @@
       "disarmed": true,
       "is_datapack": true,
       "original_path": "packs/macroEngine-Datapack-v26.3",
+      "restored_paths": [
+        "packs/merge-manifest.json"
+      ],
       "pack_format": "[121, 0]",
       "description": "macroEngine 26.3 - pair with macroEngine-Resourcepack-v26.3 for engine text.",
       "last_commit": "2026-11-02 (Legends11)",
@@ -319,7 +322,7 @@
       "is_datapack": false,
       "original_path": "packs/macroEngine-Resourcepack-v26.3",
       "pack_format": "[97, 1]",
-      "description": "macroEngine 26.3 resource pack (i18n, sounds, trim assets). Retired with the datapack it belongs to.",
+      "description": "macroEngine 26.3 resource pack (i18n, sounds, trim assets). Byte-identical files are deduplicated against packs/macroEngine-Resourcepack-v26.3; see its archive pointer.",
       "last_commit": "2026-11-02 (Legends11)",
       "known_issues": [
         "No type safety: untyped strings everywhere (macros, storage, scoreboards), nothing validates at load or run time.",
@@ -375,6 +378,9 @@
       "successor": null,
       "disarmed": true,
       "is_datapack": false,
+      "restored_paths": [
+        "scripts/dpgen"
+      ],
       "description": "Node datapack generator (dpgen): scaffolds packs from templates. Retired with the datapack programme it fed.",
       "last_commit": "2026-11-05",
       "known_issues": [
@@ -402,6 +408,9 @@
       "successor": null,
       "disarmed": true,
       "is_datapack": false,
+      "restored_paths": [
+        "scripts/datapack_lint"
+      ],
       "description": "Fail-closed datapack lint using the Spyglass Minecraft language server. Retired because there is nothing left to lint.",
       "last_commit": "2026-10-30",
       "known_issues": [
@@ -429,6 +438,9 @@
       "successor": null,
       "disarmed": true,
       "is_datapack": false,
+      "restored_paths": [
+        "scripts/lint_datapacks.sh"
+      ],
       "description": "Shell entry point that drove the archived datapack lint.",
       "last_commit": "2026-10-30",
       "known_issues": [
@@ -455,6 +467,11 @@
       "successor": null,
       "disarmed": true,
       "is_datapack": false,
+      "restored_paths": [
+        "scripts/ward_ci.sh",
+        "scripts/ward_guard.py",
+        ".github/workflows/ward.yml"
+      ],
       "description": "Isolated Minecraft-server datapack test harness. Archived WITH its workflow: nothing in the repository starts a Minecraft server any more.",
       "last_commit": "2026-10-29",
       "known_issues": [
@@ -483,6 +500,9 @@
       "successor": null,
       "disarmed": true,
       "is_datapack": false,
+      "restored_paths": [
+        "mods/datapack-blocker"
+      ],
       "description": "Fabric mod that quarantined unapproved datapacks in a world's datapacks/ folder. Archived with the datapacks it protected.",
       "last_commit": "2026-10-16",
       "known_issues": [
@@ -511,6 +531,9 @@
       "successor": null,
       "disarmed": true,
       "is_datapack": false,
+      "restored_paths": [
+        "examples/template-datapack"
+      ],
       "description": "Example datapack template. Archived so the repository template does not advertise a retired format.",
       "last_commit": "2026-10-16",
       "known_issues": [

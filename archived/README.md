@@ -1,17 +1,21 @@
 # archived/
 
 > [!CAUTION]
-> **The archive is frozen.** Nothing under `archived/` runs, builds or ships. Bringing a project back is not a revert: it counts as a **new project proposal** and goes through that review.
+> **Historical snapshots are frozen.** The preserved Gradle scripts under
+> `archived/build/` are applied to the live `packs/` tree; the archived project
+> copies themselves remain disarmed. A restored live counterpart must be
+> declared by the switch and registry.
 
-Everything in this directory is **frozen, reference-only and hard-disarmed**.
-Nothing under `archived/` is built, merged, zipped, linted, tested or executed
-by the Gradle build or by CI. `settings.gradle` does not scan this directory.
+Historical project copies here are **frozen and hard-disarmed**. `settings.gradle`
+does not scan this directory. The active build applies selected source scripts
+from `archived/build/`; those scripts validate and package the live `packs/`
+tree, not the historical copies.
 
-**Status: the datapack programme in `vortaforge/core` is retired (2026-11-05).**
-`packs/` is empty, `archived/archive.json` lists every retired project with
-`"disarmed": true`, and `datapacks.disabled.json` is the switch that keeps it
-that way. New datapack content is refused in pre-commit, pre-push and CI by
-`scripts/repo/datapack_guard.py`.
+**Status: datapack support was re-enabled on 2026-11-30.** The switch in
+`datapacks.disabled.json` is enabled and allowlists the 12 active pack roots.
+Each historical archive entry remains `"disarmed": true`; its live counterpart
+is tracked by `original_path` or `restored_paths`. The guard rejects unlisted
+pack roots and datapacks embedded in mods.
 
 ## Why
 
@@ -39,9 +43,9 @@ kept showing up in pull requests.
 
 | Path | Contents | Registry ids |
 |---|---|---|
-| `archived/packs/` | The 12 retired packs (11 datapacks + 1 resource pack), moved verbatim with their git history. | `dailybonus` … `vf-macro` |
-| `archived/tools/` | Datapack generators, linters and test harnesses: `dpgen/`, `gui-generator/` (`guigenmc`), `datapack-lint/`, `build-release/`, `ward/` (with its workflow), `datapack-blocker/` (Fabric mod), plus the spent one-shots `fix_text_components.py` and `remove_handover.py`. | `dpgen`, `gui-generator`, `datapack-lint`, `build-release`, `ward`, `datapack-blocker-mod`, `fix-text-components`, `remove-handover` |
-| `archived/build/` | The datapack Gradle logic that used to live in the root `build.gradle`, extracted **verbatim, as separate files** (see `probe.lock` for the exact source line ranges). | `build-*` |
+| `archived/packs/` | Historical snapshots for 12 pack roots (11 datapacks + 1 resource pack). Byte-identical duplicates are retained at their live `original_path`; registry entries and pointer files preserve the mapping. | `dailybonus` … `vf-macro` |
+| `archived/tools/` | Historical datapack generators, linters and test harnesses. Some have explicitly registered live counterparts; the archived copies remain inert. | `dpgen`, `gui-generator`, `datapack-lint`, `build-release`, `ward`, `datapack-blocker-mod`, `fix-text-components`, `remove-handover` |
+| `archived/build/` | Preserved datapack Gradle logic, extracted **verbatim, as separate files**. Selected scripts are applied to the live pack tree. | `build-*` |
 | `archived/examples/` | `template-datapack/` — the example pack template. | `template-datapack` |
 | `archived/docs/` | `dynamic-command-gate.md`, `static-analysis-findings-2026-10-30.md`. | `dynamic-command-gate-doc`, `static-analysis-findings` |
 | `archived/merge-manifest.json` | The merge manifest that used to drive `mergeDatapacks`. Kept next to the packs it merged. | — |
@@ -59,11 +63,9 @@ kept showing up in pull requests.
 | `check-packs.gradle` | 5 — `checkPacks`, `printPackList`, `printPackFormats` |
 | `merge-datapacks.gradle` | 6 — `mergeDatapacks` |
 
-These were split out on 2026-11-05 so the live `build.gradle` contains no
-datapack code at all. They are **not applied**; they are the exact record of
-how the packs were validated, merged and packaged, and the starting point if
-the decision is ever reversed. The copies are byte-identical to the original
-sections (only a provenance header was prepended), and
+These were split out on 2026-11-05. The root `build.gradle` applies the
+validation and packaging scripts to live, allowlisted pack roots. The files are
+the exact record of the original implementation, and
 `scripts/tests/test_repo_invariants.py` asserts the important parts (watermark
 guards, Ward-test exclusions, dry-run safety) against these files.
 
@@ -73,7 +75,7 @@ guards, Ward-test exclusions, dry-run safety) against these files.
 python3 scripts/repo/check_archive.py            # authoritative registry check
 ./gradlew checkArchive                      # same, through Gradle
 ./gradlew checkDatapackSwitch               # kill switch engaged?
-python3 scripts/repo/datapacks_disable.py verify # switch + marker + registry + empty packs/
+python3 scripts/repo/datapacks_disable.py verify # switch + marker + allowlist + registry
 ./gradlew printArchiveList                  # human-readable list
 ```
 
@@ -87,11 +89,12 @@ python3 scripts/repo/datapacks_disable.py verify # switch + marker + registry + 
 * `path` escapes the repository, does not exist, or does not start with
   `archived/`;
 * a `.github/` path or a workflow file would live under `archived/`;
-* an `original_path` still exists (the move was incomplete);
+* an `original_path` exists without an enabled switch, pack allowlist or
+  matching `restored_paths` declaration;
 * a directory under `archived/packs/` or `archived/tools/` has no registry
   entry, or a registry path has no directory (bijection);
-* `packs/` is not empty, `packs/merge-manifest.json` exists, or any retired
-  tool path is live again;
+* the active `packs/` roots differ from the switch allowlist/registry, or live
+  restored tools are not listed in `restored_paths`;
 * `settings.gradle` scans `archived/`.
 
 `-PcheckArchiveStrict=true` / `--strict` turns warnings (e.g. a missing
@@ -101,13 +104,13 @@ successor) into failures.
 
 | Piece | Path | Meaning |
 |---|---|---|
-| Switch | `datapacks.disabled.json` | Currently `"enabled": true`; governs new datapack production outside `packs/` and `mods/` only. Missing or unreadable counts as disabled. |
+| Switch | `datapacks.disabled.json` | Currently `"enabled": true`; its allowlist governs pack roots under `packs/`. Missing or unreadable counts as disabled. |
 | Marker | `archived/datapacks.disabled` | Human-readable explanation. |
 | Token | `datapacks.disabled.json#reenable_token` | Required to re-enable. |
 | CLI | `scripts/repo/datapacks_disable.py` | `status`, `disable`, `enable`, `verify`. |
-| Guard | `scripts/repo/datapack_guard.py` | Blocks `packs/` and datapacks embedded in `mods/**` unconditionally; blocks other live datapack content when the switch is off. |
+| Guard | `scripts/repo/datapack_guard.py` | Allows registered allowlisted roots and restored paths; always blocks datapacks embedded in `mods/**`. |
 
-Re-enabling is deliberate:
+If an intentional disable is needed, use the token recorded in the switch:
 
 ```bash
 python3 scripts/repo/datapacks_disable.py enable \
@@ -115,33 +118,34 @@ python3 scripts/repo/datapacks_disable.py enable \
     --reason "why this is being re-enabled, in one sentence"
 ```
 
-That flips the switch but does **not** move packs back. A restore still needs
-each project moved out of `archived/`, its registry entry removed, its
-`original_path` cleared, and the `archived/build/*.gradle` sections re-applied
-by hand (they are kept for exactly that reason). Treat it as a new project
-proposal, with the review the old one never had.
+The command only flips the switch; it does not move or delete files. While
+disabled, verification fails until live pack roots and restored tooling are
+removed or moved back into the archive. Re-enabling requires a recorded reason,
+an explicit allowlist entry for each live pack root, a matching archive record,
+and `restored_paths` declarations for any live tools. Historical copies stay
+disarmed in either state.
 
 ## Rules
 
-- **Do not delete anything here.** The registry, the packs and the extracted
-  Gradle logic are the record of a decision.
+- **Keep historical snapshots intact.** A restored live counterpart is separate
+  from the archived copy and must be declared in `restored_paths`; pack roots
+  also require an allowlist entry and matching `original_path`.
 - **No new content.** A PR that adds or edits anything under `archived/` is
   expected to change `archive.json` in the same commit; CI reviews the diff
   against the registry.
-- **Archived projects are never built or shipped.** If a build task starts
-  looking at `archived/`, that is a bug in the build.
+- **Archived project copies remain disarmed.** Selected `archived/build/*.gradle`
+  scripts are intentionally applied to live pack roots; build tasks must not
+  read archived pack or tool copies as build inputs.
 - **Licences and provenance stay intact**: each project's `LICENSE`, the
-  `_vc_origin.mcfunction` watermarks, `NOTICE.md` and `THIRD_PARTY_LICENSES.md`.
-- **A workflow must never live under `archived/`** — GitHub runs whatever is in
-  `.github/workflows/`, so `archived/tools/ward/ward.yml` is inert by
-  construction. `check_archive.py` enforces this.
+  `_vc_origin.mcfunction` watermarks, `NOTICE.md` and `THIRD_PARTY_LICENSES.md`
+  remain either in the archive or in its verified live copy.
+- **A workflow must never live under `archived/`.** The active Ward workflow
+  belongs under `.github/workflows/ward.yml` and is registered as a restored
+  path; `check_archive.py` enforces that distinction.
 
-## ⚠️ Warning — a Minecraft server is started in exactly one place, and it is archived
+## ⚠️ Warning — Ward is isolated CI only
 
-Warning: `archived/tools/ward/` (formerly `scripts/ward_ci.sh`, `scripts/ward_guard.py`
-and `.github/workflows/ward.yml`) is the only thing in this repository that ever
-started a Minecraft server, via the Ward (mcward) harness. It is now inactive:
-the workflow is not under `.github/workflows/` any more, so GitHub will not run
-it. **Never run `ward_ci.sh` on a developer machine, a production host or next
-to a real world.** Nothing else in the repository starts, connects to or tests
-against a Minecraft server.
+The Ward harness starts a Minecraft server only in the isolated GitHub-hosted
+workflow. Preserve its network isolation, whitelist, verification and cleanup.
+**Never run `scripts/ward_ci.sh` on a developer machine, production host or next
+to a real world.**
