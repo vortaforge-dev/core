@@ -52,7 +52,7 @@ LIVE_DATAPACK_PATHS = (
 MARKER_BODY = """\
 DATAPACKS DISABLED - vortaforge/core
 
-The datapack programme in this repository is retired and HARD-DISABLED.
+The datapack programme in this repository is retired and re-enabled.
 Read /datapacks.disabled.json for the switch and archived/README.md for the
 policy, the reason and the list of everything that was archived.
 

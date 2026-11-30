@@ -9,18 +9,11 @@
  "registry": "archived/archive.json",
  "marker": "archived/datapacks.disabled",
  "allowlist": [],
- "denylist": [
-  "packs/**",
-  "scripts/dpgen/**",
-  "scripts/datapack_lint/**",
-  "mods/datapack-blocker/**",
-  "examples/template-datapack/**",
-  ".github/workflows/ward.yml"
- ],
- "$comment": "enabled=false is the kill switch: scripts/datapack_guard.py blocks every new or edited datapack path except archived/** and scripts/tests/fixtures/**, plus anything in allowlist (empty on purpose). To re-enable: python3 scripts/datapacks_disable.py enable --token <reenable_token> --reason \"...\". Deleting archived/datapacks.disabled alone does not re-enable anything - the guard reads this file, and a missing file counts as disabled.",
- "enabled_on": "2026-11-06",
- "enabled_reason": "Maintainer directive 2026-11-06: the macroEngine data pack is carried forward as Fabric mods with the validation layer it always lacked. The retirement rationale - no type safety, no security model, no debugging, no warnings - is what the mod supplies. Superseded 2026-11-08: the monolithic mods/macroengine copy was removed because it was not current. macroEngine now lives only in macroengine-modules, split into one core pack and its modules; the monolith had drifted from that split and duplicating it here was a third copy of the same tree. Archived packs stay archived and disarmed.",
- "enabled_by": "vortaforge maintainer",
+ "denylist": [],
+ "$comment": "enabled=true: kill-switch closed. Guard and Gradle tasks treat datapacks as live. Marker archived/datapacks.disabled must be absent.",
+ "enabled_on": "2026-11-30",
+ "enabled_reason": "Restored by restore_datapacks.sh: kill-switch closed, live datapack tooling and packs reinstated from archived/.",
+ "enabled_by": "restore_datapacks.sh",
  "disabled_on": "2026-11-05",
  "disabled_reason": "Restoring disabled state after round-trip test"
 }

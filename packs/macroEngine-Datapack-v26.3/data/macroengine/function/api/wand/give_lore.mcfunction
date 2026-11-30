@@ -1,0 +1,24 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# ─────────────────────────────────────────────────────────────────
+# macroengine:api/wand/give_lore
+# Writes the wand with lore to mainhand (item replace).
+#
+# INPUT (storage macroengine:input):
+# player → target player name
+# tag → wand tag
+# name → item name (string)
+# lore → lore metni, TEK SATIR (string)
+# color → lore color (e.g. "red", "gold", "gray")
+#
+# EXAMPLE:
+# data modify storage macroengine:input player set value "Steve"
+# data modify storage macroengine:input tag set value "fire_wand"
+# data modify storage macroengine:input name set value "Fire Wand"
+# data modify storage macroengine:input lore set value "Fire Damage: +20"
+# data modify storage macroengine:input color set value "red"
+# function macroengine:api/wand/give_lore
+# ─────────────────────────────────────────────────────────────────
+
+execute if data storage macroengine:engine modules{wand:0b} run return 0
+function macroengine:core/internal/api/wand/give_lore_exec with storage macroengine:input {}

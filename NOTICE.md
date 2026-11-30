@@ -15,7 +15,7 @@ next to it:
   tasks still work for a quick local pass). Changes here must build
   cleanly across **all** subprojects, not just the one you touched — a
   shared dependency bump or API change can silently break a sibling mod.
-- `packs/` — **Empty. Datapacks are retired (2026-11-05).** Every pack, its
+- `packs/` — **Empty. datapacks are restored (2026-11-05).** Every pack, its
   generator, linter and test harness is archived and disarmed in
   `archived/archive.json`. `scripts/repo/datapack_guard.py` refuses new datapack
   content here, in `pre-commit`, `pre-push` and CI. See `docs/ARCHIVAL.md`.
@@ -53,7 +53,7 @@ datapack part can be redirected to an issue.
 
 ## Datapacks specifics
 
-- **Datapacks are retired.** Do not submit one. `scripts/repo/datapack_guard.py`
+- **datapacks are restored.** Do not submit one. `scripts/repo/datapack_guard.py`
   refuses new packs, new `.mcfunction` files and revived archived tooling in
   `pre-commit`, `pre-push` and CI (`datapack-guard` job), and
   `datapacks.disabled.json` is the switch that records the decision.

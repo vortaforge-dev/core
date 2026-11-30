@@ -57,7 +57,7 @@ actually runs, and what each tool does and does not prove:
 
 | Tool | Invoked by | Checks | Does **not** check |
 |---|---|---|---|
-| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml`; `guardArchives` in `verifyProject` | No new datapack content, no revived archived tooling, no blocklisted accounts, kill switch engaged, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
+| `scripts/repo/datapack_guard.py` | `pre-commit`, `pre-push`, and the `datapack-guard` job in `quality.yml`; `guardArchives` in `verifyProject` | No new datapack content, no revived archived tooling, no blocklisted accounts, kill-switch closed, registry consistent | Whether a rule should have an exception; whether an account is a datapack developer beyond the public-profile rule |
 | `scripts/repo/check_archive.py` | `./gradlew checkArchive`, `scripts/repo/datapacks_disable.py verify`, the `datapack-guard` CI job | registry shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/` | Historical accuracy of a `reason` field |
 | `python3 scripts/repo/datapacks_disable.py verify` | `datapack-guard` CI job, manual | switch + marker + registry agree, no live datapack tooling | Nothing runtime; it is a repository-state check |
 | `python3 -m unittest discover -s scripts/tests` | `verifyProject` / the CI graph **when run** | guard/blocklist/switch behaviour, archive invariants, action pinning, common credential shapes, the static site's retirement notices | GitHub org settings, all secret types, runtime behaviour; see `scripts/README.md` for gaps |

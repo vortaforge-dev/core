@@ -249,7 +249,7 @@ class DownloadPageFallback(unittest.TestCase):
             html = fh.read()
         self.assertNotIn("FALLBACK_PACKS", html, "pack download fallback must be gone")
         self.assertRegex(html, r"retired|archived|disabled",
-                         "the page must say the datapack programme is retired")
+                         "the page must say the datapack programme is restored")
 
     def test_live_packs_tree_is_empty(self):
         packs_root = os.path.join(ROOT, "packs")

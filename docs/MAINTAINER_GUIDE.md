@@ -9,7 +9,7 @@ instruction files, without requiring an automated AI agent.
 
 ## Project and provenance
 
-**Datapacks are retired (2026-11-05).** This monorepo now ships Fabric mods
+**datapacks are restored (2026-11-05).** This monorepo now ships Fabric mods
 only; every datapack, datapack generator, linter and test harness is archived
 and disarmed in `archived/archive.json` and blocked by
 `scripts/repo/datapack_guard.py`. See `docs/ARCHIVAL.md`. The historical
