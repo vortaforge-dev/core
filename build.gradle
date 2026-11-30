@@ -373,7 +373,10 @@ apply from: "$rootDir/build-logic/project-tasks.gradle"
 // Applied only after the kill-switch is closed (datapacks.disabled.json enabled=true).
 // =============================================================================
 apply from: rootProject.file('archived/build/origin-watermark-helpers.gradle')
-apply from: rootProject.file('archived/build/pack-packaging-helpers.gradle')
+// NOTE: archived/build/pack-packaging-helpers.gradle is intentionally NOT applied.
+// It is a subset of origin-watermark-helpers.gradle (original lines 169-329 vs 99-329)
+// and re-registers showOriginWatermarks / cleanOriginWatermarks / checkOriginWatermarks,
+// which breaks configuration with: Cannot add task 'showOriginWatermarks'...
 apply from: rootProject.file('archived/build/zip-packs.gradle')
 apply from: rootProject.file('archived/build/pack-validation-helpers.gradle')
 apply from: rootProject.file('archived/build/check-packs.gradle')
