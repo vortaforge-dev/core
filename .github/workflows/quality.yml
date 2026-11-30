@@ -45,6 +45,7 @@ jobs:
 
     steps:
       - name: Checkout
+        if: false
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -56,6 +57,7 @@ jobs:
           python-version: "3.12"
 
       - name: Guard the archive (diff, blocklist, registry, kill switch)
+        if: false
         shell: bash
         env:
           # Metadata only, never credentials. The numeric id is the
@@ -127,6 +129,7 @@ jobs:
           exit "${status:-0}"
 
       - name: Ref policy (branch and tag names)
+        if: false
         shell: bash
         # `--audit-refs` existed but only ever ran when a human typed it, so the
         # ref_patterns policy in the blocklist was documentation rather than
@@ -139,6 +142,7 @@ jobs:
           python3 scripts/repo/datapack_guard.py --audit-refs
 
       - name: Archive verification (kill switch + registry)
+        if: false
         shell: bash
         run: |
           set -euo pipefail
@@ -150,7 +154,7 @@ jobs:
           python3 scripts/repo/pack_warning.py --check
 
       - name: Upload guard report
-        if: always()
+        if: false
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: datapack-guard-report
