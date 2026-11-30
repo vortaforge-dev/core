@@ -3,9 +3,10 @@
 # working tree without switching branches or changing commit history.
 #
 # Usage:
-#   bash scripts/ops/fetch.sh --commit <commit>
-#   bash scripts/ops/fetch.sh --commit <base>..<target> --apply
-#   bash scripts/ops/fetch.sh --incoming <remote> <ref> --apply
+#   bash scripts/ops/fetch.sh commit <commit>
+#   bash scripts/ops/fetch.sh commit <base>..<target> --apply
+#   bash scripts/ops/fetch.sh incoming <remote> <ref> --apply
+#   bash scripts/ops/fetch.sh tui
 #
 # By default the script only checks whether the patch applies. Pass --apply
 # to update working-tree files. It does not stage, commit, or push changes.
@@ -14,13 +15,15 @@ set -Eeuo pipefail
 usage() {
   cat <<'USAGE'
 Usage:
-  fetch.sh [--check|--apply] --commit <commit-or-range>
-  fetch.sh [--check|--apply] --incoming <remote> <ref>
+  fetch.sh commit <commit-or-range> [--check|--apply]
+  fetch.sh incoming <remote> <ref> [--check|--apply]
+  fetch.sh tui
 
 Examples:
-  bash scripts/ops/fetch.sh --commit 0123456
-  bash scripts/ops/fetch.sh --commit 0123456..abcdef0 --apply
-  bash scripts/ops/fetch.sh --incoming origin main --apply
+  bash scripts/ops/fetch.sh commit 0123456
+  bash scripts/ops/fetch.sh commit 0123456..abcdef0 --apply
+  bash scripts/ops/fetch.sh incoming origin main --apply
+  bash scripts/ops/fetch.sh tui
 
 The default is --check. --apply modifies working-tree files only; it does not
 switch branches, stage changes, create commits, or push to a remote.
@@ -38,6 +41,92 @@ revision=""
 remote=""
 remote_ref=""
 
+run_tui() {
+  [[ -t 0 && -t 1 ]] || die "tui requires an interactive terminal"
+
+  while true; do
+    printf '\nfetch.sh\n'
+    printf '  1) Apply changes from a commit or range\n'
+    printf '  2) Fetch and apply changes from a remote ref\n'
+    printf '  3) Exit\n'
+    IFS= read -r -p 'Select an option: ' choice || exit 0
+
+    case "$choice" in
+      1)
+        source_kind=commit
+        IFS= read -r -p 'Commit or range: ' revision || exit 0
+        [[ -n "$revision" ]] || { printf 'A commit or range is required.\n'; continue; }
+        break
+        ;;
+      2)
+        source_kind=incoming
+        IFS= read -r -p 'Remote name: ' remote || exit 0
+        IFS= read -r -p 'Remote ref: ' remote_ref || exit 0
+        [[ -n "$remote" && -n "$remote_ref" ]] \
+          || { printf 'Both remote and ref are required.\n'; continue; }
+        break
+        ;;
+      3)
+        exit 0
+        ;;
+      *)
+        printf 'Choose 1, 2, or 3.\n'
+        ;;
+    esac
+  done
+
+  while true; do
+    IFS= read -r -p 'Apply now? [y/N]: ' answer || exit 0
+    case "${answer,,}" in
+      y|yes) mode=apply; break ;;
+      ''|n|no) mode=check; break ;;
+      *) printf 'Enter y or n.\n' ;;
+    esac
+  done
+}
+
+if (($# == 0)); then
+  usage >&2
+  exit 2
+fi
+
+subcommand="$1"
+shift
+case "$subcommand" in
+  commit)
+    if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then
+      usage
+      exit 0
+    fi
+    (($# >= 1)) || die "commit requires a commit or range"
+    source_kind=commit
+    revision=$1
+    shift
+    ;;
+  incoming)
+    if [[ "${1:-}" == -h || "${1:-}" == --help ]]; then
+      usage
+      exit 0
+    fi
+    (($# >= 2)) || die "incoming requires a remote and ref"
+    source_kind=incoming
+    remote=$1
+    remote_ref=$2
+    shift 2
+    ;;
+  tui)
+    (($# == 0)) || die "tui does not accept arguments"
+    run_tui
+    ;;
+  -h|--help)
+    usage
+    exit 0
+    ;;
+  *)
+    die "unknown subcommand: $subcommand (use commit, incoming, or tui)"
+    ;;
+esac
+
 while (($#)); do
   case "$1" in
     --check)
@@ -48,32 +137,15 @@ while (($#)); do
       mode=apply
       shift
       ;;
-    --commit)
-      (($# >= 2)) || die "--commit requires a commit or range"
-      [[ -z "$source_kind" ]] || die "choose either --commit or --incoming"
-      source_kind=commit
-      revision=$2
-      shift 2
-      ;;
-    --incoming)
-      (($# >= 3)) || die "--incoming requires a remote and ref"
-      [[ -z "$source_kind" ]] || die "choose either --commit or --incoming"
-      source_kind=incoming
-      remote=$2
-      remote_ref=$3
-      shift 3
-      ;;
     -h|--help)
       usage
       exit 0
       ;;
     *)
-      die "unknown argument: $1 (use --help)"
+      die "unexpected argument: $1 (use --help)"
       ;;
   esac
 done
-
-[[ -n "$source_kind" ]] || die "specify --commit or --incoming"
 
 repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" \
   || die "run this script inside a Git working tree"
