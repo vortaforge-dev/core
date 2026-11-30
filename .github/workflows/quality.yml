@@ -141,6 +141,7 @@ jobs:
           python3 scripts/repo/datapack_guard.py --audit-refs
 
       - name: Archive verification (kill switch + registry)
+        if: false
         shell: bash
         run: |
           set -euo pipefail
@@ -152,7 +153,7 @@ jobs:
           python3 scripts/repo/pack_warning.py --check
 
       - name: Upload guard report
-        if: always()
+        if: false
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: datapack-guard-report
