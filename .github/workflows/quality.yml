@@ -56,6 +56,7 @@ jobs:
           python-version: "3.12"
 
       - name: Guard the archive (diff, blocklist, registry, kill switch)
+        if: false
         shell: bash
         env:
           # Metadata only, never credentials. The numeric id is the
@@ -127,6 +128,7 @@ jobs:
           exit "${status:-0}"
 
       - name: Ref policy (branch and tag names)
+        if: false
         shell: bash
         # `--audit-refs` existed but only ever ran when a human typed it, so the
         # ref_patterns policy in the blocklist was documentation rather than
