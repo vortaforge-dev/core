@@ -13,8 +13,8 @@ NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,99}\Z')
 REF = re.compile(r'[A-Za-z0-9][A-Za-z0-9_./-]{0,239}\Z')
 
 def download(repo, ref, destination, workspace):
-    if repo.startswith('vortaforge/'):
-        repo = repo[len('vortaforge/'):]
+    if repo.startswith('vortaforge-dev/'):
+        repo = repo[len('vortaforge-dev/'):]
     if not NAME.fullmatch(repo) or repo in ('.', '..'):
         raise ValueError('repository must be a vortaforge repository name')
     if not REF.fullmatch(ref) or '..' in ref or ref.endswith(('.', '/')) or '//' in ref:
@@ -61,7 +61,7 @@ def main():
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
             f.write(f'path={path}\nsha={sha}\n')
-    print(f'Downloaded public vortaforge/{os.environ["VF_REPOSITORY"].removeprefix("vortaforge/")} at {sha}')
+    print(f'Downloaded public vortaforge-dev/{os.environ["VF_REPOSITORY"].removeprefix("vortaforge-dev/")} at {sha}')
 
 if __name__ == '__main__':
     try:

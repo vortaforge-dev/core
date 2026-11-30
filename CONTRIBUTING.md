@@ -1,4 +1,4 @@
-# Contributing to vortaforge/core
+# Contributing to vortaforge-dev/core
 
 > [!WARNING]
 > Datapack support is enabled for the 12 roots in `datapacks.disabled.json`.

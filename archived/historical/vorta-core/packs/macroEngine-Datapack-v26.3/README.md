@@ -2,7 +2,7 @@
 
 **macroEngine** is a macro/module framework datapack for Minecraft Java Edition, providing a large library of reusable command-based systems (math, string, NBT, geo, permissions, UUID cache, hooks, rate limiting, and more) plus a multi-source text/value input system (books, signs, lecterns, name tags, command block minecarts).
 
-> **Project history:** originally developed under the `runtoolkit` organization (`runtoolkit/suite`), later moved to `vortacraftmc`. Both organizations are now archived — kept online and publicly visible, never deleted, but no longer maintained. Active development moved to **VortaForge** (`vortaforge/core`), where this pack is actively maintained; nothing in this history was deleted or hidden.
+> **Project history:** originally developed under the `runtoolkit` organization (`runtoolkit/suite`), later moved to `vortacraftmc`. Both organizations are now archived — kept online and publicly visible, never deleted, but no longer maintained. Active development moved to **VortaForge** (`vortaforge-dev/core`), where this pack is actively maintained; nothing in this history was deleted or hidden.
 >
 > Minecraft: **26.3** (`min_format` / `max_format` **121.0**)
 >
@@ -118,7 +118,7 @@ Internal systems under `systems/` are used by API functions and are not intended
 
 ## Notes
 
-- This is the 26.3 build of macroEngine, derived from the earlier build in the archived `runtoolkit/suite` monorepo (`packs/macroEngine-Datapack-v26.3`). Development continues in `vortaforge/core`; do not file issues or PRs against `runtoolkit/*`.
+- This is the 26.3 build of macroEngine, derived from the earlier build in the archived `runtoolkit/suite` monorepo (`packs/macroEngine-Datapack-v26.3`). Development continues in `vortaforge-dev/core`; do not file issues or PRs against `runtoolkit/*`.
 
 ---
 

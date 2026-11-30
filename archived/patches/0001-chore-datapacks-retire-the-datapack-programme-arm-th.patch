@@ -7558,7 +7558,7 @@ index cbc54cb..5f1ba50 100644
 --- a/CONTRIBUTING.md
 +++ b/CONTRIBUTING.md
 @@ -1,5 +1,8 @@
- # Contributing to vortaforge/core
+ # Contributing to vortaforge-dev/core
  
 +> [!WARNING]
 +> **Datapack contributions are not accepted.** Pull requests that add `.mcfunction` files, a `data/<ns>/` tree, a `pack.mcmeta` or a datapack generator are closed automatically. A feature arrives as a Fabric mod; see [`README.md`](README.md#why-datapacks-are-not-accepted-any-more) for the reasoning.
@@ -7588,7 +7588,7 @@ index cbc54cb..5f1ba50 100644
  
  ## Security
  
--This project follows a security-first development philosophy, particularly around Minecraft datapack macro injection risks and namespace isolation. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
+-This project follows a security-first development philosophy, particularly around Minecraft datapack macro injection risks and namespace isolation. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge-dev/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
 +**Datapacks are retired (2026-11-05).** Do not open a PR that adds a datapack,
 +a pack, or revives the archived datapack tooling: `scripts/datapack_guard.py`
 +refuses it in `pre-commit`, `pre-push` and CI, and `datapack.disabled.json` is
@@ -7597,7 +7597,7 @@ index cbc54cb..5f1ba50 100644
 +
 +This project follows a security-first development philosophy. The datapack
 +macro-injection and namespace-isolation concerns this note used to describe
-+were one of the reasons the programme was retired. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
++were one of the reasons the programme was retired. If you find a security issue, do **not** open a public issue - use [GitHub's private vulnerability reporting](https://github.com/vortaforge-dev/core/security/advisories/new), and fall back to a detail-free public issue only if that is unavailable to you. The full procedure, including what must not be included in a report, is in [SECURITY.md](SECURITY.md).
  
  ## Provenance watermark (`_vc_origin.mcfunction`)
  
@@ -7622,7 +7622,7 @@ index d586b7b..64b7b12 100644
 +rebuilt as schema v2 with a `reason` for every entry, and the enforcement was
 +added: `scripts/datapack_guard.py`, `scripts/datapacks_disable.py`,
 +`blocklist/blocklist.json`, `.githooks/`, the `datapack-guard` CI job and the
-+org-wide sync in `vortaforge/.github`.
++org-wide sync in `vortaforge-dev/.github`.
 +
 +**Verified (run here):** `python3 scripts/check_archive.py --strict` (27
 +entries, 0 errors), `scripts/datapacks_disable.py verify` (0 problems), the
@@ -7636,7 +7636,7 @@ index d586b7b..64b7b12 100644
 +`guigenmc` install), a full `./gradlew ci` with the real `mods/` tree (Fabric
 +Loom needs network and a long build), the archived Ward runtime tests (a
 +Minecraft server must not be started), and any in-game behaviour. The
-+`vortaforge/.github` workflow was validated as YAML only; it has not run.
++`vortaforge-dev/.github` workflow was validated as YAML only; it has not run.
 +
 +**Not a claim of quality:** the retirement reason records that the datapacks
 +lacked type safety, a security model, debugging and warnings and scored low in
@@ -7656,21 +7656,21 @@ index 0000000..79b14f3
 +> before you plan any reversal.
 +
 +This page covers the patches that implement the 2026-11-05 datapack retirement
-+in `vortaforge/core`. The full system description, in one language, is
++in `vortaforge-dev/core`. The full system description, in one language, is
 +[`docs/ARCHIVAL.md`](docs/ARCHIVAL.md). The policy itself is
 +[`archived/README.md`](archived/README.md).
 +
 +| Repository | Patch |
 +|---|---|
-+| `vortaforge/core` | `archived/patches/0001-chore-datapacks-retire-the-datapack-programme-disarm.patch` |
-+| `vortaforge/.github` | `archived/patches-gh/0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch` |
++| `vortaforge-dev/core` | `archived/patches/0001-chore-datapacks-retire-the-datapack-programme-disarm.patch` |
++| `vortaforge-dev/.github` | `archived/patches-gh/0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch` |
 +
-+Order matters: apply `core` first, then `vortaforge/.github`.
++Order matters: apply `core` first, then `vortaforge-dev/.github`.
 +
-+## 1. `vortaforge/core`
++## 1. `vortaforge-dev/core`
 +
 +```bash
-+git clone https://github.com/vortaforge/core.git
++git clone https://github.com/vortaforge-dev/core.git
 +cd core
 +git checkout -b datapacks-retired
 +git am archived/patches/*.patch        # applied in filename order
@@ -7688,10 +7688,10 @@ index 0000000..79b14f3
 +git apply         archived/patches/0001-*.patch
 +```
 +
-+## 2. `vortaforge/.github` (after `core`)
++## 2. `vortaforge-dev/.github` (after `core`)
 +
 +```bash
-+git clone https://github.com/vortaforge/.github.git
++git clone https://github.com/vortaforge-dev/.github.git
 +cd .github
 +git checkout -b datapack-blocklist
 +git am /path/to/core/archived/patches-gh/*.patch
@@ -7876,7 +7876,7 @@ index b76111b..45d41a0 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,7 +1,8 @@
- # vortaforge/core
+ # vortaforge-dev/core
  
 -Monorepo for VortaForge: Fabric mods, Minecraft datapacks and resource
 -packs, plus the datapack tooling built around them.
@@ -8047,7 +8047,7 @@ index b76111b..45d41a0 100644
 -- `examples/`    — Templates, example Fabric mods, example datapacks, test files
 +- `packs/`       — **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here.
 +- `archived/`    — Every retired project, frozen and disarmed: `archived/packs/`, `archived/tools/`, `archived/build/` (the datapack Gradle logic extracted from the root `build.gradle`), `archived/docs/`, `archived/examples/`. Registry: `archived/archive.json` (schema v2), validate with `scripts/check_archive.py`.
-+- `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge/.github`.
++- `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge-dev/.github`.
 +- `.githooks/`   — Versioned `pre-commit` / `pre-push` hooks (`git config core.hooksPath .githooks`).
 +- `scripts/`     — Helper scripts and tools (guard, switch, archive validator, gui generator)
 +- `docs/`        — Maintainer notes, including [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md)
@@ -8302,7 +8302,7 @@ index 8ebd231..74894f0 100644
 +Nothing under `archived/` is built, merged, zipped, linted, tested or executed
 +by the Gradle build or by CI. `settings.gradle` does not scan this directory.
 +
-+**Status: the datapack programme in `vortaforge/core` is retired (2026-11-05).**
++**Status: the datapack programme in `vortaforge-dev/core` is retired (2026-11-05).**
 +`packs/` is empty, `archived/archive.json` lists every retired project with
 +`"disarmed": true`, and `datapacks.disabled.json` is the switch that keeps it
 +that way. New datapack content is refused in pre-commit, pre-push and CI by
@@ -8452,7 +8452,7 @@ index 70bacfa..586de4f 100644
 -  "schema_version": 1,
 +  "schema_version": 2,
 +  "updated_on": "2026-11-05",
-+  "summary": "Every datapack, datapack generator, datapack linter, datapack test harness and datapack-focused mod in vortaforge/core is archived here and hard-disarmed: nothing under archived/ is built, merged, zipped or executed by the Gradle build or CI.",
++  "summary": "Every datapack, datapack generator, datapack linter, datapack test harness and datapack-focused mod in vortaforge-dev/core is archived here and hard-disarmed: nothing under archived/ is built, merged, zipped or executed by the Gradle build or CI.",
    "projects": [
      {
 -      "id": "runtoolkit-suite",
@@ -8468,7 +8468,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/DailyBonus",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8497,7 +8497,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/InteractionClickDetection",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8526,7 +8526,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/LeftClickDetection",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8556,7 +8556,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/QuickShare",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8586,7 +8586,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/RTWrapper-v1.0.1",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8616,7 +8616,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/RTWrapper",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8647,7 +8647,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/TunnelScript",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8677,7 +8677,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/cmdTunnel-datapack",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8707,7 +8707,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/guikitfw",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8736,7 +8736,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/macroEngine-Datapack-v26.3",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8766,7 +8766,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/macroEngine-Resourcepack-v26.3",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8795,7 +8795,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/packs/vf_macro",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -8824,7 +8824,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/tools/dpgen",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8851,7 +8851,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/tools/datapack-lint",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8878,7 +8878,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/tools/lint_datapacks.sh",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8904,7 +8904,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/tools/ward",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8932,7 +8932,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/tools/datapack-blocker",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8955,7 +8955,7 @@ index 70bacfa..586de4f 100644
        "kind": "other",
        "status": "archived",
 -      "archived_on": "2026-09-21",
--      "reason": "The runtoolkit organization was retired; its projects moved to vortacraftmc and then to vortaforge. The monorepo was archived (read-only) and its content continues in vortaforge/core.",
+-      "reason": "The runtoolkit organization was retired; its projects moved to vortacraftmc and then to vortaforge. The monorepo was archived (read-only) and its content continues in vortaforge-dev/core.",
 -      "last_version": "main",
 +      "archived_on": "2026-11-05",
 +      "reason": "Abandoned by the maintainer. A datapack has no type safety: every value crossing a function call, a storage read, a scoreboard comparison or a macro expansion is an untyped string, checked by nothing at load time or run time. It has no enforced security model (dynamic command execution runs at function-permission-level with no authentication boundary), no debugging or inspection tooling, no warning surface and no error surfacing. It rated low in review, and it was bad enough that it would have been much better had it not shipped that way at all. The maintainer gave up on it after hitting real problems as a plain datapack user, without installing any client mod, and the same class of problems kept showing up in pull requests.",
@@ -8963,7 +8963,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/examples/template-datapack",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -8989,7 +8989,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/docs/dynamic-command-gate.md",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -9015,7 +9015,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense (pack LICENSE)",
 +      "deploy": "not_recommended",
 +      "path": "archived/docs/static-analysis-findings-2026-10-30.md",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": false,
@@ -9041,7 +9041,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/tools/build-release",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9062,7 +9062,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/build/origin-watermark-helpers.gradle",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9083,7 +9083,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/build/pack-packaging-helpers.gradle",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9104,7 +9104,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/build/zip-packs.gradle",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9125,7 +9125,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/build/pack-validation-helpers.gradle",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9146,7 +9146,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/build/check-packs.gradle",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9167,7 +9167,7 @@ index 70bacfa..586de4f 100644
 +      "license": "Unlicense",
 +      "deploy": "not_recommended",
 +      "path": "archived/build/merge-datapacks.gradle",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
 +      "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
@@ -9179,7 +9179,7 @@ index 70bacfa..586de4f 100644
 +    },
 +    {
 +      "id": "patches-gh",
-+      "name": "vortaforge/.github blocklist patch",
++      "name": "vortaforge-dev/.github blocklist patch",
 +      "kind": "script",
 +      "status": "archived",
 +      "archived_on": "2026-11-05",
@@ -9190,11 +9190,11 @@ index 70bacfa..586de4f 100644
 -      "path": null,
 -      "source_url": "https://github.com/runtoolkit/suite",
 +      "path": "archived/patches-gh",
-+      "source_url": "https://github.com/vortaforge/core",
++      "source_url": "https://github.com/vortaforge-dev/core",
        "successor": null,
 +      "disarmed": true,
 +      "is_datapack": true,
-+      "description": "Git format-patch mailbox for the organisation-wide blocklist change in vortaforge/.github.",
++      "description": "Git format-patch mailbox for the organisation-wide blocklist change in vortaforge-dev/.github.",
 +      "last_commit": "2026-11-05",
        "known_issues": [
 -        "The per-project repos that were merged into it are private."
@@ -9209,9 +9209,9 @@ index 52c4ac2..920fbc1 100644
 @@ -1,29 +1,44 @@
  {
    "$schema": "https://json-schema.org/draft/2020-12/schema",
--  "title": "vortaforge/core archive registry",
-+  "$id": "https://github.com/vortaforge/core/blob/main/archived/archive.schema.json",
-+  "title": "vortaforge/core archive registry (v2)",
+-  "title": "vortaforge-dev/core archive registry",
++  "$id": "https://github.com/vortaforge-dev/core/blob/main/archived/archive.schema.json",
++  "title": "vortaforge-dev/core archive registry (v2)",
 +  "description": "Registry of every frozen project in archived/. schema_version 2 adds the hard-disable fields (disarmed, is_datapack, quality_score, pack_format, description, last_commit, original_path). Consumers MUST treat an entry as disabled unless disarmed is false, and they MUST treat a missing disarmed field as true so that a v1 registry cannot accidentally re-enable archived code.",
    "type": "object",
    "required": ["schema_version", "projects"],
@@ -9295,7 +9295,7 @@ index 0000000..d25f56b
 +// =============================================================================
 +// ARCHIVED - Section 5 - checkPacks / printPackList / printPackFormats
 +//
-+// Extracted verbatim from the root build.gradle of vortaforge/core on
++// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 +// 2026-11-05, when the datapack programme was retired (see archived/README.md
 +// and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 +// the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -9739,7 +9739,7 @@ index 0000000..f45943c
 +// =============================================================================
 +// ARCHIVED - Section 6 - mergeDatapacks
 +//
-+// Extracted verbatim from the root build.gradle of vortaforge/core on
++// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 +// 2026-11-05, when the datapack programme was retired (see archived/README.md
 +// and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 +// the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -10267,7 +10267,7 @@ index 0000000..f45943c
 +            def cfgObj = "${coreNs}.cfg"
 +            def loadObj = "${coreNs}.load"
 +            def tag = coreNs.toUpperCase()
-+            def headerFor = { String rel -> "# ${rel} - generated by vortaforge/core mergeDatapacks (gatedLoad). Do not edit by hand; re-run ./gradlew mergeDatapacks." }
++            def headerFor = { String rel -> "# ${rel} - generated by vortaforge-dev/core mergeDatapacks (gatedLoad). Do not edit by hand; re-run ./gradlew mergeDatapacks." }
 +            def fakeOf = { String id -> ("${coreNs}_${id}").take(40) }
 +            def packDefaults = packDirs.keySet().collect { pn ->
 +                "execute unless data storage ${coreNs}:config packs.${packIds[pn]}.enabled run data modify storage ${coreNs}:config packs.${packIds[pn]}.enabled set value 1b"
@@ -10474,7 +10474,7 @@ index 0000000..f45943c
 +            // Human-readable API cheat-sheet + machine-readable provenance.
 +            def readmeLines = []
 +            readmeLines << "Merged datapack - gated load/tick system (${coreNs})"
-+            readmeLines << 'Generated by vortaforge/core mergeDatapacks. Do not edit the generated files by hand;'
++            readmeLines << 'Generated by vortaforge-dev/core mergeDatapacks. Do not edit the generated files by hand;'
 +            readmeLines << 'change packs/merge-manifest.json (or the source packs) and re-run ./gradlew mergeDatapacks.'
 +            readmeLines << ''
 +            readmeLines << "Merged packs (${packDirs.size()}):"
@@ -10499,7 +10499,7 @@ index 0000000..f45943c
 +            writeGenerated("${coreNs.toUpperCase()}_README.txt", readmeLines.join('\n') + '\n')
 +
 +            def provenance = [
-+                generator  : 'vortaforge/core mergeDatapacks',
++                generator  : 'vortaforge-dev/core mergeDatapacks',
 +                generatedAt: new Date().format("yyyy-MM-dd'T'HH:mm:ss'Z'", TimeZone.getTimeZone('UTC')),
 +                options    : [gatedLoad: gatedLoad, namespace: coreNs, debugDefault: debugDefault,
 +                               killSwitch: killSwitch, loadErrorHandling: loadErrorHandling,
@@ -10645,7 +10645,7 @@ index 0000000..3e073ad
 +// =============================================================================
 +// ARCHIVED - Section 3 - origin watermark helpers (findOriginWatermarks, findPackDirs, findMissingWatermarks, showOriginWatermarks, cleanOriginWatermarks, checkOriginWatermarks)
 +//
-+// Extracted verbatim from the root build.gradle of vortaforge/core on
++// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 +// 2026-11-05, when the datapack programme was retired (see archived/README.md
 +// and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 +// the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -10900,7 +10900,7 @@ index 0000000..53f07b4
 +// =============================================================================
 +// ARCHIVED - Section 3b - copy/zip helpers used by zipPacks
 +//
-+// Extracted verbatim from the root build.gradle of vortaforge/core on
++// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 +// 2026-11-05, when the datapack programme was retired (see archived/README.md
 +// and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 +// the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -11085,7 +11085,7 @@ index 0000000..17c9234
 +// =============================================================================
 +// ARCHIVED - Section 5 - shared datapack-validation helpers (vc* closures)
 +//
-+// Extracted verbatim from the root build.gradle of vortaforge/core on
++// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 +// 2026-11-05, when the datapack programme was retired (see archived/README.md
 +// and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 +// the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -11171,7 +11171,7 @@ index 0000000..f80ccad
 +// =============================================================================
 +// ARCHIVED - Section 4 - zipPacks
 +//
-+// Extracted verbatim from the root build.gradle of vortaforge/core on
++// Extracted verbatim from the root build.gradle of vortaforge-dev/core on
 +// 2026-11-05, when the datapack programme was retired (see archived/README.md
 +// and archived/archive.json, id "build-{slug}"). This file is NOT applied by
 +// the live build: settings.gradle does not scan archived/, and no build.gradle
@@ -11251,7 +11251,7 @@ index 0000000..f80ccad
 +        // 2. Pre-zip warning + confirmation.
 +        def watermarks = findOriginWatermarks(packsRoot)
 +        println "==================================================================="
-+        println "vortaforge/core - Unlicense (public domain)"
++        println "vortaforge-dev/core - Unlicense (public domain)"
 +        println "See LICENSE for full license text and NOTICE.md / CONTRIBUTING.md"
 +        println "for the project's usage and _vc_origin.mcfunction watermark policy."
 +        println "-------------------------------------------------------------------"
@@ -11459,7 +11459,7 @@ index 0000000..3a6261c
 @@ -0,0 +1,12 @@
 +Restoring disabled state after round-trip test
 +
-+DATAPACKS DISABLED - vortaforge/core
++DATAPACKS DISABLED - vortaforge-dev/core
 +
 +The datapack programme in this repository is retired and HARD-DISABLED.
 +Read /datapacks.disabled.json for the switch and archived/README.md for the
@@ -25321,14 +25321,14 @@ index 0000000..7ee7244
 @@ -0,0 +1,13 @@
 +# archived/patches-gh/
 +
-+The `vortaforge/.github` patch, kept here too so one checkout carries the whole
++The `vortaforge-dev/.github` patch, kept here too so one checkout carries the whole
 +change set. The authoritative copy lives in that repository's `patches/`.
 +
 +Apply order: **core first, then this.** The `.github` change mirrors core's
 +`blocklist/blocklist.json`.
 +
 +```bash
-+git clone https://github.com/vortaforge/.github.git && cd .github
++git clone https://github.com/vortaforge-dev/.github.git && cd .github
 +git checkout -b datapack-blocklist
 +git am /path/to/core/archived/patches-gh/*.patch
 +```
@@ -25340,7 +25340,7 @@ index 0000000..0f973b4
 @@ -0,0 +1,69 @@
 +# archived/patches/
 +
-+The archival change set for `vortaforge/core`, as a `git format-patch` mailbox.
++The archival change set for `vortaforge-dev/core`, as a `git format-patch` mailbox.
 +One commit, one patch; apply it to a clean checkout of `main` to reproduce the
 +2026-11-05 retirement exactly.
 +
@@ -25348,14 +25348,14 @@ index 0000000..0f973b4
 +|---|---|
 +| `0001-chore-datapacks-retire-the-datapack-programme-disarm.patch` | Moves every datapack, generator, linter and test harness into `archived/` (renames preserved), extracts the datapack Gradle logic out of the root `build.gradle` into `archived/build/*.gradle`, rebuilds `archived/archive.json` as schema v2, and adds the kill switch, the guard, the blocklist, the hooks and the CI job. |
 +
-+Sibling patches for `vortaforge/.github` (org-wide blocklist mirror, sync
++Sibling patches for `vortaforge-dev/.github` (org-wide blocklist mirror, sync
 +script and workflow) live in that repository after this patch is applied; the
 +same `git am` workflow applies there.
 +
 +## Apply
 +
 +```bash
-+git clone https://github.com/vortaforge/core.git
++git clone https://github.com/vortaforge-dev/core.git
 +cd core
 +git checkout -b datapacks-retired
 +
@@ -25614,10 +25614,10 @@ index 0000000..fe07a54
 +
 +- `blocklist.json` — the list itself (schema: the file's own `$comment`s and
 +  the table below). Read by `scripts/datapack_guard.py` and mirrored
-+  organisation-wide by `vortaforge/.github`.
++  organisation-wide by `vortaforge-dev/.github`.
 +- Enforcement points: `.githooks/pre-commit`, `.githooks/pre-push`, the
 +  `datapack-guard` job in `.github/workflows/quality.yml`, and the
-+  `Datapack blocklist sync` workflow in `vortaforge/.github`.
++  `Datapack blocklist sync` workflow in `vortaforge-dev/.github`.
 +
 +## What an entry means
 +
@@ -25647,7 +25647,7 @@ index 0000000..fe07a54
 +$EDITOR blocklist/blocklist.json
 +python3 scripts/datapack_guard.py --audit-refs --blocklist
 +
-+# 3. Mirror it org-wide (from the vortaforge/.github repository)
++# 3. Mirror it org-wide (from the vortaforge-dev/.github repository)
 +python3 scripts/blocklist_sync.py --check
 +```
 +
@@ -25657,12 +25657,12 @@ index 0000000..fe07a54
 +
 +## Profile scan (datapack developer detection)
 +
-+`policy.profile_scan` is performed only by `vortaforge/.github`'s
++`policy.profile_scan` is performed only by `vortaforge-dev/.github`'s
 +`.github/scripts/blocklist_sync.py`, with a read-only token, against **public**
 +profile fields (`bio`, `company`, `name`, `blog`) and only for accounts that
 +already interacted with the organisation (PR author, issue author, org
 +invitation). It never reads private data, never scans GitHub globally, and a
-+hit does not auto-block anyone: it opens an issue in `vortaforge/.github` with
++hit does not auto-block anyone: it opens an issue in `vortaforge-dev/.github` with
 +the matched token. Until that issue is resolved the account's pull requests are
 +refused (fail-closed).
 +
@@ -25681,7 +25681,7 @@ index 0000000..5db9727
 +{
 +  "schema_version": 1,
 +  "updated_on": "2026-11-05",
-+  "$comment": "Account-level blocklist for the retired datapack programme. Enforced by scripts/datapack_guard.py in pre-commit, pre-push and CI, and mirrored org-wide by vortaforge/.github. Read blocklist/README.md before editing. Every entry needs: id, reason, added_on, added_by, enforcement.",
++  "$comment": "Account-level blocklist for the retired datapack programme. Enforced by scripts/datapack_guard.py in pre-commit, pre-push and CI, and mirrored org-wide by vortaforge-dev/.github. Read blocklist/README.md before editing. Every entry needs: id, reason, added_on, added_by, enforcement.",
 +  "managed": {
 +    "owners": [
 +      "vortaforge"
@@ -25713,7 +25713,7 @@ index 0000000..5db9727
 +      "datapack retired",
 +      "no longer maintains datapacks"
 +    ],
-+    "$comment": "profile_scan is executed only by vortaforge/.github's blocklist_sync.py with a read-only token. It reads PUBLIC profile fields (bio, company, name, blog) for accounts that already interacted with the organisation - never private data, never a global search. A hit opens an issue; it never blocks anyone automatically (profile_scan_action: review)."
++    "$comment": "profile_scan is executed only by vortaforge-dev/.github's blocklist_sync.py with a read-only token. It reads PUBLIC profile fields (bio, company, name, blog) for accounts that already interacted with the organisation - never private data, never a global search. A hit opens an issue; it never blocks anyone automatically (profile_scan_action: review)."
 +  },
 +  "blocked": [
 +    {
@@ -25819,7 +25819,7 @@ index e647634..388b573 100644
 +++ b/build-logic/project-tasks.gradle
 @@ -1,13 +1,28 @@
  // =============================================================================
- // vortaforge/core - build-logic/project-tasks.gradle
+ // vortaforge-dev/core - build-logic/project-tasks.gradle
  //
 -// Project-level Gradle task graph for this mixed monorepo.  The individual
 -// Fabric projects keep ownership of their own toolchains and build files;
@@ -26029,7 +26029,7 @@ index 53ca37a..14e21c4 100644
 +++ b/build.gradle
 @@ -1,46 +1,41 @@
  // =============================================================================
- // vortaforge/core - root build.gradle
+ // vortaforge-dev/core - root build.gradle
  //
 -// This file only defines cross-cutting tasks that operate across the whole
 -// monorepo (packs/, mods/, examples/). Per-subproject build logic lives in
@@ -26415,7 +26415,7 @@ index 53ca37a..14e21c4 100644
 -        // 2. Pre-zip warning + confirmation.
 -        def watermarks = findOriginWatermarks(packsRoot)
 -        println "==================================================================="
--        println "vortaforge/core - Unlicense (public domain)"
+-        println "vortaforge-dev/core - Unlicense (public domain)"
 -        println "See LICENSE for full license text and NOTICE.md / CONTRIBUTING.md"
 -        println "for the project's usage and _vc_origin.mcfunction watermark policy."
 -        println "-------------------------------------------------------------------"
@@ -27567,7 +27567,7 @@ index 53ca37a..14e21c4 100644
 -            def cfgObj = "${coreNs}.cfg"
 -            def loadObj = "${coreNs}.load"
 -            def tag = coreNs.toUpperCase()
--            def headerFor = { String rel -> "# ${rel} - generated by vortaforge/core mergeDatapacks (gatedLoad). Do not edit by hand; re-run ./gradlew mergeDatapacks." }
+-            def headerFor = { String rel -> "# ${rel} - generated by vortaforge-dev/core mergeDatapacks (gatedLoad). Do not edit by hand; re-run ./gradlew mergeDatapacks." }
 -            def fakeOf = { String id -> ("${coreNs}_${id}").take(40) }
 -            def packDefaults = packDirs.keySet().collect { pn ->
 -                "execute unless data storage ${coreNs}:config packs.${packIds[pn]}.enabled run data modify storage ${coreNs}:config packs.${packIds[pn]}.enabled set value 1b"
@@ -27774,7 +27774,7 @@ index 53ca37a..14e21c4 100644
 -            // Human-readable API cheat-sheet + machine-readable provenance.
 -            def readmeLines = []
 -            readmeLines << "Merged datapack - gated load/tick system (${coreNs})"
--            readmeLines << 'Generated by vortaforge/core mergeDatapacks. Do not edit the generated files by hand;'
+-            readmeLines << 'Generated by vortaforge-dev/core mergeDatapacks. Do not edit the generated files by hand;'
 -            readmeLines << 'change packs/merge-manifest.json (or the source packs) and re-run ./gradlew mergeDatapacks.'
 -            readmeLines << ''
 -            readmeLines << "Merged packs (${packDirs.size()}):"
@@ -27799,7 +27799,7 @@ index 53ca37a..14e21c4 100644
 -            writeGenerated("${coreNs.toUpperCase()}_README.txt", readmeLines.join('\n') + '\n')
 -
 -            def provenance = [
--                generator  : 'vortaforge/core mergeDatapacks',
+-                generator  : 'vortaforge-dev/core mergeDatapacks',
 -                generatedAt: new Date().format("yyyy-MM-dd'T'HH:mm:ss'Z'", TimeZone.getTimeZone('UTC')),
 -                options    : [gatedLoad: gatedLoad, namespace: coreNs, debugDefault: debugDefault,
 -                               killSwitch: killSwitch, loadErrorHandling: loadErrorHandling,
@@ -28358,11 +28358,11 @@ index 0000000..ac43911
 +
 +> [!NOTE]
 +> **Patches:** `archived/patches/` (core) and `archived/patches-gh/`
-+> (`vortaforge/.github`). Validated with 28 registry entries, 81 Python tests
++> (`vortaforge-dev/.github`). Validated with 28 registry entries, 81 Python tests
 +> and Gradle 9.8.2. Installation steps: [`INSTALL.md`](../INSTALL.md).
 +
 +This document is the operator manual for the 2026-11-05 datapack retirement in
-+`vortaforge/core`: what was moved, what is now blocked, how to install and use
++`vortaforge-dev/core`: what was moved, what is now blocked, how to install and use
 +the guard, and how to reverse the decision deliberately. Why the programme was
 +retired at all is in [`README.md`](../README.md#why-datapacks-are-not-accepted-any-more).
 +
@@ -28376,7 +28376,7 @@ index 0000000..ac43911
 +| Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 +| Hooks | `.githooks/pre-commit`, `.githooks/pre-push` | run the guard before a commit/push |
 +| CI | `.github/workflows/quality.yml`, job `datapack-guard` | runs the guard + registry + switch; blocks the quality gate |
-+| Org-wide mirror | `vortaforge/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
++| Org-wide mirror | `vortaforge-dev/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
 +| Extracted Gradle | `archived/build/*.gradle` | the datapack logic that was in the root `build.gradle` |
 +---
 +
@@ -28388,7 +28388,7 @@ index 0000000..ac43911
 +own `README.md` for the order):
 +
 +```bash
-+git clone https://github.com/vortaforge/core.git
++git clone https://github.com/vortaforge-dev/core.git
 +cd core
 +git checkout -b datapacks-retired        # never apply straight to main
 +git am archived/patches/*.patch          # preserves commit messages
@@ -28401,10 +28401,10 @@ index 0000000..ac43911
 +
 +`git am` recreates the commits (new hashes); it does not rewrite `main`.
 +
-+### 2. `vortaforge/.github` (organisation-wide)
++### 2. `vortaforge-dev/.github` (organisation-wide)
 +
 +```bash
-+git clone https://github.com/vortaforge/.github.git && cd .github
++git clone https://github.com/vortaforge-dev/.github.git && cd .github
 +git checkout -b datapack-blocklist
 +git am /path/to/core/archived/patches-gh/*.patch
 +```
@@ -28511,7 +28511,7 @@ index 521e461..97dbbc2 100644
 +> [!TIP]
 +> **Before adding a rule, decide where it belongs.** A rule about repository state goes in `scripts/check_archive.py`, a rule about a diff goes in `scripts/datapack_guard.py`, and a rule about an account goes in `blocklist/blocklist.json`.
 +
- This is the human-facing project guidance for `vortaforge/core`. It preserves
+ This is the human-facing project guidance for `vortaforge-dev/core`. It preserves
  project rules and technical context previously kept in the AI-specific
  instruction files, without requiring an automated AI agent.
  
@@ -28587,7 +28587,7 @@ index 521e461..97dbbc2 100644
  | `mods/` | Fabric mods, each with its own Gradle subproject and version pins. |
 -| `packs/` | Datapacks and resource packs; `merge-manifest.json` drives the merged datapack. |
 +| `packs/` | **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here. |
-+| `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge/.github`). |
++| `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge-dev/.github`). |
 +| `.githooks/` | `pre-commit` / `pre-push` guard hooks (`git config core.hooksPath .githooks`). |
 +| `datapacks.disabled.json` | The datapack kill switch (`"enabled": false`). |
  | `scripts/` | Lint, provenance, audit, backup and self-contained developer tools. |
@@ -30245,7 +30245,7 @@ index 0000000..d4b3a0f
 +)
 +
 +MARKER_BODY = """\
-+DATAPACKS DISABLED - vortaforge/core
++DATAPACKS DISABLED - vortaforge-dev/core
 +
 +The datapack programme in this repository is retired and HARD-DISABLED.
 +Read /datapacks.disabled.json for the switch and archived/README.md for the
@@ -30571,7 +30571,7 @@ index cdfb8fb..8b028ee 100644
  
 +// Even a stale packs-latest release with real .zip assets renders no download
 +// cards: renderPacks always produces the retired notice.
- const base = 'https://github.com/vortaforge/core/releases/download/packs-latest/';
+ const base = 'https://github.com/vortaforge-dev/core/releases/download/packs-latest/';
  const assets = s.packsFromReleaseAssets([
    {name: 'DailyBonus.zip', browser_download_url: base + 'DailyBonus.zip'},
 -  {name: 'guikit-datapack.zip', browser_download_url: base + 'guikit-datapack.zip'},

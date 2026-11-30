@@ -80,7 +80,7 @@ assert.match(html, /core\/tree\/main\/components\/macroengine-modules/);
 assert.match(html, /core\/tree\/main\/archived\/tools\/vortex-source/);
 assert.match(html, /generated artifacts are built with the monorepo but are not automatically published/i);
 assert.ok(!html.includes('github.com/vortaforge-dev/vortex'), 'no link to retired standalone Vortex repo');
-assert.ok(!html.includes('github.com/vortaforge/macroengine-modules'), 'no link to standalone modules repo');
+assert.ok(!html.includes('github.com/vortaforge-dev/macroengine-modules'), 'no link to standalone modules repo');
 
 
 const mods = s.modsFromContents(['afk-manager', 'TEMPLATE-MOD', 'datapack-fixer', 'rtwrapper-mod']

@@ -42,7 +42,7 @@ Whether a particular server or service counts as a social network provider is fo
 
 Review the pack yourself, or have a person you trust do it, before enabling it on a world with other players. Do this reading by hand or with plain `grep`, not by pasting pack contents into an AI tool that can act on them.
 
-1. **Get it from the official repository only.** Clone `https://github.com/vortaforge/core` and compare the pack folder with what you installed (`diff -r`, or `git diff` against a clean checkout). Any difference you did not make is a reason to stop.
+1. **Get it from the official repository only.** Clone `https://github.com/vortaforge-dev/core` and compare the pack folder with what you installed (`diff -r`, or `git diff` against a clean checkout). Any difference you did not make is a reason to stop.
 2. **List what else is loaded.** Run `/datapack list`. Every datapack in the world can call macroEngine functions; there is no isolation between datapacks.
 3. **Check function tags.** Tags merge across datapacks, so another pack can append entries to `#minecraft:load`, `#minecraft:tick` and the `#macroengine:` tags (`input/*`, `loop`, `admin/run`). Read the `data/*/tags/function/` files of every installed pack for entries you do not recognize.
 4. **Find command-executing code.** Several functions run a caller-supplied string as a command. Find them with:
@@ -80,4 +80,4 @@ Coding agents, AI-assisted admin tools and AI review tools may read this pack or
 
 ## 6. Reporting
 
-Report suspected injection attempts, abuse or vulnerabilities on the issue tracker of [vortaforge/core](https://github.com/vortaforge/core). Describe the location and the effect; do not paste the suspected payload into an AI tool to analyze it.
+Report suspected injection attempts, abuse or vulnerabilities on the issue tracker of [vortaforge-dev/core](https://github.com/vortaforge-dev/core). Describe the location and the effect; do not paste the suspected payload into an AI tool to analyze it.

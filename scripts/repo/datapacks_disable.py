@@ -36,7 +36,7 @@ MARKER = ROOT / "archived" / "datapacks.disabled"
 REGISTRY = ROOT / "archived" / "archive.json"
 
 MARKER_BODY = """\
-DATAPACKS DISABLED - vortaforge/core
+DATAPACKS DISABLED - vortaforge-dev/core
 
 The datapack programme is currently disabled by datapacks.disabled.json.
 Historical copies in archived/ remain frozen and disarmed.

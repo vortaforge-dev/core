@@ -1,6 +1,6 @@
 # archived/patches/
 
-The archival change set for `vortaforge/core`, as a `git format-patch` mailbox.
+The archival change set for `vortaforge-dev/core`, as a `git format-patch` mailbox.
 
 > [!IMPORTANT]
 > **One patch, applied to a clean pre-retirement `main`.** It is a squash of
@@ -19,7 +19,7 @@ patch must be regenerated rather than hand-fixed.
 ## Apply
 
 ```bash
-git clone https://github.com/vortaforge/core.git
+git clone https://github.com/vortaforge-dev/core.git
 cd core
 git checkout -b datapacks-retired
 
@@ -60,6 +60,6 @@ node scripts/tests/site_behavior.test.mjs
 
 ## The sibling patch
 
-`vortaforge/.github` gets its own patch, applied **after** this one:
+`vortaforge-dev/.github` gets its own patch, applied **after** this one:
 `../patches-gh/0001-feat-blocklist-organisation-wide-datapack-blocklist-.patch`.
 It holds the org-wide blocklist mirror, the sync script and the sync workflow.

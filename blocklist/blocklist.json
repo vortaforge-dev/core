@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated_on": "2026-11-05",
-  "$comment": "Account-level blocklist for the retired datapack programme. Enforced by scripts/datapack_guard.py in pre-commit, pre-push and CI, and mirrored org-wide by vortaforge/.github. Read blocklist/README.md before editing. Every entry needs: id, reason, added_on, added_by, enforcement.",
+  "$comment": "Account-level blocklist for the retired datapack programme. Enforced by scripts/datapack_guard.py in pre-commit, pre-push and CI, and mirrored org-wide by vortaforge-dev/.github. Read blocklist/README.md before editing. Every entry needs: id, reason, added_on, added_by, enforcement.",
   "managed": {
     "owners": [
       "vortaforge"

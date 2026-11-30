@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/vortaforge/core/blob/main/archived/archive.schema.json",
-  "title": "vortaforge/core archive registry (v2)",
+  "$id": "https://github.com/vortaforge-dev/core/blob/main/archived/archive.schema.json",
+  "title": "vortaforge-dev/core archive registry (v2)",
   "description": "Registry of every frozen project in archived/. schema_version 2 adds the hard-disable fields (disarmed, is_datapack, quality_score, pack_format, description, last_commit, original_path). Consumers MUST treat an entry as disabled unless disarmed is false, and they MUST treat a missing disarmed field as true so that a v1 registry cannot accidentally re-enable archived code.",
   "type": "object",
   "required": ["schema_version", "projects"],

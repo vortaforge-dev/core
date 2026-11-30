@@ -7,7 +7,7 @@ Everything in this directory is **frozen, reference-only and hard-disarmed**.
 Nothing under `archived/` is built, merged, zipped, linted, tested or executed
 by the Gradle build or by CI. `settings.gradle` does not scan this directory.
 
-**Status: the datapack programme in `vortaforge/core` is retired (2026-11-05).**
+**Status: the datapack programme in `vortaforge-dev/core` is retired (2026-11-05).**
 `packs/` is empty, `archived/archive.json` lists every retired project with
 `"disarmed": true`, and `datapacks.disabled.json` is the switch that keeps it
 that way. New datapack content is refused in pre-commit, pre-push and CI by

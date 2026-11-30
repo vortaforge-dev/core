@@ -1,5 +1,5 @@
 # ==============================================================================
-# vortaforge/core - Provenance Watermark
+# vortaforge-dev/core - Provenance Watermark
 #
 # File: _vc_origin.mcfunction
 # watermark-version: 2
@@ -9,7 +9,7 @@
 #
 # Description:
 #   This file serves as a permanent origin watermark for this datapack within
-#   the vortaforge/core monorepo repository.
+#   the vortaforge-dev/core monorepo repository.
 #
 #   Original source: Runtoolkit (runtoolkit/suite, now archived; the
 #   organization was retired; its projects moved to vortacraftmc and then to vortaforge). This project is derived

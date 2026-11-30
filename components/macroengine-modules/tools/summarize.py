@@ -8,7 +8,7 @@ instead of an error. As a script it can be run and read locally.
 
 Usage:
     python3 tools/summarize.py modules.json
-    python3 tools/summarize.py modules.json --source "vortaforge/core@main"
+    python3 tools/summarize.py modules.json --source "vortaforge-dev/core@main"
 """
 from __future__ import annotations
 

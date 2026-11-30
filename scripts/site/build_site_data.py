@@ -10,7 +10,7 @@ the file is missing or stale.
 
 Usage:   python3 scripts/site/build_site_data.py --out=_site/data/site-data.json
 Env:     GITHUB_TOKEN       optional, raises the API rate limit; never printed
-         GITHUB_REPOSITORY  optional, "owner/repo" (default vortaforge/core)
+         GITHUB_REPOSITORY  optional, "owner/repo" (default vortaforge-dev/core)
 Exit:    0 on success, 1 on any API/IO failure (so a bad snapshot is never
          deployed over a good one).
 
@@ -40,7 +40,7 @@ import time
 import urllib.error
 import urllib.request
 
-DEFAULT_REPOSITORY = "vortaforge/core"
+DEFAULT_REPOSITORY = "vortaforge-dev/core"
 EXCLUDED_MODS = frozenset({"TEMPLATE-MOD", "datapack-fixer", "rtwrapper-mod"})
 SAFE_DIR_NAME = re.compile(r"^[A-Za-z0-9._-]+$")
 REPOSITORY_FORM = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
