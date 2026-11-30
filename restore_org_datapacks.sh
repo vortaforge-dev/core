@@ -128,6 +128,21 @@ PATTERNS=(
   'eol-kit'
 )
 
+rg_count() {
+  local root="$1" pattern="$2" counts status
+  shift 2
+  if counts="$(rg -c -i --hidden "$@" "$pattern" "$root" 2>/dev/null)"; then
+    awk -F: '{s+=$2} END{print s+0}' <<<"$counts"
+  else
+    status=$?
+    if [[ "$status" -eq 1 ]]; then
+      echo 0
+    else
+      return "$status"
+    fi
+  fi
+}
+
 scan_repo_tree() {
   local root="$1"
   local hits=0
@@ -141,9 +156,8 @@ scan_repo_tree() {
       -g '!.git' -g '!archived/**' -g '!node_modules/**' -g '!*.min.js' \
       -g '!*.jar' -g '!*.zip' -g '!**/*.png' -g '!**/*.webp' \
       "$pat" "$root" 2>/dev/null | head -200 || true
-    hits="$(rg -c -i --hidden \
-      -g '!.git' -g '!archived/**' -g '!node_modules/**' \
-      "$pat" "$root" 2>/dev/null | awk -F: '{s+=$2} END{print s+0}')"
+    hits="$(rg_count "$root" "$pat" \
+      -g '!.git' -g '!archived/**' -g '!node_modules/**')"
   else
     # grep fallback
     while IFS= read -r -d '' f; do
@@ -295,9 +309,8 @@ scan_org() {
     # last line of scan_repo_tree is hit count when using the function carefully;
     # recompute simply:
     if command -v rg >/dev/null; then
-      hits="$(rg -c -i --hidden -g '!.git' -g '!archived/**' -g '!node_modules/**' \
-        "$(IFS='|'; echo "${PATTERNS[*]}")" "$clone" 2>/dev/null \
-        | awk -F: '{s+=$2} END{print s+0}')"
+      hits="$(rg_count "$clone" "$(IFS='|'; echo "${PATTERNS[*]}")" \
+        -g '!.git' -g '!archived/**' -g '!node_modules/**')"
     else
       hits=0
     fi
