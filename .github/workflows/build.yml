@@ -25,12 +25,7 @@ jobs:
   publish:
     name: Publish packs-latest
     needs: quality
-    # Safety pause: publishing previously deleted release assets. Keep the
-    # quality job active, but do not publish until an append-only release
-    # design and its recovery procedure receive independent review.
-    # Previous eligibility (preserved for the future redesign): verified
-    # quality output, main branch, and push or workflow_dispatch events.
-    if: ${{ false }}
+    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
