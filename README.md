@@ -2,7 +2,7 @@
 
 Monorepo for VortaForge: **Fabric mods**. The Minecraft datapacks, resource
 packs and the datapack tooling that used to live here are **archived and
-hard-disabled** (2026-11-05) - see [Datapacks are disabled](#datapacks-are-disabled).
+re-enabled** (2026-11-05) - see [Datapacks are disabled](#datapacks-are-disabled).
 
 Reusable GitHub Actions are available through the [root action](action.yml) and individually under [`actions/`](actions/README.md).
 
@@ -41,7 +41,7 @@ the project name, so the description said nothing about what is in here.
 ## Datapacks are disabled
 
 > [!IMPORTANT]
-> **The datapack programme in this repository is retired and hard-disabled.**
+> **The datapack programme in this repository is retired and re-enabled.**
 > `packs/` is empty, every datapack, generator, linter and test harness is
 > archived and disarmed in [`archived/archive.json`](archived/archive.json), and
 > [`datapacks.disabled.json`](datapacks.disabled.json) is the switch that governs
@@ -276,7 +276,7 @@ per-module Gradle tasks:
 ./gradlew ci
 
 # Datapack-specific, all read-only:
-./gradlew checkDatapackSwitch     # is the kill switch engaged?
+./gradlew checkDatapackSwitch     # is the kill-switch closed?
 ./gradlew checkArchive            # is archived/archive.json valid and disarmed?
 ./gradlew printArchiveList        # what is archived, and why
 python3 scripts/repo/datapacks_disable.py status

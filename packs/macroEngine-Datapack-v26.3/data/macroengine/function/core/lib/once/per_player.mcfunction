@@ -1,0 +1,21 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# ─────────────────────────────────────────────────────────────────
+# macroengine:core/lib/once/per_player
+# Runs the function once per player for the given key.
+# Will not run again until the session is reset.
+#  Input : $(func)   → function to run
+#           $(key)    → unique key (e.g. "tutorial_intro")
+#           $(player) → player name
+# Output: macroengine:output ran → 1b (ran) / 0b (already done)
+# ─────────────────────────────────────────────────────────────────
+
+data modify storage macroengine:output ran set value 0b
+
+$execute if data storage macroengine:engine once_per_player.$(player).$(key) run return 0
+
+data modify storage macroengine:output ran set value 1b
+$data modify storage macroengine:engine once_per_player.$(player).$(key) set value 1b
+
+$data modify storage macroengine:engine _dispatch.func set value "$(func)"
+function #macroengine:internal/dispatch

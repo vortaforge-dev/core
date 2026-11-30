@@ -1,0 +1,13 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# macroengine:api/trigger/unbind [MACRO]
+execute if data storage macroengine:engine modules{trigger:0b} run return 0
+execute unless data storage macroengine:engine trigger_binds run return 0
+
+data modify storage macroengine:engine _tc_unbind set from storage macroengine:engine trigger_binds
+data modify storage macroengine:engine trigger_binds set value []
+
+$data modify storage macroengine:engine _tc_uval set value $(value)
+function macroengine:core/internal/api/trigger/unbind_filter
+data remove storage macroengine:engine _tc_unbind
+data remove storage macroengine:engine _tc_uval

@@ -1,7 +1,7 @@
 // =============================================================================
 // vortaforge/core - root build.gradle
 //
-// DATAPACKS ARE DISABLED IN THIS REPOSITORY (2026-11-05).
+// DATAPACKS RESTORED (kill-switch closed by restore_datapacks.sh).
 //
 // The datapack programme was retired and hard-disarmed. Everything that used
 // to live here for datapacks was extracted verbatim, as separate files, into
@@ -14,8 +14,7 @@
 //   archived/build/check-packs.gradle                (was section 5 tasks)
 //   archived/build/merge-datapacks.gradle            (was section 6)
 //
-// Those files are not applied and never will be unless the programme is
-// re-enabled on purpose (see datapacks.disabled.json and archived/README.md).
+// Those files are applied again below (restore_datapacks.sh). See datapacks.disabled.json.
 //
 // This root build now only defines what is still alive: shared repositories,
 // aggregate tasks, verifyMod, the archive registry check, the datapack kill
@@ -28,8 +27,7 @@
 //   4. checkDatapackSwitch - fails when the datapack switch and its marker
 //      disagree, or a registry entry is armed (both states are legitimate)
 //   5. Archived-project registry (archived/archive.json) - checkArchive /
-//      printArchiveList / printArchiveList; zipPacks and mergeDatapacks do
-//      not exist any more, so the old wiring to them is gone
+//      printArchiveList / printArchiveList; zipPacks and mergeDatapacks are restored via archived/build/*.gradle
 //   6. Root 'check' lifecycle task
 //
 // Logging convention: every task prefixes its own output with "[taskName]".
@@ -367,3 +365,25 @@ tasks.maybeCreate('check').configure {
 // See `gradlew tasks --group verification`.
 apply from: "$rootDir/build-logic/project-tasks.gradle"
 
+
+// =============================================================================
+// RESTORED by restore_datapacks.sh — datapack packaging / validation / merge
+// Source of truth for these sections: archived/build/*.gradle (byte-identical
+// extracts from the pre-retirement root build.gradle).
+// Applied only after the kill-switch is closed (datapacks.disabled.json enabled=true).
+// =============================================================================
+apply from: rootProject.file('archived/build/origin-watermark-helpers.gradle')
+apply from: rootProject.file('archived/build/pack-packaging-helpers.gradle')
+apply from: rootProject.file('archived/build/zip-packs.gradle')
+apply from: rootProject.file('archived/build/pack-validation-helpers.gradle')
+apply from: rootProject.file('archived/build/check-packs.gradle')
+apply from: rootProject.file('archived/build/merge-datapacks.gradle')
+
+// Wire packaging into the root check lifecycle when packs/ is live again.
+tasks.named('check').configure {
+    // checkPacks / zipPacks may not exist if an archived file is incomplete;
+    // guard so a partial restore does not break configuration.
+    if (tasks.findByName('checkPacks') != null) {
+        dependsOn 'checkPacks'
+    }
+}

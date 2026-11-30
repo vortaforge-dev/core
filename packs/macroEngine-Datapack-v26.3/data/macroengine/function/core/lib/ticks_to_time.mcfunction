@@ -1,0 +1,27 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# macroengine:core/lib/ticks_to_time [MACRO]
+$scoreboard players set $ttt_t macroengine.tmp $(ticks)
+
+execute if score $ttt_t macroengine.tmp matches ..-1 run scoreboard players set $ttt_t macroengine.tmp 0
+
+scoreboard players operation $ttt_r macroengine.tmp = $ttt_t macroengine.tmp
+scoreboard players set $ttt_20 macroengine.tmp 20
+scoreboard players operation $ttt_r macroengine.tmp %= $ttt_20 macroengine.tmp
+execute store result storage macroengine:output ticks int 1 run scoreboard players get $ttt_r macroengine.tmp
+
+scoreboard players operation $ttt_t macroengine.tmp /= $ttt_20 macroengine.tmp
+
+scoreboard players operation $ttt_r macroengine.tmp = $ttt_t macroengine.tmp
+scoreboard players set $ttt_60 macroengine.tmp 60
+scoreboard players operation $ttt_r macroengine.tmp %= $ttt_60 macroengine.tmp
+execute store result storage macroengine:output seconds int 1 run scoreboard players get $ttt_r macroengine.tmp
+
+scoreboard players operation $ttt_t macroengine.tmp /= $ttt_60 macroengine.tmp
+
+scoreboard players operation $ttt_r macroengine.tmp = $ttt_t macroengine.tmp
+scoreboard players operation $ttt_r macroengine.tmp %= $ttt_60 macroengine.tmp
+execute store result storage macroengine:output minutes int 1 run scoreboard players get $ttt_r macroengine.tmp
+
+scoreboard players operation $ttt_t macroengine.tmp /= $ttt_60 macroengine.tmp
+execute store result storage macroengine:output hours int 1 run scoreboard players get $ttt_t macroengine.tmp

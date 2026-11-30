@@ -1,0 +1,21 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# macroengine:core/tick/player_systems
+execute as @a[scores={macroengine.run=1..}] run function #macroengine:admin/run
+scoreboard players set @a[scores={macroengine.run=1..}] macroengine.run 0
+scoreboard players enable @a[scores={macroengine.run=-1..}] macroengine.run
+
+execute as @a[scores={macroengine.action=1..}] run function macroengine:core/internal/api/trigger/dispatch
+
+function macroengine:core/internal/api/interaction/tick_scan
+
+function macroengine:core/internal/api/perm/trigger/tick_start
+
+function macroengine:core/internal/api/wand/tick_scan
+function macroengine:core/internal/systems/hook/tick_scan
+
+function macroengine:core/internal/systems/geo/region_watch/tick_scan
+function macroengine:core/internal/api/cmd/freeze/tick
+
+execute as @e[type=minecraft:item] if items entity @s contents *[minecraft:custom_data~{macroengine:{input:1b}}] at @s on origin run data merge entity @n[type=minecraft:item,distance=..0.1] {PickupDelay:0s}
+kill @e[type=minecraft:item,nbt={Item:{components:{"minecraft:custom_data":{macroengine:{input:1b,inputItem:"anvil"}}}}}]

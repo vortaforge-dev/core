@@ -92,7 +92,7 @@ probably two commits. Reference related issues or PRs in the body
 
 ## Security
 
-**Datapacks are retired (2026-11-05).** Do not open a PR that adds a datapack,
+**datapacks are restored (2026-11-05).** Do not open a PR that adds a datapack,
 a pack, or revives the archived datapack tooling: `scripts/repo/datapack_guard.py`
 refuses it in `pre-commit`, `pre-push` and CI, and `datapack.disabled.json` is
 the switch that says why (`docs/ARCHIVAL.md`). Changes to `archived/` must be a

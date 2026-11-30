@@ -1,0 +1,23 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# ─────────────────────────────────────────────────────────────────
+# macroengine:player/is/sprinting
+# Checks whether a named player is currently sprinting.
+# Uses the macroengine:is_sprinting predicate (entity_flags).
+#
+# INPUT : $(player) → player name
+# OUTPUT: macroengine:output result → 1b if sprinting, 0b otherwise
+# macroengine:output found → 1b if player online, 0b otherwise
+#
+# EXAMPLE:
+# function macroengine:player/is/sprinting {player:"Steve"}
+# → macroengine:output result = 1b
+# ─────────────────────────────────────────────────────────────────
+
+data modify storage macroengine:output found set value 0b
+data modify storage macroengine:output result set value 0b
+
+$execute unless entity @a[name=$(player),limit=1] run return 0
+
+data modify storage macroengine:output found set value 1b
+$execute as @a[name=$(player),limit=1] if predicate macroengine:is_sprinting run data modify storage macroengine:output result set value 1b

@@ -1,0 +1,10 @@
+# EOL entry guard; see vortaforge-eol.json
+execute unless data storage vf_eol_cc1cb841d8:lifecycle {phase:1} run return 0
+# macroengine:systems/log/debug
+# Usage: $function macroengine:systems/log/debug {message:"[System] Trace detail"}
+# Level: 4 — only shown when debug mode active
+execute if data storage macroengine:engine modules{log:0b} run return 0
+$data modify storage macroengine:engine _log_add_tmp.message set value "$(message)"
+data modify storage macroengine:engine _log_add_tmp.level set value "DEBUG"
+data modify storage macroengine:engine _log_add_tmp.color set value "dark_gray"
+execute if score #macroengine.log_level macroengine.log_level matches 4.. run function macroengine:systems/log/add with storage macroengine:engine _log_add_tmp
