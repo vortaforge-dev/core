@@ -169,7 +169,7 @@
       "is_datapack": true,
       "original_path": "packs/RTWrapper",
       "pack_format": "[107, 1]",
-      "description": "RTWrapper 26.3 macro-command wrapper API (container with a nested datapack and a retired Fabric implementation).",
+      "description": "RTWrapper 26.3 macro-command wrapper API. Byte-identical files are deduplicated against packs/RTWrapper; archived/packs/RTWrapper/README.md records the mapping.",
       "last_commit": "2026-10-30 (Arena.ai agent)",
       "known_issues": [
         "No type safety: untyped strings everywhere (macros, storage, scoreboards), nothing validates at load or run time.",
@@ -319,7 +319,7 @@
       "is_datapack": false,
       "original_path": "packs/macroEngine-Resourcepack-v26.3",
       "pack_format": "[97, 1]",
-      "description": "macroEngine 26.3 resource pack (i18n, sounds, trim assets). Retired with the datapack it belongs to.",
+      "description": "macroEngine 26.3 resource pack (i18n, sounds, trim assets). Byte-identical files are deduplicated against packs/macroEngine-Resourcepack-v26.3; see its archive pointer.",
       "last_commit": "2026-11-02 (Legends11)",
       "known_issues": [
         "No type safety: untyped strings everywhere (macros, storage, scoreboards), nothing validates at load or run time.",

@@ -39,7 +39,7 @@ kept showing up in pull requests.
 
 | Path | Contents | Registry ids |
 |---|---|---|
-| `archived/packs/` | The 12 retired packs (11 datapacks + 1 resource pack), moved verbatim with their git history. | `dailybonus` … `vf-macro` |
+| `archived/packs/` | Unique and non-duplicated files from the 12 retired packs (11 datapacks + 1 resource pack). Byte-identical copies are retained at their live `original_path`; registry entries and pointer files preserve the archive mapping. | `dailybonus` … `vf-macro` |
 | `archived/tools/` | Datapack generators, linters and test harnesses: `dpgen/`, `gui-generator/` (`guigenmc`), `datapack-lint/`, `build-release/`, `ward/` (with its workflow), `datapack-blocker/` (Fabric mod), plus the spent one-shots `fix_text_components.py` and `remove_handover.py`. | `dpgen`, `gui-generator`, `datapack-lint`, `build-release`, `ward`, `datapack-blocker-mod`, `fix-text-components`, `remove-handover` |
 | `archived/build/` | The datapack Gradle logic that used to live in the root `build.gradle`, extracted **verbatim, as separate files** (see `probe.lock` for the exact source line ranges). | `build-*` |
 | `archived/examples/` | `template-datapack/` — the example pack template. | `template-datapack` |
@@ -123,15 +123,17 @@ proposal, with the review the old one never had.
 
 ## Rules
 
-- **Do not delete anything here.** The registry, the packs and the extracted
-  Gradle logic are the record of a decision.
+- **Keep archive-only content.** A tracked live counterpart may replace an
+  archived file only after byte-for-byte comparison, and the archive registry
+  and any affected project pointer must be updated in the same change.
 - **No new content.** A PR that adds or edits anything under `archived/` is
   expected to change `archive.json` in the same commit; CI reviews the diff
   against the registry.
 - **Archived projects are never built or shipped.** If a build task starts
   looking at `archived/`, that is a bug in the build.
 - **Licences and provenance stay intact**: each project's `LICENSE`, the
-  `_vc_origin.mcfunction` watermarks, `NOTICE.md` and `THIRD_PARTY_LICENSES.md`.
+  `_vc_origin.mcfunction` watermarks, `NOTICE.md` and `THIRD_PARTY_LICENSES.md`
+  remain either in the archive or in its verified live copy.
 - **A workflow must never live under `archived/`** — GitHub runs whatever is in
   `.github/workflows/`, so `archived/tools/ward/ward.yml` is inert by
   construction. `check_archive.py` enforces this.

@@ -167,19 +167,17 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
-          cache: pip
-          cache-dependency-path: scripts/gui_generator/pyproject.toml
 
       - name: Build and inspect package
         shell: bash
-        working-directory: scripts/gui_generator
         run: |
           set -euo pipefail
-          if [ ! -f pyproject.toml ]; then
+          if [ ! -f scripts/gui_generator/pyproject.toml ]; then
             echo "scripts/gui_generator missing - skipping guigenmc package job content"
-            mkdir -p dist
+            mkdir -p scripts/gui_generator/dist
             exit 0
           fi
+          cd scripts/gui_generator
           python -m pip install --disable-pip-version-check build twine
           python -m build
           python -m twine check dist/*

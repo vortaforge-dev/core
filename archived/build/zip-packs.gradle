@@ -16,6 +16,13 @@
 // Original line range in build.gradle: 330-594.
 // =============================================================================
 
+def findPackDirs = rootProject.ext.get('findPackDirs')
+def findMissingWatermarks = rootProject.ext.get('findMissingWatermarks')
+def findOriginWatermarks = rootProject.ext.get('findOriginWatermarks')
+def copyDirRecursive = rootProject.ext.get('copyDirRecursive')
+def zipDirectory = rootProject.ext.get('zipDirectory')
+def isLicenseNoticeName = rootProject.ext.get('isLicenseNoticeName')
+
 // -----------------------------------------------------------------------
 // 4. zipPacks
 //

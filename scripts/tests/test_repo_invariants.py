@@ -221,12 +221,10 @@ class WardServerSafetyInvariants(unittest.TestCase):
 
 
 class DailyBonusFirstClaim(unittest.TestCase):
-    """Static guard for the unset-score defect, kept on the archived pack so a
-    restore starts from a correct file. (Before 2026-11-05 the behavioural proof
-    was the Ward test run in CI; Ward is archived with the packs.)"""
+    """Static guard for the unset-score defect in the restored pack."""
 
     def test_players_without_a_score_are_granted_before_the_comparison(self):
-        base = os.path.join(ROOT, "archived", "packs", "DailyBonus", "data", "dailybonus")
+        base = os.path.join(ROOT, "packs", "DailyBonus", "data", "dailybonus")
         with open(os.path.join(base, "function", "tick.mcfunction"), encoding="utf-8") as fh:
             lines = [l.strip() for l in fh if l.strip() and not l.startswith("#")]
         unset = [i for i, l in enumerate(lines) if "unless score @s db_last_day matches" in l and l.endswith("function dailybonus:grant")]
@@ -317,7 +315,7 @@ class ArchivedGradleLogic(unittest.TestCase):
         self.assertIn("parts.getName(2).toString() == 'test'", script)
         self.assertGreaterEqual(script.count("isWardTestPath(srcDir, f)"), 2)
         self.assertIn("isWardTestPath(dir, f)", script)
-        pack_build = os.path.join(ROOT, "archived", "packs", "macroEngine-Datapack-v26.3", "build.gradle")
+        pack_build = os.path.join(ROOT, "packs", "macroEngine-Datapack-v26.3", "build.gradle")
         with open(pack_build, encoding="utf-8") as fh:
             self.assertIn("exclude 'data/*/test/**'", fh.read())
 
