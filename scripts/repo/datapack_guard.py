@@ -280,13 +280,18 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
     in_archived = p.startswith("archived/")
     in_live_packs = p.startswith(LIVE_PACKS_PREFIX)
 
-    # 1. The live packs/ tree must stay empty. Deleting from it is the
-    #    archiving path and is allowed (check_archive verifies the registry
-    #    entry); adding or editing anything in it is blocked.
+    # 1. The live packs/ tree follows the same programme switch as every other
+    #    rule in this file (datapacks.disabled.json: "enabled"). This used to
+    #    block ANY addition unconditionally, never consulting the switch --
+    #    the one rule here that disagreed with it instead of reading it, which
+    #    made packs/ permanently unusable even with enabled=true. Deleting
+    #    from it (the archiving path) stays always allowed, unconditionally.
     if in_live_packs and p not in LIVE_PACKS_ALLOWED and status in ("A", "M", "C", "T", "R"):
-        return ("error", "live-packs-tree",
-                "packs/ is retired and must stay empty; new or edited datapack content "
-                "is blocked before it lands (archived/ is the only home for it)")
+        enabled, why = datapacks_enabled(REPO_ROOT)
+        if not enabled:
+            return ("error", "live-packs-tree",
+                    f"packs/ is retired and must stay empty while the programme is "
+                    f"disabled ({why}); archived/ is the only home for it until re-enabled")
 
     # 2. Deleting a live pack is the archiving step. Allowed, but the registry
     #    must be updated in the same change (check_archive enforces that).
