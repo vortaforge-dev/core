@@ -2,10 +2,9 @@
 """datapacks_disable - the datapack programme kill switch, as a CLI.
 
 The switch itself is the repository-root file `datapacks.disabled.json`
-(`"enabled": false`). Everything that could produce, ship or run a datapack
-reads it: scripts/repo/datapack_guard.py, the Gradle tasks (checkDatapackSwitch,
-checkArchive, zipPacks, mergeDatapacks) and CI. A missing switch file counts as
-**disabled** - fail-closed.
+(`"enabled"` state). The allowlist identifies permitted live roots under `packs/`;
+the archive registry identifies restored tooling. Embedded datapacks in mods
+remain forbidden in both states. A missing switch file counts as **disabled**.
 
 Commands
 --------
@@ -16,9 +15,8 @@ Commands
                              datapacks.disabled.json ("reenable_token"), so a
                              flip cannot happen by accident or by a stray
                              automation commit
-  verify                     exit 1 unless the whole disabled state is
-                             consistent (switch, marker, registry, empty packs/,
-                             no live datapack tooling)
+  verify                     exit 1 unless the switch, marker, active pack
+                             allowlist and archive registry are consistent
 
 Exit codes: 0 ok, 1 blocked/inconsistent, 2 usage error.
 Only the Python standard library is used; no network access.
@@ -37,24 +35,11 @@ SWITCH = ROOT / "datapacks.disabled.json"
 MARKER = ROOT / "archived" / "datapacks.disabled"
 REGISTRY = ROOT / "archived" / "archive.json"
 
-LIVE_DATAPACK_PATHS = (
-    "scripts/dpgen",
-    "scripts/datapack_lint",
-    "scripts/lint_datapacks.sh",
-    "scripts/ward_ci.sh",
-    "scripts/ward_guard.py",
-    "mods/datapack-blocker",
-    "examples/template-datapack",
-    "packs/merge-manifest.json",
-    ".github/workflows/ward.yml",
-)
-
 MARKER_BODY = """\
 DATAPACKS DISABLED - vortaforge/core
 
-The datapack programme in this repository is retired and re-enabled.
-Read /datapacks.disabled.json for the switch and archived/README.md for the
-policy, the reason and the list of everything that was archived.
+The datapack programme is currently disabled by datapacks.disabled.json.
+Historical copies in archived/ remain frozen and disarmed.
 
 Re-enabling is deliberate and needs the token recorded in
 datapacks.disabled.json:
@@ -132,9 +117,9 @@ def cmd_enable(args: argparse.Namespace) -> int:
     write_switch(data)
     if MARKER.exists():
         MARKER.unlink()
-    print("[datapacks_disable] datapacks are ENABLED. Note that archived/packs/* are still "
-          "disarmed in archived/archive.json and stay out of the build until they are "
-          "moved back to packs/ with registry entries removed.")
+    print("[datapacks_disable] datapacks are ENABLED. Only allowlisted packs/ roots and "
+          "paths declared in archived/archive.json restored_paths are active; archived "
+          "copies remain disarmed.")
     return 0
 
 
@@ -177,22 +162,13 @@ def cmd_verify(_args: argparse.Namespace) -> int:
         live = [p.get("id") for p in projects if isinstance(p, dict) and p.get("disarmed") is not True]
         if live:
             problems.append(f"registry entries are not disarmed: {', '.join(map(str, live))}")
-    packs = ROOT / "packs"
-    if packs.is_dir():
-        # Its own README.md (and an optional .gitkeep) is the only thing the
-        # retired tree may carry.
-        extras = sorted(p.name for p in packs.iterdir()
-                        if p.name not in {"README.md", ".gitkeep"})
-        if extras:
-            problems.append(f"packs/ is not empty: {', '.join(extras)}")
-    for live_path in LIVE_DATAPACK_PATHS:
-        if (ROOT / live_path).exists():
-            problems.append(f"live datapack tooling still exists: {live_path}")
-    check = ROOT / "scripts" / "check_archive.py"
+    check = ROOT / "scripts" / "repo" / "check_archive.py"
     if check.is_file():
         proc = subprocess.run([sys.executable, str(check)], cwd=ROOT, capture_output=True, text=True, check=False)
         if proc.returncode != 0:
             problems.append("scripts/repo/check_archive.py failed:\n" + (proc.stdout + proc.stderr).strip())
+    else:
+        problems.append("scripts/repo/check_archive.py is missing")
 
     for problem in problems:
         print(f"[datapacks_disable] ERROR {problem}")
@@ -210,7 +186,7 @@ def main(argv: list[str]) -> int:
     enable.add_argument("--token", required=True)
     enable.add_argument("--reason", required=True)
     enable.add_argument("--by", default="vortaforge maintainer")
-    sub.add_parser("verify", help="exit 1 unless the disabled state is consistent")
+    sub.add_parser("verify", help="exit 1 unless switch, registry and active paths agree")
     args = parser.parse_args(argv)
     return {"status": cmd_status, "disable": cmd_disable, "enable": cmd_enable,
             "verify": cmd_verify}[args.command](args)

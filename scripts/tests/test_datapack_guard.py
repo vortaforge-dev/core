@@ -76,6 +76,11 @@ class GuardRules(unittest.TestCase):
         self.assertEqual(result.returncode, 1, result.stdout)
         self.assertIn("live-packs-tree", result.stdout)
 
+    def test_registered_allowlisted_pack_is_allowed(self):
+        result = guard_with_changes(
+            "M\tpacks/RTWrapper/datapack/RTWrapper-Datapack/pack.mcmeta\n")
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_new_datapack_outside_packs_follows_the_switch(self):
         """Datapack content outside packs/ and outside mods/ follows the switch.
 
@@ -155,18 +160,37 @@ class GuardRules(unittest.TestCase):
         result = guard_with_changes("A\tscripts/tests/fixtures/demo/pack.mcmeta\n")
         self.assertEqual(result.returncode, 0, result.stdout)
 
-    def test_reviving_retired_tooling_is_blocked(self):
+    def test_registered_restored_tooling_is_allowed(self):
         for path in ("scripts/dpgen/builder.js", "scripts/ward_ci.sh",
                      "mods/datapack-blocker/build.gradle", ".github/workflows/ward.yml"):
             with self.subTest(path=path):
-                result = guard_with_changes(f"A\t{path}\n")
-                self.assertEqual(result.returncode, 1, result.stdout)
-                self.assertIn("retired-tooling", result.stdout)
+                result = guard_with_changes(f"M\t{path}\n")
+                self.assertEqual(result.returncode, 0, result.stdout)
 
-    def test_merge_manifest_cannot_reappear(self):
+    def test_registered_merge_manifest_is_allowed(self):
         result = guard_with_changes("A\tpacks/merge-manifest.json\n")
+        self.assertEqual(result.returncode, 0, result.stdout)
+
+    def test_unregistered_restored_tooling_is_blocked(self):
+        result = guard_with_changes("A\tscripts/gui_generator/build.py\n")
         self.assertEqual(result.returncode, 1, result.stdout)
-        self.assertIn("merge-manifest", result.stdout)
+        self.assertIn("retired-tooling", result.stdout)
+
+    def test_registered_pack_and_tool_are_blocked_when_switch_is_off(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "datapacks.disabled.json").write_text(
+                json.dumps({"enabled": False, "allowlist": ["DailyBonus"]}), encoding="utf-8")
+            (root / "archived").mkdir()
+            (root / "archived" / "archive.json").write_text(json.dumps({
+                "projects": [{"kind": "datapack", "original_path": "packs/DailyBonus",
+                              "restored_paths": ["scripts/dpgen"]}]
+            }), encoding="utf-8")
+            self.assertEqual(datapack_guard.rule_for_change(
+                "M", "packs/DailyBonus/data/ns/function/run.mcfunction", root)[1],
+                "live-packs-tree")
+            self.assertEqual(datapack_guard.rule_for_change(
+                "M", "scripts/dpgen/builder.js", root)[1], "retired-tooling")
 
     def test_deleting_a_pack_is_only_a_warning(self):
         result = guard_with_changes("D\tpacks/OldPack/pack.mcmeta\n")
@@ -444,7 +468,8 @@ class Wiring(unittest.TestCase):
         self.assertTrue(quality_top, "quality.yml must declare top-level permissions")
 
         guards = job_permission_blocks(self.read(".github", "workflows", "quality.yml"))
-        self.assertIn("datapack-guard", guards, "the guard job should pin its own permissions")
+        self.assertIn("verify", guards)
+        self.assertIn("guigenmc-package", guards)
 
         for job_id, scopes in guards.items():
             widened_top = set(scopes) - set(quality_top)
@@ -459,39 +484,35 @@ class Wiring(unittest.TestCase):
                     f"quality.yml job '{job_id}' requests {sorted(widened_caller)}, which the "
                     "caller build.yml does not grant - GitHub fails with startup_failure")
 
-    def test_ci_runs_the_guard_before_verification(self):
+    def test_quality_ci_passes_a_base_to_the_gradle_guard(self):
         quality = self.read(".github", "workflows", "quality.yml")
-        self.assertIn("datapack-guard:", quality)
-        self.assertIn("scripts/repo/datapack_guard.py", quality)
-        self.assertIn("needs: [datapack-guard, verify]", quality)
-        # guigenmc was archived with the datapack programme; it must not come back.
-        self.assertNotIn("guigenmc-package", quality)
-        self.assertNotIn("gui_generator", quality)
-        # The guard job must appear before the verify job in the file, so a
-        # reader sees it first and the gate wiring is obvious.
-        self.assertLess(quality.index("datapack-guard:"), quality.index("\n  verify:"))
-        self.assertIn("scripts/repo/datapacks_disable.py verify", quality)
+        self.assertIn("-PguardBase=", quality)
+        self.assertIn("git merge-base HEAD", quality)
+        self.assertIn("Run canonical project CI task graph", quality)
+        self.assertIn("guardArchives", self.read("build-logic", "project-tasks.gradle"))
 
     def test_gradle_wires_guard_and_switch(self):
         tasks = self.read("build-logic", "project-tasks.gradle")
         self.assertIn("tasks.register('guardArchives'", tasks)
         self.assertIn("scripts/repo/datapack_guard.py", tasks)
         self.assertIn("dependsOn 'guardArchives', 'checkDatapackSwitch', 'checkArchive'", tasks)
+        self.assertIn("dependsOn 'buildAll', 'zipPacks', 'writeProjectInventory'", tasks)
         root = self.read("build.gradle")
         self.assertIn("tasks.register('checkDatapackSwitch')", root)
         self.assertIn("scripts/repo/check_archive.py", root)
 
-    def test_default_gradle_graph_has_no_pack_tasks(self):
+    def test_default_gradle_graph_includes_restored_pack_validation(self):
         root = self.read("build.gradle")
-        tasks = self.read("build-logic", "project-tasks.gradle")
-        for gone in ("zipPacks", "mergeDatapacks", "checkPacks", "lintDatapacks",
-                     "installDatapackLintDependencies", "testDpgen", "checkProvenance"):
-            with self.subTest(task=gone):
-                self.assertNotIn(f"tasks.register('{gone}'", root)
-                self.assertNotIn(f"tasks.register('{gone}'", tasks)
+        self.assertIn("apply from: rootProject.file('archived/build/check-packs.gradle')", root)
+        self.assertIn("apply from: rootProject.file('archived/build/zip-packs.gradle')", root)
+        self.assertIn("dependsOn 'checkPacks'", root)
 
-    def test_weshould_not_have_a_ward_workflow(self):
-        self.assertFalse((ROOT / ".github" / "workflows" / "ward.yml").exists())
+    def test_restored_ward_workflow_is_declared_in_the_archive_registry(self):
+        workflow = ROOT / ".github" / "workflows" / "ward.yml"
+        self.assertTrue(workflow.is_file())
+        registry = json.loads((ROOT / "archived" / "archive.json").read_text(encoding="utf-8"))
+        ward = next(project for project in registry["projects"] if project["id"] == "ward")
+        self.assertIn(".github/workflows/ward.yml", ward["restored_paths"])
 
     def test_readme_and_docs_point_at_the_switch(self):
         self.assertIn("datapacks.disabled.json", self.read("README.md"))
@@ -639,8 +660,10 @@ class NumericUserIdEnforcement(unittest.TestCase):
 
     def test_ci_supplies_the_id(self):
         quality = (ROOT / ".github" / "workflows" / "quality.yml").read_text(encoding="utf-8")
+        gradle = (ROOT / "build-logic" / "project-tasks.gradle").read_text(encoding="utf-8")
         self.assertIn("PR_AUTHOR_ID", quality)
-        self.assertIn("--login-id", quality)
+        self.assertIn("github.event.pull_request.user.id", quality)
+        self.assertIn("--login-id", gradle)
 
 
 class LabelCannotBypassContentChecks(unittest.TestCase):

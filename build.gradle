@@ -1,7 +1,7 @@
 // =============================================================================
 // vortaforge/core - root build.gradle
 //
-// DATAPACKS RESTORED (kill-switch closed by restore_datapacks.sh).
+// Datapack support is enabled for the allowlisted packs/ roots.
 //
 // The datapack programme was retired and hard-disarmed. Everything that used
 // to live here for datapacks was extracted verbatim, as separate files, into
@@ -14,7 +14,7 @@
 //   archived/build/check-packs.gradle                (was section 5 tasks)
 //   archived/build/merge-datapacks.gradle            (was section 6)
 //
-// Those files are applied again below (restore_datapacks.sh). See datapacks.disabled.json.
+// Those files are applied below. See datapacks.disabled.json and archived/archive.json.
 //
 // This root build now only defines what is still alive: shared repositories,
 // aggregate tasks, verifyMod, the archive registry check, the datapack kill
@@ -351,8 +351,8 @@ tasks.register('printArchiveList') {
 //
 // Root project has no Java plugin, so 'check' is created explicitly:
 // verification = verifyMod + the archive registry + the datapack kill switch.
-// zipPacks / mergeDatapacks are gone, so no packaging wiring remains here -
-// see build-logic/project-tasks.gradle for the repository-level tasks.
+// checkPacks is attached to the root lifecycle below; zipPacks and mergeDatapacks
+// are restored from archived/build/*.gradle and remain available as explicit tasks.
 // -----------------------------------------------------------------------
 tasks.maybeCreate('check').configure {
     group = 'verification'
@@ -370,7 +370,8 @@ apply from: "$rootDir/build-logic/project-tasks.gradle"
 // RESTORED by restore_datapacks.sh — datapack packaging / validation / merge
 // Source of truth for these sections: archived/build/*.gradle (byte-identical
 // extracts from the pre-retirement root build.gradle).
-// Applied only after the kill-switch is closed (datapacks.disabled.json enabled=true).
+// The scripts are available in the Gradle graph; guardArchives/checkArchive
+// enforce the switch allowlist and registry before CI accepts changes.
 // =============================================================================
 apply from: rootProject.file('archived/build/origin-watermark-helpers.gradle')
 // NOTE: archived/build/pack-packaging-helpers.gradle is intentionally NOT applied.

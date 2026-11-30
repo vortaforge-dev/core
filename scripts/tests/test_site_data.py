@@ -126,12 +126,13 @@ class Snapshot(unittest.TestCase):
         self.mod.github_get = lambda url, token: (
             200, [{"name": "afk-manager", "type": "dir"}])
 
-    def test_snapshot_is_retired_pack_free_and_deterministic(self):
+    def test_snapshot_marks_enabled_packs_unpublished_and_is_deterministic(self):
         out = os.path.join(tempfile.mkdtemp(), "nested", "site-data.json")
         self.assertEqual(self.mod.build(out, "vortaforge/core", "secret-token"), 0)
         data = json.loads(pathlib.Path(out).read_text(encoding="utf-8"))
         self.assertEqual(data["schemaVersion"], 1)
-        self.assertTrue(data["datapacksRetired"])
+        self.assertTrue(data["datapacksEnabled"])
+        self.assertFalse(data["datapacksPublished"])
         self.assertEqual(data["repository"], "vortaforge/core")
         self.assertEqual([m["name"] for m in data["mods"]], ["afk-manager"])
         # No pack/release data may come back into the snapshot.

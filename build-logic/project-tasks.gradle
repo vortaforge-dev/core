@@ -5,22 +5,9 @@
 // projects keep ownership of their own toolchains and build files; this
 // script owns only repository-wide checks and CI entry points.
 //
-// DATAPACKS ARE DISABLED. The datapack tooling that used to be wired here was
-// archived on 2026-11-05 (see archived/README.md and archived/archive.json):
-//
-//   removed task                    now
-//   ------------------------------  ------------------------------------------
-//   checkProvenance                 archived/build/origin-watermark-helpers.gradle
-//   installDatapackLintDependencies archived/tools/datapack-lint (npm ci)
-//   testDatapackLint                archived/tools/datapack-lint (npm test)
-//   lintDatapacks                   archived/tools/lint_datapacks.sh
-//   testDpgen                       archived/tools/dpgen (npm test)
-//   checkPacks                      archived/build/check-packs.gradle
-//   checkOriginWatermarks           archived/build/origin-watermark-helpers.gradle
-//   zipPacks / mergeDatapacks       archived/build/zip-packs.gradle, merge-datapacks.gradle
-//
-// New here: guardArchives (the datapack_guard pre-merge policy) and
-// checkDatapackSwitch (the kill switch), both fail-closed.
+// Datapack support is re-enabled for explicitly allowlisted packs. Historical
+// copies remain disarmed under archived/; the root build applies the preserved
+// validation and packaging scripts to the live packs/ tree.
 //
 // Apply this script from the root build.gradle only.
 // =============================================================================
@@ -68,17 +55,28 @@ tasks.register('testRepository', Exec) {
     markSuccess(delegate, marker('repository-tests'))
 }
 
-// Fail-closed policy gate: no new datapacks, no revived archived tooling, no
-// blocklisted accounts. In CI the pull request diff is supplied with
+// Fail-closed policy gate: only allowlisted packs and registered restored tools,
+// no datapacks embedded in mods, and no blocklisted accounts. CI supplies the pull request diff with
 // -PguardBase=<merge-base>; locally the working tree diff against HEAD is used.
 // Never up-to-date: a cache hit must not be able to hide a new pack.
 tasks.register('guardArchives', Exec) {
     group = 'verification'
-    description = 'Blocks new datapack content, revived archived tooling and blocklisted accounts (scripts/repo/datapack_guard.py).'
+    description = 'Enforces the datapack allowlist, restored-path registry and account blocklist (scripts/repo/datapack_guard.py).'
     workingDir repositoryRoot
     def guardBase = providers.gradleProperty('guardBase').getOrElse('')
     def guardArgs = [pythonExecutable, 'scripts/repo/datapack_guard.py',
                      '--protect', '--blocklist', '--check-archive']
+    def prAuthor = System.getenv('PR_AUTHOR') ?: ''
+    def prAuthorId = System.getenv('PR_AUTHOR_ID') ?: ''
+    if (prAuthor || prAuthorId) {
+        guardArgs.add('--pr')
+        if (prAuthor) {
+            guardArgs.addAll(['--login', prAuthor])
+        }
+        if (prAuthorId) {
+            guardArgs.addAll(['--login-id', prAuthorId])
+        }
+    }
     if (guardBase) {
         guardArgs.addAll(['--base', guardBase])
     } else {
@@ -133,8 +131,8 @@ tasks.register('writeProjectInventory') {
 
 tasks.register('packageProject') {
     group = 'distribution'
-    description = 'Builds mod artifacts and the project inventory (datapack archives were retired; requires -PconfirmZip=yes for the legacy pack step that no longer exists).'
-    dependsOn 'buildAll', 'writeProjectInventory'
+    description = 'Builds mod artifacts and allowlisted datapack archives, then writes the project inventory.'
+    dependsOn 'buildAll', 'zipPacks', 'writeProjectInventory'
 }
 
 tasks.register('ci') {

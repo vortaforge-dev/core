@@ -28,6 +28,11 @@ jobs:
       FORCE_COLOR: "1"
       PYTHONUNBUFFERED: "1"
       GRADLE_OPTS: "-Dorg.gradle.daemon=false"
+      GUARD_BASE: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+      DEFAULT_BRANCH: ${{ github.event.repository.default_branch || 'devlop' }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login || '' }}
+      PR_AUTHOR_ID: ${{ github.event.pull_request.user.id || '' }}
+      DATAPACK_GUARD_LABEL_PRESENT: ${{ contains(github.event.pull_request.labels.*.name, 'datapack-approved') && '1' || '' }}
 
     steps:
       - name: Checkout full repository
@@ -83,7 +88,16 @@ jobs:
         # Loom remapping is memory-intensive. Cap worker concurrency so this
         # one daemon stays within the standard hosted runner budget.
         # -PconfirmZip=yes: zipPacks confirmation gate (pack-inclusive packaging).
-        run: ./gradlew ci -PconfirmZip=yes --console=plain --max-workers=2
+        run: |
+          set -euo pipefail
+          guard_base="$GUARD_BASE"
+          if [ -z "$guard_base" ] || [[ "$guard_base" =~ ^0+$ ]]; then
+            base_ref="origin/$DEFAULT_BRANCH"
+            git rev-parse --verify "$base_ref" >/dev/null
+            guard_base="$(git merge-base HEAD "$base_ref")"
+          fi
+          echo "GUARD_BASE=$guard_base" >> "$GITHUB_ENV"
+          ./gradlew ci -PconfirmZip=yes "-PguardBase=$guard_base" --console=plain --max-workers=2
 
       - name: Collect release assets
         shell: bash
@@ -117,6 +131,7 @@ jobs:
             echo "| Item | Value |"
             echo "|---|---|"
             echo "| Gradle entry point | \`./gradlew ci -PconfirmZip=yes\` |"
+            echo "| Guard base | \`${GUARD_BASE}\` |"
             echo "| Java | \`25\` |"
             echo "| Python | \`3.12\` |"
             echo "| Node | \`20\` |"

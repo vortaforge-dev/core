@@ -47,7 +47,7 @@ function.
    a common third-party pack - see `NOTICE.md` on namespace isolation.
 3. Write your code in `load.mcfunction` (runs once on `/reload` and world load)
    and `tick.mcfunction` (runs every tick).
-4. Add the provenance watermark by running `python3 scripts/origin_watermarks.py --write`
+4. Add the provenance watermark by running `python3 scripts/repo/origin_watermarks.py --write`
    (it creates `packs/<your-pack>/data/<namespace>/function/_vc_origin.mcfunction`).
    `zipPacks` fails the build if a datapack under `packs/` is missing this
    provenance watermark; see `CONTRIBUTING.md`.

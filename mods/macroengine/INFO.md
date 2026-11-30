@@ -2,7 +2,7 @@
 
 This page explains what macroEngine does with data packs, what it does **not** do, and which inputs must never be typed.
 
-**This mod ships no data pack.** Its jar contains Java, a `fabric.mod.json` and one language file. It does not contain `data/`, it does not contain `pack.mcmeta`, and nothing in it runs a function. If you are looking for the macroEngine scripting layer, that is a separate datapack that you install yourself, under `archived/packs/` in the repository.
+**This mod ships no data pack.** Its jar contains Java, a `fabric.mod.json` and one language file. It does not contain `data/`, it does not contain `pack.mcmeta`, and nothing in it runs a function. The separate macroEngine datapack is maintained under `packs/macroEngine-Datapack-v26.3/`; its historical snapshot is under `archived/packs/`.
 
 ## 1. Third-party content notice
 

@@ -1,8 +1,8 @@
 # vortaforge/core
 
-Monorepo for VortaForge: **Fabric mods**. The Minecraft datapacks, resource
-packs and the datapack tooling that used to live here are **archived and
-re-enabled** (2026-11-05) - see [Datapacks are disabled](#datapacks-are-disabled).
+Monorepo for VortaForge: **Fabric mods and allowlisted Minecraft datapacks**.
+Historical datapack sources remain frozen under `archived/`; active pack roots
+and restored tooling are explicitly gated - see [Datapack support](#datapack-support).
 
 Reusable GitHub Actions are available through the [root action](action.yml) and individually under [`actions/`](actions/README.md).
 
@@ -38,79 +38,54 @@ vortacraftmc ecosystem."), which is circular - the organization *is*
 the project name, so the description said nothing about what is in here.
 -->
 
-## Datapacks are disabled
+## Datapack support
 
 > [!IMPORTANT]
-> **The datapack programme in this repository is retired and re-enabled.**
-> `packs/` is empty, every datapack, generator, linter and test harness is
-> archived and disarmed in [`archived/archive.json`](archived/archive.json), and
-> [`datapacks.disabled.json`](datapacks.disabled.json) is the switch that governs
-> the programme. **The switch currently reads `"enabled": true`, and that does
-> not mean datapacks are back** - see
-> [What the switch actually does](#what-the-switch-actually-does) for the exact
-> difference, which is smaller than the flag suggests.
+> Datapack support was re-enabled by the maintainer on 2026-11-30. The
+> [`datapacks.disabled.json`](datapacks.disabled.json) switch is `"enabled": true`;
+> only the 12 pack roots in its `allowlist` may live under `packs/`. Historical
+> archive copies remain `"disarmed": true`, while restored tools must be listed
+> in `archived/archive.json` under `restored_paths`.
 >
-> **Why:** datapacks here had no type safety (every value crossing a function
-> call, storage read, scoreboard comparison or macro expansion is an untyped
-> string), no enforced security model (stored-string command execution at
-> `function-permission-level`), no debugging or inspection tooling, no warning
-> or error surface, and a low review score. It was bad enough that it would have
-> been better not to ship it at all. The maintainer also hit real problems as a
-> plain player using a datapack with **no client mod installed**, and the same
-> class of problems kept coming back in pull requests.
->
-> **Blocked automatically:** new datapack content, new packs, revival of the
-> archived tooling and blocklisted datapack developers are refused by
-> `scripts/repo/datapack_guard.py` in `pre-commit`, `pre-push` and CI
-> (`.github/workflows/quality.yml`, job `datapack-guard`).
->
-> Read [`archived/README.md`](archived/README.md) for the policy and
-> [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) for the whole system, including how to
-> install it and how to re-enable it deliberately.
+> Re-enabling does not resolve the historical risks described below. The guard
+> still rejects unallowlisted pack roots and any datapack embedded in a mod.
+> CI validates the current diff from its pull-request or push base commit.
+> Read [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) for active controls and
+> [`archived/README.md`](archived/README.md) for the historical archive.
 
 ## What the switch actually does
 
-`datapacks.disabled.json` reads `"enabled": true`. The flag does **not** mean the
-datapack programme is running again. It controls exactly one rule, and three other
-rules do the actual work without consulting it at all.
+`datapacks.disabled.json` is the authoritative programme switch. When enabled,
+its `allowlist` and the archive registry constrain active pack roots and
+restored tooling. Embedded datapacks in mods are refused regardless of switch
+state.
 
 Measured behaviour of `scripts/repo/datapack_guard.py`, for a new file
 (`A`) at each path:
 
 | Path | `enabled: true` | `enabled: false` | Rule |
 | --- | --- | --- | --- |
-| `packs/New/pack.mcmeta` | **blocked** | **blocked** | `live-packs-tree` - unconditional |
+| `packs/<allowlisted-root>/...` | allowed | **blocked** | switch allowlist + archive registry |
+| `packs/<unlisted-root>/...` | **blocked** | **blocked** | `live-packs-tree` |
+| registered restored tooling | allowed | **blocked** | switch + `restored_paths` |
 | `mods/<mod>/.../data/ns/function/a.mcfunction` | **blocked** | **blocked** | `embedded-datapack` - unconditional |
 | `mods/<mod>/.../pack.mcmeta` | **blocked** | **blocked** | `embedded-datapack` - unconditional |
-| `archived/packs/.../*.mcfunction` | allowed | allowed | no rule applies |
+| `archived/packs/.../*.mcfunction` | allowed | allowed | frozen historical snapshot |
 | `examples/e/data/ns/function/a.mcfunction` | allowed | **blocked** | `new-datapack` - the switch |
 | `anything/*.mcfunction` (outside all of the above) | allowed | **blocked** | `new-datapack` - the switch |
 
-So `"enabled": true` buys one thing: a `.mcfunction` or `pack.mcmeta` may be
-created outside `packs/`, outside `mods/` and outside `archived/`. It cannot revive
-`packs/`, it cannot put a pack back inside a mod jar, and it does not touch the
-retired-tooling or merge-manifest rules.
+The switch does not authorize a new `packs/` root by itself: that requires both
+an allowlist entry and a matching registry record. It never allows a mod jar to
+embed a pack; `mods/macroengine` previously carried 1,525 data files plus a
+`pack.mcmeta`, so `mods/` is guarded independently of switch state.
 
-**This is deliberate, and the reason is a hole that used to be here.** Before this
-rule, `mods/` embedded datapacks were gated by the same switch, so with
-`"enabled": true` a mod could re-embed a pack and the guard reported a pass.
-`mods/macroengine` was in exactly that state: 1,525 files under `data/` plus a
-`pack.mcmeta`. The switch now governs live-pack production only; a jar embedding a
-pack is refused by a rule that never reads it.
-
-If you want the flag to say what the prose says, setting `"enabled": false` is
-strictly safer and does not change anything measured above except the two `examples/`
-and catch-all rows.
-
-## Why datapacks are not accepted any more
+## Historical reason for the 2026 retirement
 
 > [!WARNING]
-> **New datapack contributions are not accepted, in any form.** This is a
-> permanent policy decision, not a temporary pause: pull requests that add
-> `.mcfunction` files, a `data/<namespace>/` tree, a `pack.mcmeta`, a datapack
-> generator or a datapack test harness are closed automatically by
-> `scripts/repo/datapack_guard.py`. If a feature cannot be built as a Fabric mod, it
-> is not built here.
+> Datapacks were retired in 2026 because of the engineering and runtime risks
+> described below. The maintainer later chose to re-enable a bounded set. Those
+> risks remain; the allowlist is not a safety certification or endorsement of
+> individual packs.
 
 The retirement list below is why. It is written from the maintainer's own
 experience shipping, reviewing and *playing with* these packs — not from a
@@ -179,7 +154,8 @@ what it touches. A datapack has none of that and *still* executes commands.
 > [!TIP]
 > If you are looking for a rule of thumb: **anything you cannot write a failing
 > test for before fixing is not engineering, it is a rehearsal.** That is the
-> single biggest reason the programme is retired.
+> a major reason for the original retirement; re-enabling does not remove that
+> limitation.
 
 ### 4. Low score on every axis that mattered
 
@@ -204,9 +180,9 @@ what it touches. A datapack has none of that and *still* executes commands.
 > unique advantage of the platform does not survive contact with a normal
 > player, the platform is not worth the cost.
 
-The same class of problems kept arriving in pull requests, which is why the
-guard now refuses the *shape* of the contribution rather than reviewing it each
-time.
+The same class of problems kept arriving in pull requests. The current guard
+limits live pack roots to an explicit allowlist, while continuing to reject
+datapacks embedded in mod jars.
 
 ### What this means for contributors
 
@@ -215,10 +191,10 @@ time.
 > Gradle graph builds it, the tests run in CI, and the release pipeline ships
 > the jar. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
-- Datapack-shaped trees, `.mcfunction` files, `pack.mcmeta` and datapack
-  tooling are **refused by the guard** in `pre-commit`, `pre-push` and CI.
-- Archived content is **frozen**: it can be read, it cannot be revived. Adding
-  it back is a new project proposal, not a revert.
+- Existing allowlisted roots under `packs/` and explicitly registered restored
+  tools may be changed; a new root requires both switch and registry updates.
+- A datapack embedded in `mods/` is always refused. Historical archive copies
+  stay frozen and disarmed; a live counterpart must be explicitly registered.
 - Accounts on the [blocklist](blocklist/blocklist.json) are refused unless a
   maintainer adds the `datapack-approved` label — and that label does not
   override the account block itself.
@@ -226,17 +202,17 @@ time.
 ## Structure
 
 - `mods/`        — Fabric mods (Gradle subprojects, auto-discovered by `settings.gradle`)
-- `packs/`       — **Empty.** Datapacks were retired on 2026-11-05; the guard refuses new content here.
-- `archived/`    — Every retired project, frozen and disarmed: `archived/packs/`, `archived/tools/` (includes the archived `guigenmc` GUI-datapack generator), `archived/build/` (the datapack Gradle logic extracted from the root `build.gradle`), `archived/docs/`, `archived/examples/`. Registry: `archived/archive.json` (schema v2), validate with `scripts/repo/check_archive.py`.
+- `packs/`       — 12 allowlisted live pack roots; the guard rejects unregistered roots.
+- `archived/`    — Historical project copies, frozen and disarmed. Registry: `archived/archive.json` (schema v2); validate with `scripts/repo/check_archive.py`.
 - `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge/.github`.
 - `scripts/`     — Maintainer tooling, grouped by what it owns:
   - `scripts/repo/` — repository policy checks: the guard, the kill switch, the archive validator and the watermark checker.
   - `scripts/git/`  — versioned `pre-commit` / `pre-push` hooks (`git config core.hooksPath scripts/git/hooks`).
   - `scripts/ops/`  — operational helpers that a workflow calls, e.g. `backup-org.sh` (run by `backup-org.yml`).
-  - `scripts/site/` — the PHP data-snapshot builder for the landing page.
+  - `scripts/site/` — the Python data-snapshot builder for the landing page.
   - `scripts/tests/`— offline regression tests for everything above.
 - `docs/`        — Maintainer notes: [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) explains the retirement, [`docs/MAINTAINER_GUIDE.md`](docs/MAINTAINER_GUIDE.md) the rules, and [`docs/SCORECARD.md`](docs/SCORECARD.md) scores every part of the repository.
-- `examples/`    — Example Fabric mods (the datapack template was archived)
+- `examples/`    — Example Fabric mods and registered datapack templates
 - `build-logic/` — Shared Gradle script (`shared-fabric-mod.gradle`) applied by the mod subprojects
 - `datapacks.disabled.json` — The programme switch (currently `"enabled": true`; see [What the switch actually does](#what-the-switch-actually-does))
 
@@ -248,7 +224,7 @@ schema (`archived/archive.schema.json`) enumerates the valid kinds.
 
 ## Building
 
-> **⚠️ Warning - a Minecraft server used to be started in exactly one place, and that place is archived.** The Ward (mcward) datapack test harness - `archived/tools/ward/ward_ci.sh`, `ward_guard.py` and its `ward.yml` workflow - was archived on 2026-11-05. The workflow is no longer under `.github/workflows/`, so GitHub does not run it, and nothing in the live repository starts, connects to or tests against a Minecraft server any more. Never run `ward_ci.sh` on a developer machine, a production host or next to a real world.
+> **⚠️ Warning: Ward starts a Minecraft server only in its isolated GitHub-hosted CI job.** The active workflow is `.github/workflows/ward.yml`; the harness must remain isolated, whitelisted, verified and cleaned up. Never run `scripts/ward_ci.sh` on a developer machine, production host or real world.
 
 This repo uses Gradle to build all Fabric mod subprojects.
 
@@ -265,28 +241,30 @@ The root build exposes project-specific entry points in addition to the
 per-module Gradle tasks:
 
 ```bash
-# Guard (no new datapacks, no blocklisted accounts), kill switch, archive
-# registry, repository regression tests. No Minecraft server is started.
+# Guard (allowlist, no datapacks embedded in mods), switch, archive registry,
+# repository regression tests. Ward is a separate isolated GitHub workflow.
 ./gradlew verifyProject
 
 # Builds the Fabric modules and writes the project inventory.
-./gradlew packageProject
+./gradlew packageProject -PconfirmZip=yes
 
 # The canonical local CI graph: verifyProject + packageProject.
-./gradlew ci
+./gradlew ci -PconfirmZip=yes
 
-# Datapack-specific, all read-only:
-./gradlew checkDatapackSwitch     # is the kill-switch closed?
-./gradlew checkArchive            # is archived/archive.json valid and disarmed?
+# Datapack-specific checks:
+./gradlew checkDatapackSwitch     # is switch state and marker coherent?
+./gradlew checkArchive            # do live paths match switch and archive registry?
+./gradlew checkPacks
+./gradlew zipPacks -PconfirmZip=yes
 ./gradlew printArchiveList        # what is archived, and why
 python3 scripts/repo/datapacks_disable.py status
 python3 scripts/repo/datapack_guard.py --staged --protect --blocklist
 ```
 
-The datapack tasks (`zipPacks`, `mergeDatapacks`, `checkPacks`,
-`lintDatapacks`, `checkProvenance`, `installDatapackLintDependencies`,
-`testDpgen`, ...) **no longer exist**. Their implementation is archived verbatim
-in [`archived/build/`](archived/build/) and [`archived/tools/`](archived/tools/).
+The restored `checkPacks`, `zipPacks`, `mergeDatapacks` and provenance tasks are
+implemented in [`archived/build/`](archived/build/) and applied by the root
+build. The historical copies remain disarmed; the live tasks validate and
+package only the current `packs/` tree.
 
 `buildAll` and `lint` remain available as focused compatibility tasks: the
 first builds every Gradle subproject, and the second runs configured Checkstyle
@@ -305,9 +283,9 @@ When enabled in GitHub, pushes, pull requests and manual dispatches can trigger
 `build.yml`, named **CI**. The workflow was manually disabled at the
 2026-10-29 status check; historical successful runs do not prove new runs are
 occurring. Its read-only `quality` job calls `quality.yml`, the reusable workflow
-that runs the canonical `./gradlew ci -PconfirmZip=yes` graph on Python 3.12.
-The separate guigenmc build job was removed on 2026-11-05 with the package it
-packaged. Every job behind the reusable workflow's
+that runs the canonical `./gradlew ci -PconfirmZip=yes` graph with the PR/push
+base supplied to the archive guard. The optional guigenmc packaging job safely
+skips when its archived source is absent. Every job behind the reusable workflow's
 explicit quality gate must pass before its `verified` output is true; whether
 GitHub *requires* that gate for a merge is a repository-ruleset setting, not
 something this file can prove.
@@ -327,16 +305,16 @@ the separate AI Agent workflow and implementation; previous green runs or AI
 comments are not independent human reviews. See the
 [maintainer guide](docs/MAINTAINER_GUIDE.md) for preserved project rules.
 
-`verifyProject` runs the datapack guard, the kill switch, the archive registry
-validation, focused repository safeguards, and the Python/Node regression
-suites. `packageProject` builds the Fabric mods and writes the project
-inventory. The old repository and GitHub audit scripts were removed; the
-retained checks and important coverage gaps are listed in
+`verifyProject` runs the datapack guard, the switch, archive validation,
+allowlisted pack checks, focused repository safeguards and the Python/Node
+regression suites. `packageProject` builds the Fabric mods, creates allowlisted
+pack ZIPs and writes the project inventory. The old repository and GitHub audit
+scripts were removed; retained checks and coverage gaps are listed in
 [scripts/README.md](scripts/README.md).
 
-Spyglass/JSON lint, the Ward runtime tests and the deterministic pack release
-builder are **archived** with the packs they served; they are not run by any
-build or workflow any more.
+Historical Spyglass/JSON and release-builder sources remain archived. Restored
+lint tooling is explicitly registered; the Ward server harness runs only in
+isolated GitHub-hosted CI.
 
 The separate `mods/rtwrapper-mod` and `mods/datapack-fixer` sources were
 removed in the 2026-10-30 cleanup. The historical
@@ -345,10 +323,11 @@ build; no RTWrapper Fabric mod is built as a replacement.
 
 ### Release ZIPs for the packs
 
-Retired. `scripts/build_release.py` is archived as
+The Gradle `zipPacks` task produces ZIPs for the allowlisted roots after
+validation and provenance checks. The historical standalone
+`scripts/build_release.py` remains archived at
 `archived/tools/build-release/build_release.py`; its `dynamic-surfaces.json`
-inventory and the `docs/dynamic-command-gate.md` contract it referenced are
-archived under `archived/tools/build-release/` and `archived/docs/`.
+inventory and `docs/dynamic-command-gate.md` contract are historical references.
 
 ## History
 

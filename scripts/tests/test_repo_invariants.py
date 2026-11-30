@@ -4,7 +4,9 @@ Run with:  python3 -m pytest scripts/tests   (or: python3 -m unittest discover s
 
 Nothing here starts, contacts or needs a Minecraft server.
 """
+import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -105,30 +107,17 @@ class ReusableQualityWorkflowInvariants(unittest.TestCase):
 
         self.assertIn("workflow_call:", quality)
         self.assertIn("contents: read", quality)
-        # Packs are retired: the canonical graph is `ci`, and -PconfirmZip (the
-        # old "yes, really zip the packs" flag) has no effect and must not be
-        # advertised any more.
-        self.assertIn("./gradlew ci --console=plain", quality)
-        # -PconfirmZip may still appear in an explanatory comment (it says the
-        # flag is no longer passed); it must not appear as an actual argument.
-        self.assertNotIn("-PconfirmZip=yes", quality)
+        # The canonical graph validates and packages the allowlisted packs.
+        self.assertIn("./gradlew ci", quality)
+        self.assertIn("-PconfirmZip=yes", quality)
+        self.assertIn("-PguardBase=$guard_base", quality)
         self.assertIn("SHA256SUMS", quality)
 
-        # Regression: after the packs went away the release path kept pointing
-        # at *.zip - both the checksum step and the artifact upload. The
-        # checksum step died on an empty glob (exit 1) and the upload would
-        # have failed too, because it is declared if-no-files-found: error.
-        self.assertIn("sha256sum -- *.jar", quality)
-        self.assertNotIn("sha256sum -- *.zip", quality)
-        self.assertIn("release-assets/*.jar", quality)
-        self.assertNotIn("release-assets/*.zip", quality)
-
-        # Regression: bash pattern substitution anchors at the end of a word, so
-        # "${files[@]/%-sources.jar/}" strips every trailing ".jar" and leaves
-        # extension-less paths that `cp` cannot find. That cost a red CI run.
-        # The suffix filter must be an explicit case statement.
-        self.assertNotIn('${files[@]/%-', quality)
-        self.assertIn("*-sources.jar|*-javadoc.jar) continue", quality)
+        self.assertIn("build/packs-dist/*.zip", quality)
+        self.assertIn("sha256sum -- *.zip", quality)
+        self.assertIn("release-assets/*.zip", quality)
+        self.assertNotIn("sha256sum -- *.jar", quality)
+        self.assertNotIn("release-assets/*.jar", quality)
         self.assertNotIn("softprops/action-gh-release", quality)
 
         self.assertIn("uses: ./.github/workflows/quality.yml", build)
@@ -167,13 +156,9 @@ class WardServerSafetyInvariants(unittest.TestCase):
     """The Ward job is the one place that starts a Minecraft server. These tests
     stop later edits from quietly loosening its isolation or dropping its warnings."""
 
-    # 2026-11-05: the Ward kit and its workflow were archived; the warning now
-    # lives in archived/README.md + scripts/README.md, and the guard tests point
-    # at the archived copies so the isolation rules are still asserted.
     WARNED_FILES = ["docs/MAINTAINER_GUIDE.md", "README.md", "CONTRIBUTING.md", "NOTICE.md",
                     "SECURITY.md", "scripts/README.md", "archived/README.md",
-                    "archived/tools/ward/ward.yml", "archived/tools/ward/ward_ci.sh",
-                    "archived/tools/ward/ward_guard.py"]
+                    ".github/workflows/ward.yml", "scripts/ward_ci.sh"]
 
     def read(self, rel):
         with open(os.path.join(ROOT, rel), encoding="utf-8") as fh:
@@ -188,9 +173,7 @@ class WardServerSafetyInvariants(unittest.TestCase):
         self.assertEqual(missing, [])
 
     def test_workflow_stays_isolated(self):
-        wf = self.read("archived/tools/ward/ward.yml")
-        self.assertFalse(os.path.exists(os.path.join(ROOT, ".github/workflows/ward.yml")),
-                         "the Ward workflow was archived and must not come back")
+        wf = self.read(".github/workflows/ward.yml")
         runners = re.findall(r"(?m)^\s*runs-on:\s*(\S+)", wf)
         self.assertEqual(runners, ["ubuntu-latest"], "only GitHub-hosted runners")
         self.assertRegex(wf, r"(?m)^permissions:\n  contents: read$")
@@ -201,7 +184,7 @@ class WardServerSafetyInvariants(unittest.TestCase):
         self.assertRegex(wf, r'MCWARD_VERSION: "1\.4\.0"')
 
     def test_script_keeps_guards_verification_and_cleanup(self):
-        sh = self.read("archived/tools/ward/ward_ci.sh")
+        sh = self.read("scripts/ward_ci.sh")
         for needle in ("trap cleanup EXIT", "ward_guard.py", 'verify "$ENV_DIR"', '$GUARD seed "$ENV_DIR"',
                        'GITHUB_ACTIONS:-}" != "true"'):
             self.assertIn(needle, sh)
@@ -235,28 +218,25 @@ class DailyBonusFirstClaim(unittest.TestCase):
 
 
 class DownloadPageFallback(unittest.TestCase):
-    """The static page must not advertise packs the build cannot produce.
+    """The static page must not advertise unverified pack releases.
 
-    2026-11-05: the build produces no packs at all any more. The page now lists
-    the archived projects as *not downloadable*, so the invariant is inverted:
-    nothing in index.html may claim a .zip under packs-latest.
+    The build produces allowlisted packs, but publishing remains paused. The
+    page must not claim a .zip under packs-latest until release assets are
+    verified and published.
     """
 
     def test_no_pack_download_cards_remain(self):
         with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as fh:
             html = fh.read()
         self.assertNotIn("FALLBACK_PACKS", html, "pack download fallback must be gone")
-        self.assertRegex(html, r"retired|archived|disabled",
-                         "the page must say the datapack programme is restored")
+        self.assertIn("no verified pack releases are published", html)
 
-    def test_live_packs_tree_is_empty(self):
-        packs_root = os.path.join(ROOT, "packs")
-        allowed = {"README.md", ".gitkeep"}
-        leftovers = sorted(n for n in os.listdir(packs_root)
-                           if n not in allowed) if os.path.isdir(packs_root) else []
-        self.assertEqual(leftovers, [])
-        # The directory must still explain itself to anyone who opens it.
-        self.assertTrue(os.path.isfile(os.path.join(packs_root, "README.md")))
+    def test_live_packs_tree_matches_the_switch_allowlist(self):
+        packs_root = pathlib.Path(ROOT) / "packs"
+        switch = json.loads((pathlib.Path(ROOT) / "datapacks.disabled.json").read_text(encoding="utf-8"))
+        actual = {p.name for p in packs_root.iterdir() if p.is_dir()}
+        self.assertTrue(switch["enabled"])
+        self.assertEqual(actual, set(switch["allowlist"]))
 
     def test_offline_website_javascript(self):
         if not shutil.which("node"):
@@ -269,12 +249,7 @@ class DownloadPageFallback(unittest.TestCase):
 
 
 class ArchivedGradleLogic(unittest.TestCase):
-    """The datapack Gradle logic moved to archived/build/*.gradle verbatim.
-
-    These assertions used to read the root build.gradle; they now read the
-    archived copy, so the safeguards inside that logic stay asserted even
-    though nothing applies it.
-    """
+    """Historical Gradle sources are retained while active copies are applied."""
 
     def read_archived(self, *names):
         """Return one archived .gradle file, or all of them joined.
@@ -293,13 +268,12 @@ class ArchivedGradleLogic(unittest.TestCase):
                 parts.append(fh.read())
         return "\n".join(parts)
 
-    def test_root_build_has_no_datapack_packaging_tasks(self):
+    def test_root_build_applies_restored_datapack_packaging_tasks(self):
         with open(os.path.join(ROOT, "build.gradle"), encoding="utf-8") as fh:
             root = fh.read()
-        for task in ("zipPacks", "mergeDatapacks", "checkPacks", "checkOriginWatermarks"):
+        for task in ("zip-packs.gradle", "check-packs.gradle", "merge-datapacks.gradle"):
             with self.subTest(task=task):
-                self.assertNotIn(f"tasks.register('{task}')", root,
-                                 f"{task} must stay archived, not re-registered")
+                self.assertIn(f"archived/build/{task}", root)
         self.assertIn("apply from: \"$rootDir/build-logic/project-tasks.gradle\"", root)
 
     def test_generated_pack_root_outputs_are_excluded(self):

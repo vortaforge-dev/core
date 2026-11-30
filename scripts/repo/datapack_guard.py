@@ -91,10 +91,11 @@ DATAPACK_FILE_GLOBS = (
     "pack.png",
     "**/data/*/pack.mcmeta",
 )
-# Live locations of the retired datapack tooling. Re-creating any of them is a
-# resurrection of the programme, not a new file.
+# Historical tooling locations. Live copies are permitted only when the switch
+# is enabled and their archive records declare them in restored_paths.
 RETIRED_LIVE_PATHS = (
     "scripts/dpgen",
+    "scripts/gui_generator",
     "scripts/datapack_lint",
     "scripts/lint_datapacks.sh",
     "scripts/ward_ci.sh",
@@ -108,7 +109,8 @@ RETIRED_LIVE_PATHS = (
 # build a throw-away pack in a temp dir; fixtures that live in the repo are
 # allowed here and nowhere else).
 FIXTURE_PREFIXES = ("scripts/tests/fixtures/", "archived/")
-# A live `packs/` tree must stay empty; deleting from it is how archiving works.
+# Every pack root under packs/ must be in the switch allowlist and archive
+# registry. The allowlist is intentionally separate from mod-embedded content.
 LIVE_PACKS_PREFIX = "packs/"
 # No mod may carry a datapack again. This is the structural version of the
 # 2026-11-08 removal: mods/macroengine shipped 1,525 files under data/ plus a
@@ -247,9 +249,55 @@ def datapacks_enabled(root: Path) -> tuple[bool, str]:
         return False, "datapacks.disabled.json is missing"
     except (OSError, ValueError) as error:
         return False, f"datapacks.disabled.json is unreadable ({error})"
-    if data.get("enabled") is True:
+    if isinstance(data, dict) and data.get("enabled") is True:
         return True, "datapacks.disabled.json says enabled=true"
     return False, "datapacks.disabled.json says enabled=false"
+
+
+def datapack_allowlist(root: Path) -> set[str]:
+    """Return safe pack root names explicitly approved by the switch."""
+    try:
+        data = json.loads((root / "datapacks.disabled.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    names = data.get("allowlist") if isinstance(data, dict) else None
+    if not isinstance(names, list):
+        return set()
+    return {name for name in names
+            if isinstance(name, str) and re.fullmatch(r"[A-Za-z0-9._-]+", name)}
+
+
+def is_registered_pack_root(name: str, root: Path) -> bool:
+    try:
+        registry = json.loads((root / "archived" / "archive.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    projects = registry.get("projects") if isinstance(registry, dict) else None
+    return isinstance(projects, list) and any(
+        isinstance(project, dict)
+        and project.get("original_path") == f"packs/{name}"
+        and project.get("kind") in {"datapack", "resourcepack"}
+        for project in projects
+    )
+
+
+def is_registered_restored_path(path: str, root: Path) -> bool:
+    try:
+        registry = json.loads((root / "archived" / "archive.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    projects = registry.get("projects") if isinstance(registry, dict) else None
+    if not isinstance(projects, list):
+        return False
+    for project in projects:
+        if not isinstance(project, dict):
+            continue
+        restored = project.get("restored_paths", [])
+        if isinstance(restored, list) and any(
+                isinstance(item, str) and (path == item or path.startswith(item.rstrip("/") + "/"))
+                for item in restored):
+            return True
+    return False
 
 
 def is_datapack_path(path: str) -> bool:
@@ -273,20 +321,31 @@ def is_datapack_path(path: str) -> bool:
     return False
 
 
-def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
+def rule_for_change(status: str, path: str, root: Path | None = None) -> tuple[str, str, str] | None:
     """Map one (status, path) to (level, rule, message) or None if allowed."""
+    root = root or REPO_ROOT
     p = path.replace("\\", "/")
     in_fixture = any(p.startswith(prefix) for prefix in FIXTURE_PREFIXES)
     in_archived = p.startswith("archived/")
     in_live_packs = p.startswith(LIVE_PACKS_PREFIX)
 
-    # 1. The live packs/ tree must stay empty. Deleting from it is the
-    #    archiving path and is allowed (check_archive verifies the registry
-    #    entry); adding or editing anything in it is blocked.
-    if in_live_packs and p not in LIVE_PACKS_ALLOWED and status in ("A", "M", "C", "T", "R"):
-        return ("error", "live-packs-tree",
-                "packs/ is retired and must stay empty; new or edited datapack content "
-                "is blocked before it lands (archived/ is the only home for it)")
+    # 1. Live pack roots are limited to the explicit allowlist and archive
+    #    registry. Embedded packs under mods/ are rejected independently below.
+    if p == "packs/merge-manifest.json" and status in ("A", "M", "C", "T", "R"):
+        enabled, why = datapacks_enabled(root)
+        if not enabled or not is_registered_restored_path(p, root):
+            return ("error", "merge-manifest",
+                    f"packs/merge-manifest.json must be declared in archive.json "
+                    f"restored_paths while the programme is enabled ({why})")
+    elif in_live_packs and p not in LIVE_PACKS_ALLOWED and status in ("A", "M", "C", "T", "R"):
+        segments = p.split("/")
+        name = segments[1] if len(segments) > 1 else ""
+        enabled, why = datapacks_enabled(root)
+        if not (enabled and name in datapack_allowlist(root)
+                and is_registered_pack_root(name, root)):
+            return ("error", "live-packs-tree",
+                    f"'{p}' is not under an enabled, allowlisted pack root "
+                    f"registered in archived/archive.json ({why})")
 
     # 2. Deleting a live pack is the archiving step. Allowed, but the registry
     #    must be updated in the same change (check_archive enforces that).
@@ -300,12 +359,14 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
                 f"has a disarmed entry and run scripts/repo/check_archive.py")
 
     # 3. Resurrection of retired tooling.
+    enabled, why = datapacks_enabled(root)
     for retired in RETIRED_LIVE_PATHS:
         if p == retired or p.startswith(retired + "/"):
-            if status in ("A", "C", "R", "M"):
+            if status in ("A", "C", "R", "M") and not (
+                    enabled and is_registered_restored_path(p, root)):
                 return ("error", "retired-tooling",
-                        f"'{retired}' was archived and must not be recreated live "
-                        f"(see archived/archive.json)")
+                        f"'{retired}' is not declared as a restored path while the "
+                        f"programme is enabled ({why})")
 
     # 4. Any datapack-shaped file outside archived/ and test fixtures.
     #
@@ -320,7 +381,6 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
     # "are datapacks live" instead of two. A missing or unreadable switch still
     # counts as disabled: absent must never mean permitted.
     if is_datapack_path(p) and not in_archived and not in_fixture and status in ("A", "C", "R", "M"):
-        enabled, why = datapacks_enabled(REPO_ROOT)
         if not enabled:
             return ("error", "new-datapack",
                     f"new datapack content is disabled ({why}). Enable the programme with "
@@ -341,7 +401,8 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
                 f"archived/ or make it a separate datapack the operator installs.")
 
     # 5. Workflows that would run datapack tooling again.
-    if p.startswith(".github/workflows/") and status in ("A", "C", "R"):
+    if p.startswith(".github/workflows/") and status in ("A", "C", "R") \
+            and not is_registered_restored_path(p, root):
         stem = p.rsplit("/", 1)[-1].lower()
         if any(word in stem for word in ("ward", "datapack", "pack")):
             return ("warn", "datapack-workflow",
@@ -349,7 +410,8 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
                     "harness must not be revived (it starts a Minecraft server)")
 
     # 6. Merge manifest must not reappear.
-    if p == "packs/merge-manifest.json" and status != "D":
+    if p == "packs/merge-manifest.json" and status != "D" \
+            and not (enabled and is_registered_restored_path(p, root)):
         return ("error", "merge-manifest",
                 "the merge manifest moved to archived/merge-manifest.json")
 
@@ -369,10 +431,11 @@ def rule_for_change(status: str, path: str) -> tuple[str, str, str] | None:
     return None
 
 
-def check_changes(report: Report, changes: list[tuple[str, str]]) -> None:
+def check_changes(report: Report, changes: list[tuple[str, str]], root: Path | None = None) -> None:
+    root = root or REPO_ROOT
     for status, path in changes:
         report.checked += 1
-        verdict = rule_for_change(status, path)
+        verdict = rule_for_change(status, path, root)
         if verdict is not None:
             level, rule, message = verdict
             report.add(level, rule, path, message)
@@ -772,7 +835,7 @@ def main(argv: list[str]) -> int:
         if opts["files_from"]:
             changes += changes_from_file(Path(opts["files_from"]))
         if protect and changes:
-            check_changes(report, changes)
+            check_changes(report, changes, root)
 
         # --- pull-request specifics --------------------------------------
         if opts["pr"] and blocklist is not None and (opts["logins"] or opts["login_ids"]):

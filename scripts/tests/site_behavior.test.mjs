@@ -48,12 +48,12 @@ const sandbox = {
 vm.runInNewContext(script, sandbox, {filename: 'index.html'});
 const s = sandbox.subject;
 // ---------------------------------------------------------------------------
-// Datapacks are retired (2026-11-05): the page must never offer a pack again.
+// Datapack support is enabled, but unverified pack releases are not published.
 // ---------------------------------------------------------------------------
 assert.ok(!('FALLBACK_PACKS' in s), 'the static pack list must be gone');
 
 // Even a stale packs-latest release with real .zip assets renders no download
-// cards: renderPacks always produces the retired notice.
+// cards: renderPacks always produces the unpublished-release notice.
 const base = 'https://github.com/vortaforge-dev/core/releases/download/packs-latest/';
 
 // The pack-asset shaper is gone, not merely neutered. A function that still
@@ -71,15 +71,14 @@ for (const list of [[], [{name: 'DailyBonus', zip: 'DailyBonus.zip', downloadUrl
   s.renderPacks(list, 'live');
   const nodes = s.el.packsGrid.children;
   assert.equal(nodes.length, 1, 'exactly one notice, never a card');
-  assert.match(nodes[0].textContent, /retired/i);
+  assert.match(nodes[0].textContent, /no verified pack releases are published/i);
   assert.ok(!nodes[0].children || nodes[0].children.length === 0, 'no action buttons');
 }
 
-// Retired notice must be present in the markup for no-JS readers too.
-assert.match(html, /datapack programme is retired/i);
+assert.match(html, /Datapacks are available under packs\//i);
 assert.match(html, /core\/tree\/main\/components\/macroengine-modules/);
 assert.match(html, /core\/tree\/main\/archived\/tools\/vortex-source/);
-assert.match(html, /generated artifacts are not automatically published/i);
+assert.match(html, /generated artifacts are built with the monorepo but are not automatically published/i);
 assert.ok(!html.includes('github.com/vortaforge-dev/vortex'), 'no link to retired standalone Vortex repo');
 assert.ok(!html.includes('github.com/vortaforge/macroengine-modules'), 'no link to standalone modules repo');
 

@@ -8,23 +8,23 @@
 > (`vortaforge/.github`). Validated with 31 registry entries, 90 Python tests
 > and Gradle 9.8.2. Installation steps: [`INSTALL.md`](../INSTALL.md).
 
-This document is the operator manual for the 2026-11-05 datapack retirement in
-`vortaforge/core`: what was moved, what is now blocked, how to install and use
-the guard, and how to reverse the decision deliberately. Why the programme was
-retired at all is in [`README.md`](../README.md#why-datapacks-are-not-accepted-any-more).
+This document describes the 2026-11-05 retirement and the bounded reactivation
+on 2026-11-30: historical copies, active allowlist, guard behavior and CI
+validation. The original retirement rationale is in
+[`README.md`](../README.md#historical-reason-for-the-2026-retirement).
 
 | Piece | Where | What it does |
 |---|---|---|
-| Programme switch | `datapacks.disabled.json`, `archived/datapacks.disabled` | Currently `"enabled": true`, which governs one rule only. Missing/unreadable counts as disabled. The exact scope is in [`README.md`](../README.md#what-the-switch-actually-does). |
+| Programme switch | `datapacks.disabled.json`, `archived/datapacks.disabled` | Currently enabled. Its allowlist controls live `packs/` roots; missing/unreadable counts as disabled. |
 | Switch CLI | `scripts/repo/datapacks_disable.py` | `status`, `disable`, `enable`, `verify` |
-| Guard | `scripts/repo/datapack_guard.py` | blocks `packs/` regardless of the switch, blocks a datapack embedded in any `mods/**`, blocks revived archived tooling, blocks blocklisted accounts |
-| Archive registry | `archived/archive.json` (schema v2), `archived/archive.schema.json` | every retired project, `"disarmed": true` |
+| Guard | `scripts/repo/datapack_guard.py` | permits allowlisted, registry-mapped pack roots and restored paths; always blocks packs embedded in `mods/**` and enforces the account blocklist |
+| Archive registry | `archived/archive.json` (schema v2), `archived/archive.schema.json` | historical copies remain `"disarmed": true`; live tools are named by `restored_paths` |
 | Registry validator | `scripts/repo/check_archive.py` | fail-closed validation incl. disarmed/bijection/no-workflow rules |
 | Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 | Hooks | `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push` | run the guard before a commit/push |
-| CI | `.github/workflows/quality.yml`, job `datapack-guard` | runs the guard + registry + switch; blocks the quality gate |
+| CI | `.github/workflows/quality.yml`, `verify` job | passes the PR/push base SHA into Gradle `guardArchives`; the canonical graph checks registry, switch and tests |
 | Org-wide mirror | `vortaforge/.github` | `blocklist/`, `scripts/blocklist_sync.py`, `workflows/datapack-blocklist-sync.yml` |
-| Extracted Gradle | `archived/build/*.gradle` | the datapack logic that was in the root `build.gradle` |
+| Preserved Gradle sources | `archived/build/*.gradle` | selected scripts are applied to validate/package the live allowlisted packs |
 ---
 
 ## How do I install it?
@@ -69,8 +69,8 @@ python3 scripts/repo/datapack_guard.py --staged --protect --blocklist   # try it
 ```
 
 `pre-commit` runs on every commit, `pre-push` on every push. `--no-verify`
-bypasses them, which is exactly why the same checks run in CI (job
-`datapack-guard`) and a bypass is caught there.
+bypasses them, which is why the same guard runs through Gradle in CI with the
+actual pull-request or push base.
 
 ### 4. Verify
 
@@ -84,8 +84,8 @@ python3 -m unittest discover -s scripts/tests -v
 node scripts/tests/site_behavior.test.mjs
 ```
 
-Expected: `verify` 0 problems, registry entries consistent, switch value as set (both values pass `verify`) /
-0 errors, 90 Python tests OK, website test passes.
+Expected: `verify` 0 problems, registry entries consistent, switch value as
+set, Python tests pass and website behavior test passes.
 
 ### 5. Day-to-day use
 
@@ -100,9 +100,11 @@ python3 scripts/repo/datapack_guard.py --audit-refs --blocklist        # branch/
 
 | Surface | Rule | Where |
 |---|---|---|
-| New pack / new datapack file | blocked | guard, `live-packs-tree` / `new-datapack` |
-| Reviving archived tooling (`scripts/dpgen`, `ward`, `mods/datapack-blocker`, ...) | blocked | guard, `retired-tooling` |
-| Removing a pack (archiving) | allowed, warning + registry must be updated | guard + `check_archive.py` |
+| New pack root under `packs/` | blocked until added to both switch allowlist and archive registry | guard + `check_archive.py` |
+| New or changed file in an allowlisted pack | allowed while enabled | guard, Gradle pack validation |
+| Restored tooling (`scripts/dpgen`, Ward, `mods/datapack-blocker`, ...) | allowed only when declared in `restored_paths` and enabled | guard + `check_archive.py` |
+| Datapack embedded in a mod | always blocked | guard, `embedded-datapack` |
+| Removing a pack | allowed, warning + registry must be updated | guard + `check_archive.py` |
 | Blocklisted account opening a PR | blocked | guard `--pr` (needs `datapack-approved` label to override) |
 | Blocklisted commit identity pushed | blocked | `pre-push` (`--push`) |
 | Force-push to a protected branch | blocked | `pre-push` (`PRE_PUSH_FORCE=1`) |
@@ -124,19 +126,18 @@ python3 scripts/repo/datapack_guard.py --audit-refs --blocklist        # branch/
    account is refused (fail-closed) until the issue is resolved. Public profile
    fields only — never private data.
 
-### 8. Re-enabling (deliberate and expensive)
+### 8. Changing the active set
 
 ```bash
-python3 scripts/repo/datapacks_disable.py enable \
-    --token VORTAFORGE-DATAPACKS-2026-11-05-DISARMED \
-    --reason "why, in a sentence"
+python3 scripts/repo/datapacks_disable.py status
+python3 scripts/repo/datapacks_disable.py verify
 ```
 
-That only flips the switch. Packs stay disarmed in `archived/`. A real restore
-means moving each pack back with `git mv`, deleting its registry entry and
-`original_path`, re-applying the archived `archived/build/*.gradle` sections by
-hand, then running `check_archive.py` and `verifyProject`. Treat it as a new
-project proposal with the review the first one never had.
+Changing the switch or allowlist is a deliberate policy change with a written
+reason. A new pack root needs a matching archive record with `original_path`;
+restored tools need `restored_paths`. Archive copies stay disarmed. The disable
+CLI does not move or delete files, so `verify` will fail until the live paths
+are removed or moved back into the archive.
 
 ### 9. Troubleshooting
 
@@ -144,7 +145,7 @@ project proposal with the review the first one never had.
 |---|---|
 | `datapack_guard ... fail-closed` | The guard could not read an input (missing git ref, broken blocklist). This is a failure, not a skip. |
 | `check_archive: '...' does not exist` | Registry and tree disagree; restore the file or fix the entry. |
-| `checkDatapackSwitch failed` | The switch is not `enabled=false`, or the marker/registry disagree. |
+| `checkDatapackSwitch failed` | The switch value and marker disagree; `checkArchive` validates allowlisted roots and restored paths. |
 | `pre-push: force-push detected` | Protected branch; add commits instead of rewriting history (`docs/MAINTAINER_GUIDE.md`). |
-| CI `Datapack guard` red | The diff adds datapack content, the account is blocklisted, or an archive rule broke; the artifact `datapack-guard-report` names the rule. |
+| CI `verify` red | The diff adds an unallowlisted pack, unregistered restored path, datapack in a mod, blocklisted account or archive inconsistency; inspect `guardArchives` output. |
 | Source tarball, no `.git` | Diff checks are skipped with a warning; registry and blocklist checks still run. |

@@ -3,10 +3,9 @@
 These tests replace selected local high-severity audit checks, not the old
 GitHub/org audit. They never start or contact a Minecraft server.
 
-2026-11-05: the datapack programme was archived (archived/archive.json). The
-live-tree checks that used to scan packs/ now scan archived/packs/ as well, so
-the archived packs stay statically honest, and new tests assert that the live
-tree stays datapack-free.
+2026-11-30: the datapack programme is enabled for explicit pack roots. These
+tests keep the historical copies statically honest and assert that the live
+tree agrees with its switch allowlist and archive registry.
 """
 from __future__ import annotations
 
@@ -230,6 +229,7 @@ class EnglishOnly(unittest.TestCase):
     ALLOWED = [
         ("README.md", "DK-\u0130D"),
         ("CREDITS.md", "DK-\u0130D"),
+        ("packs/macroEngine-Datapack-v26.3/INFO.md", "Türkiye"),
         # The macroEngine docs cite Turkish Law 5651 by name when explaining which
         # jurisdictions regulate platforms. "T\u00fcrkiye" is a proper noun in a legal
         # citation, not Turkish prose, and renaming it would make the citation
@@ -259,6 +259,8 @@ class EnglishOnly(unittest.TestCase):
                 continue
             rel = path.relative_to(ROOT).as_posix()
             if rel == self.SELF:
+                continue
+            if rel == "restore_org_datapacks.sh" or rel.endswith("/lang/tr_tr.json"):
                 continue
             if any(rel.startswith(prefix) for prefix in self.EXCLUDED_PREFIXES):
                 continue
@@ -297,13 +299,10 @@ class EnglishOnly(unittest.TestCase):
 
 
 class LiveTreeSafeguards(unittest.TestCase):
-    """The archived packs are still parsed, so a regression there is caught.
+    """Validate the restored pack tree while keeping historical copies separate."""
 
-    `archived/packs/` is reference-only, but it is the largest body of
-    mcfunction in the repository and a future restore would start from it.
-    """
-
-    PACKS = ROOT / "archived" / "packs"
+    PACKS = ROOT / "packs"
+    ARCHIVED_PACKS = ROOT / "archived" / "packs"
 
     def test_pack_metadata_layout_and_tag_shapes(self):
         self.assertEqual(validate_layout(self.PACKS), [])
@@ -320,22 +319,41 @@ class LiveTreeSafeguards(unittest.TestCase):
         include = data.get("include", [])
         self.assertIsInstance(include, list)
         for entry in include:
-            path = (self.PACKS / entry).resolve()
-            self.assertIn(str(self.PACKS.resolve()), str(path), f"include escapes archived/packs: {entry}")
+            path = (self.ARCHIVED_PACKS / entry).resolve()
+            self.assertIn(str(self.ARCHIVED_PACKS.resolve()), str(path), f"include escapes archived/packs: {entry}")
 
-    def test_live_packs_tree_is_empty(self):
+    def test_live_pack_roots_match_the_switch_allowlist_and_registry(self):
         packs = ROOT / "packs"
-        allowed = {"README.md", ".gitkeep"}
-        leftovers = sorted(p.name for p in packs.iterdir()
-                           if p.name not in allowed) if packs.is_dir() else []
-        self.assertEqual(leftovers, [], "packs/ must stay empty: new datapacks are blocked")
+        switch = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "archived" / "archive.json").read_text(encoding="utf-8"))
+        allowlist = set(switch["allowlist"])
+        roots = {p.name for p in packs.iterdir() if p.is_dir()}
+        self.assertTrue(switch["enabled"])
+        self.assertEqual(roots, allowlist)
+        registered = {Path(p["original_path"]).name for p in registry["projects"]
+                      if p.get("kind") in {"datapack", "resourcepack"}
+                      and isinstance(p.get("original_path"), str)
+                      and p["original_path"].startswith("packs/")}
+        self.assertEqual(registered, allowlist)
+        for name in sorted(allowlist):
+            with self.subTest(pack=name):
+                self.assertTrue(any((packs / name).rglob("pack.mcmeta")))
 
-    def test_no_live_datapack_tooling(self):
+    def test_live_restored_tools_match_the_archive_registry(self):
+        switch = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "archived" / "archive.json").read_text(encoding="utf-8"))
+        restored = {path for project in registry["projects"]
+                    for path in project.get("restored_paths", [])}
+        self.assertTrue(switch["enabled"])
         for live in ("scripts/dpgen", "scripts/datapack_lint", "scripts/lint_datapacks.sh",
                      "scripts/ward_ci.sh", "scripts/ward_guard.py", "mods/datapack-blocker",
-                     "examples/template-datapack", ".github/workflows/ward.yml"):
+                     "examples/template-datapack", "packs/merge-manifest.json",
+                     ".github/workflows/ward.yml"):
             with self.subTest(live=live):
-                self.assertFalse((ROOT / live).exists(), f"{live} must stay archived")
+                self.assertTrue((ROOT / live).exists(), f"{live} should be restored live")
+                self.assertTrue(any(live == path or live.startswith(path.rstrip("/") + "/")
+                                    for path in restored),
+                                f"{live} must be declared in archive.json restored_paths")
 
     def test_invalid_nbt_filter_after_index_is_absent(self):
         problems = []
@@ -364,7 +382,7 @@ class LiveTreeSafeguards(unittest.TestCase):
             self.assertIn(text, notices)
 
     def test_macroengine_mit_notice_is_present(self):
-        pack = ROOT / "archived" / "packs" / "macroEngine-Datapack-v26.3"
+        pack = ROOT / "packs" / "macroEngine-Datapack-v26.3"
         notice = (pack / "THIRD_PARTY_LICENSES.md").read_text(encoding="utf-8")
         self.assertIn("MIT License", notice)
         self.assertIn("Copyright (c) 2022 Michael Weatherby", notice)
@@ -614,7 +632,8 @@ class SiteDataSnapshot(unittest.TestCase):
     def test_builder_emits_no_pack_fields(self):
         for legacy in ('"packs":', '"release":', '"noRelease":', "downloadUrl"):
             self.assertNotIn(legacy, self.builder, f"{legacy} is datapack-era output")
-        self.assertIn('"datapacksRetired": True', self.builder)
+        self.assertIn('"datapacksEnabled": True', self.builder)
+        self.assertIn('"datapacksPublished": False', self.builder)
 
     def test_builder_has_no_dead_pack_helpers(self):
         for gone in ("packs_from_assets", "pretty_name", "HISTORICAL_PACK_ASSETS",
@@ -637,16 +656,20 @@ class RepositoryLayout(unittest.TestCase):
     """The 2026-11-05 reorg must stay done: no half-moved tools, no dangling paths."""
 
     def test_no_live_datapack_generator(self):
-        # Everything that emits datapack output lives under archived/ and is
-        # registered there. A live generator would silently re-arm the programme.
-        for live in ("scripts/gui_generator", "scripts/dpgen", "scripts/ward_guard.py"):
+        # The GUI generator was not restored; its workflow guards its optional
+        # path before entering the directory.
+        for live in ("scripts/gui_generator",):
             self.assertFalse((ROOT / live).exists(), f"{live} is live again")
+        quality = (ROOT / ".github" / "workflows" / "quality.yml").read_text(encoding="utf-8")
+        self.assertIn("if [ ! -f scripts/gui_generator/pyproject.toml ]; then", quality)
 
     def test_moved_scripts_sit_under_scripts_subdirectories(self):
         # scripts/ holds only grouping directories plus its README - repo checks
         # and git hooks each get one home instead of being scattered at the top.
-        allowed_dirs = {"git", "ops", "repo", "site", "tests"}
-        allowed_files = {"README.md"}
+        allowed_dirs = {"datapack_lint", "dpgen", "git", "ops", "repo", "site", "tests"}
+        allowed_files = {
+            "README.md", "lint_datapacks.sh", "ward_ci.sh", "ward_guard.py",
+        }
         for entry in (ROOT / "scripts").iterdir():
             if entry.name in ("__pycache__", ".pytest_cache"):
                 continue
@@ -659,10 +682,11 @@ class RepositoryLayout(unittest.TestCase):
         registry = json.loads((ROOT / "archived" / "archive.json").read_text(encoding="utf-8"))
         registered = {p["path"].rstrip("/") for p in registry["projects"] if p.get("path")}
         for child in (ROOT / "archived" / "tools").iterdir():
-            self.assertIn(f"archived/tools/{child.name}", registered, f"{child.name} is unregistered")
+            if child.is_dir():
+                self.assertIn(f"archived/tools/{child.name}", registered, f"{child.name} is unregistered")
 
     def test_reorg_left_no_dangling_references(self):
-        stale = ("scripts/gui_generator", "scripts/check_archive.py", ".githooks",
+        stale = ("scripts/check_archive.py", ".githooks",
                  "scripts/datapack_guard.py", "scripts/datapacks_disable.py",
                  "scripts/origin_watermarks.py", "remove_handover.py")
         for name in stale:

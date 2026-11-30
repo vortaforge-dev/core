@@ -23,24 +23,22 @@ Grouped by what each script owns, so a reader can tell policy from plumbing:
 
 | Script or test | Role when explicitly run |
 |---|---|
-| [`repo/datapack_guard.py`](repo/datapack_guard.py) | **The gate.** Fail-closed policy: no new datapack content, no revived archived tooling, no blocklisted accounts, kill-switch closed, registry consistent. Runs in `pre-commit`, `pre-push`, CI (job `datapack-guard`) and Gradle (`guardArchives`). |
+| [`repo/datapack_guard.py`](repo/datapack_guard.py) | **The gate.** Fail-closed policy: only allowlisted pack roots and registered restored paths, no datapacks embedded in mods, and no blocklisted accounts. Runs in `pre-commit`, `pre-push`, the Gradle CI graph (`guardArchives`) and local checks. |
 | [`repo/datapacks_disable.py`](repo/datapacks_disable.py) | The kill-switch CLI: `status`, `disable`, `enable --token ... --reason ...`, `verify`. |
-| [`repo/check_archive.py`](repo/check_archive.py) | Validates `archived/archive.json` (schema v2): shape, hard-disable flags, path bijection, no workflows under `archived/`, empty `packs/`. Stdlib only. |
-| [`tests/`](tests/) | Python regression tests: guard/blocklist/switch behaviour, archive invariants, repository layout, workflow-action pinning, credential patterns, credential-shape scan, the static site's retirement notices, plus offline tests for the archived Ward guard and release builder. |
-| [`repo/origin_watermarks.py`](repo/origin_watermarks.py) | Checks or generates the no-op provenance watermarks. `--check` does not modify sources. Kept for the archived packs; no build step invokes it any more. |
+| [`repo/check_archive.py`](repo/check_archive.py) | Validates `archived/archive.json` (schema v2): shape, hard-disable flags, path bijection, allowlisted pack roots, restored paths and no workflows under `archived/`. Stdlib only. |
+| [`tests/`](tests/) | Python regression tests: guard/blocklist/switch behaviour, archive invariants, repository layout, workflow-action pinning, credential checks and the static site's unpublished-pack notice, plus offline tests for archived tools. |
+| [`repo/origin_watermarks.py`](repo/origin_watermarks.py) | Checks or generates no-op provenance watermarks. `--check` does not modify sources; active Gradle validation invokes the watermark checks. |
 | [`ops/backup-org.sh`](ops/backup-org.sh) | Organization-backup tool driven by `.github/workflows/backup-org.yml` (manual dispatch only). It handles privileged organization data: read it before running it, and prefer the workflow, which passes its arguments through environment variables instead of prompts. |
 
-`verifyProject` wires the offline regression suites and the policy checks into
-the Gradle graph. The workflow configuration describes that graph; it does not
-itself mean GitHub workflows are enabled or have run. Publishing remains
-paused pending human validation.
+`verifyProject` wires the offline regression suites and policy checks into the
+Gradle graph. `packageProject` also creates allowlisted pack archives.
+Publishing remains paused pending human validation.
 
-### Archived with the datapack programme
+### Historical tools and restored counterparts
 
-`repo/` contains no datapack tooling: the guard blocks `scripts/gui_generator`
-and the other retired paths from coming back. Everything that emitted or
-rewrote datapack output is under [`archived/tools/`](../archived/tools/) and
-registered in `archived/archive.json`:
+Historical source snapshots remain under [`archived/tools/`](../archived/tools/).
+The explicitly restored paths are listed in `archived/archive.json` under
+`restored_paths`; the guard rejects unregistered paths.
 
 | Archived tool | What it did | Why it is there |
 |---|---|---|
@@ -80,20 +78,17 @@ These are **not a full replacement** for the old audits. In particular:
 
 ## Self-contained tools
 
-None live here any more. Each self-contained tool had its own README, licence
-and dependency manifest and was versioned independently of the repository
-tooling above; the last one, `guigenmc`, was archived on 2026-11-05 because it
-emits datapack output.
+The historical `guigenmc` package remains archived with its README, licence
+and dependency manifest; `dpgen` and the datapack linter have registered live
+counterparts. Each tool's status is declared in the archive registry.
 
-`guigenmc` emitted datapack output, so it was a generator all along: its output
-could never be checked into `packs/` (the guard blocks it). It now lives in
+`guigenmc` emitted datapack output, so its historical source lives in
 [`archived/tools/gui-generator/`](../archived/tools/gui-generator/) with the
-programme it served, registered in `archived/archive.json`. `archived/tools/dpgen`
-was retired earlier for the same reason.
+programme it served, registered in `archived/archive.json`.
 
-Dependabot watches `archived/tools/gui-generator` for pip updates so the
-archived package does not rot into a vulnerable state while it sits unbuilt;
-dependency proposals require human review. Nothing builds or installs it.
+Dependabot watches `archived/tools/gui-generator` for pip updates; dependency
+proposals require human review. The active CI job safely skips its build when
+the source package is absent.
 
 ## Removed from here
 
@@ -104,19 +99,17 @@ committed; `check_lock.py` implemented a lock that nothing invoked, against a
 workflow that never existed. `dp-depman/` and the two audit scripts were
 retired in the 2026-10-30 cleanup. Git history preserves their provenance.
 
-## Ward test server (archived)
+## Ward test server (isolated CI only)
 
-> **Warning: this path used to start a Minecraft server.** The Ward harness
-> (`ward_ci.sh`, `ward_guard.py` and `.github/workflows/ward.yml`) was archived
-> on 2026-11-05 into `archived/tools/ward/`. The workflow file is no longer
-> under `.github/workflows/`, so GitHub does not run it, and nothing in the live
-> repository starts, connects to or tests against a Minecraft server. Never run
-> the archived script on a developer machine, a production host or next to a
+> **Warning: Ward starts a Minecraft server.** Its live harness and
+> `.github/workflows/ward.yml` are restricted to isolated GitHub-hosted CI.
+> Preserve network isolation, whitelist, verification and cleanup. Never run
+> `scripts/ward_ci.sh` on a developer machine, a production host or next to a
 > real world.
 
-- `archived/tools/ward/ward_ci.sh` orchestrated install, lockdown, tests and
+- `scripts/ward_ci.sh` orchestrates install, lockdown, tests and
   cleanup; it refused to run outside GitHub Actions.
-- `archived/tools/ward/ward_guard.py` seeded locked `server.properties`,
+- `scripts/ward_guard.py` seeds locked `server.properties`,
   checked listeners and discovered packs with Ward tests.
-- `tests/test_ward_guard.py` still runs in the normal suite against the
-  archived module, so the isolation rules stay asserted if it is ever restored.
+- `scripts/tests/test_ward_guard.py` runs offline against the archived source
+  and asserts the isolation rules.
