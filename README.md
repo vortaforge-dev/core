@@ -7,24 +7,16 @@ and restored tooling are explicitly gated - see [Datapack support](#datapack-sup
 Reusable GitHub Actions are available through the [root action](action.yml) and individually under [`actions/`](actions/README.md).
 
 ---
-# 🚨 CRITICAL SECURITY RISK
+## Hosting note
 
-> [!CAUTION]
-> **CRITICAL SECURITY & PRIVACY ISSUE**
->
-> BTK Decision No. 2023/DK-İD/119 introduces serious structural risks:
->
-> - **Privacy:** Potential exposure of sensitive user data (Articles 12–13).
-> - **Infrastructure:** Broad technical information disclosure requirements (Article 18).
-> - **Availability:** Up to 90% network bandwidth throttling (Articles 22, 29, 32).
-> - **Data security:** Increased data concentration risks (Article 13).
-> - **Content integrity:** Potential over-removal of legitimate content (Article 36).
->
-> **Impact:** Potential systemic consequences for users, developers, businesses, and digital infrastructure.
->
-> **Classification: CRITICAL**
->
-> *This assessment identifies structural risks, not confirmed security breaches or exploitable vulnerabilities.*
+This project is hosted on GitHub, a centralized platform that collects
+account, payment, device and IP-derived location data (see the
+[GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)).
+In May 2026 GitHub confirmed a breach of its internal repositories through a
+poisoned VS Code extension; it stated that customer repositories and user
+data were not affected. Everything here is open source, so you are free to
+clone it and host it on your own infrastructure.
+
 ---
 
 <!--
