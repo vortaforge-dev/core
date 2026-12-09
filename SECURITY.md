@@ -35,7 +35,7 @@ This repo consolidates multiple projects with different security postures:
 | Area | Status |
 |---|---|
 | `mods/` | Fabric mods. Compiled, type-safe. |
-| `packs/` | 12 active roots, allowlisted by `datapacks.disabled.json` and mapped to frozen historical copies in `archived/archive.json`. Unlisted roots are refused by `scripts/repo/datapack_guard.py`. |
+| `packs/` | 13 active roots, allowlisted by `datapacks.disabled.json` and mapped to frozen historical copies in `archived/archive.json`. Unlisted roots are refused by `scripts/repo/datapack_guard.py`. |
 | `scripts/` | Helper tooling. Treat as lower trust; review before running. |
 | `examples/` | Templates and sample code. Not intended for production use. |
 | `archived/` | Historical project copies remain frozen and disarmed in `archived/archive.json` (schema v2). Selected `archived/build/*.gradle` scripts are applied to live packs; see `archived/README.md` and `docs/ARCHIVAL.md`. |

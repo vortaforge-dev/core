@@ -12,10 +12,11 @@ from `archived/build/`; those scripts validate and package the live `packs/`
 tree, not the historical copies.
 
 **Status: datapack support was re-enabled on 2026-11-30.** The switch in
-`datapacks.disabled.json` is enabled and allowlists the 12 active pack roots.
+`datapacks.disabled.json` is enabled and allowlists the 13 active pack roots.
 Each historical archive entry remains `"disarmed": true`; its live counterpart
-is tracked by `original_path` or `restored_paths`. The guard rejects unlisted
-pack roots and datapacks embedded in mods.
+is tracked by `original_path` or `restored_paths`. The live `packs/vortex` root
+maps to the frozen `vortex-source` record; the archive copy itself remains
+inert. The guard rejects unlisted pack roots and datapacks embedded in mods.
 
 ## Why
 

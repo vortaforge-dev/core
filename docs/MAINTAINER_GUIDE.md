@@ -9,7 +9,7 @@ instruction files, without requiring an automated AI agent.
 
 ## Project and provenance
 
-**Datapack support was re-enabled on 2026-11-30.** The 12 live roots in `packs/`
+**Datapack support was re-enabled on 2026-11-30.** The 13 live roots in `packs/`
 are allowlisted in `datapacks.disabled.json` and mapped to disarmed historical
 copies in `archived/archive.json`. Restored tools are declared with
 `restored_paths`; unlisted pack roots and datapacks embedded in mods remain
@@ -93,7 +93,7 @@ current deployment: verify each pack's metadata and deployment separately.
 | Path | Contents |
 |---|---|
 | `mods/` | Fabric mods, each with its own Gradle subproject and version pins. |
-| `packs/` | 12 active pack roots; only switch-allowlisted and registry-mapped roots are permitted. |
+| `packs/` | 13 active roots; only switch-allowlisted and registry-mapped roots are permitted. `vortex/` contains four nested pack outputs. |
 | `blocklist/` | Account blocklist enforced by the guard (mirrored by `vortaforge-dev/.github`). |
 | `scripts/git/hooks/` | `pre-commit` / `pre-push` guard hooks (`git config core.hooksPath scripts/git/hooks`). |
 | `datapacks.disabled.json` | The programme switch and `packs/` root allowlist (`"enabled": true`). |

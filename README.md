@@ -35,9 +35,10 @@ the project name, so the description said nothing about what is in here.
 > [!IMPORTANT]
 > Datapack support was re-enabled by the maintainer on 2026-11-30. The
 > [`datapacks.disabled.json`](datapacks.disabled.json) switch is `"enabled": true`;
-> only the 12 pack roots in its `allowlist` may live under `packs/`. Historical
-> archive copies remain `"disarmed": true`, while restored tools must be listed
-> in `archived/archive.json` under `restored_paths`.
+> only the 13 pack roots in its `allowlist` may live under `packs/`. Historical
+> archive copies remain `"disarmed": true`. Restored tooling and pack roots
+> sourced from another archived project are declared in `archived/archive.json`
+> under `restored_paths`; roots returned to their former location use `original_path`.
 >
 > Re-enabling does not resolve the historical risks described below. The guard
 > still rejects unallowlisted pack roots and any datapack embedded in a mod.
@@ -194,7 +195,7 @@ datapacks embedded in mod jars.
 ## Structure
 
 - `mods/`        — Fabric mods (Gradle subprojects, auto-discovered by `settings.gradle`)
-- `packs/`       — 12 allowlisted live pack roots; the guard rejects unregistered roots.
+- `packs/`       — 13 allowlisted live roots; `vortex/` contains four nested pack/resource-pack directories that are checked and packaged separately.
 - `archived/`    — Historical project copies, frozen and disarmed. Registry: `archived/archive.json` (schema v2); validate with `scripts/repo/check_archive.py`.
 - `blocklist/`   — Account blocklist (`blocklist.json`) enforced by the guard and mirrored org-wide by `vortaforge-dev/.github`.
 - `scripts/`     — Maintainer tooling, grouped by what it owns:

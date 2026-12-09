@@ -18,7 +18,7 @@ validation. The original retirement rationale is in
 | Programme switch | `datapacks.disabled.json`, `archived/datapacks.disabled` | Currently enabled. Its allowlist controls live `packs/` roots; missing/unreadable counts as disabled. |
 | Switch CLI | `scripts/repo/datapacks_disable.py` | `status`, `disable`, `enable`, `verify` |
 | Guard | `scripts/repo/datapack_guard.py` | permits allowlisted, registry-mapped pack roots and restored paths; always blocks packs embedded in `mods/**` and enforces the account blocklist |
-| Archive registry | `archived/archive.json` (schema v2), `archived/archive.schema.json` | historical copies remain `"disarmed": true`; live tools are named by `restored_paths` |
+| Archive registry | `archived/archive.json` (schema v2), `archived/archive.schema.json` | historical copies remain `"disarmed": true`; live pack roots map via `original_path` or `restored_paths`, while restored tools use `restored_paths` |
 | Registry validator | `scripts/repo/check_archive.py` | fail-closed validation incl. disarmed/bijection/no-workflow rules |
 | Account blocklist | `blocklist/blocklist.json` | logins, bot/AI rules, public-profile scan policy |
 | Hooks | `scripts/git/hooks/pre-commit`, `scripts/git/hooks/pre-push` | run the guard before a commit/push |
@@ -90,7 +90,7 @@ set, Python tests pass and website behavior test passes.
 ### 5. Day-to-day use
 
 ```bash
-python3 scripts/repo/datapacks_disable.py status                       # is it off?
+python3 scripts/repo/datapacks_disable.py status                       # current state and reason
 ./gradlew printArchiveList                                        # what was archived, and why
 python3 scripts/repo/datapack_guard.py --staged --protect --blocklist  # manual check
 python3 scripts/repo/datapack_guard.py --audit-refs --blocklist        # branch/tag names
@@ -134,8 +134,10 @@ python3 scripts/repo/datapacks_disable.py verify
 ```
 
 Changing the switch or allowlist is a deliberate policy change with a written
-reason. A new pack root needs a matching archive record with `original_path`;
-restored tools need `restored_paths`. Archive copies stay disarmed. The disable
+reason. A new pack root needs a matching archive record and allowlist entry;
+use `original_path` when returning it to its former location, or `restored_paths`
+when the live root comes from a different archived source. Restored tools also
+use `restored_paths`. Archive copies stay disarmed. The disable
 CLI does not move or delete files, so `verify` will fail until the live paths
 are removed or moved back into the archive.
 

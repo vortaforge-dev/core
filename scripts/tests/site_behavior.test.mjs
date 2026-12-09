@@ -77,6 +77,9 @@ for (const list of [[], [{name: 'DailyBonus', zip: 'DailyBonus.zip', downloadUrl
 
 assert.match(html, /Datapacks are available under packs\//i);
 assert.match(html, /core\/tree\/main\/components\/macroengine-modules/);
+assert.match(html, /core\/tree\/main\/packs\/vortex/);
+assert.match(html, /Vortex 0\.5\.0 source/);
+assert.match(html, /four nested pack outputs are built with the monorepo, but not automatically published/i);
 assert.match(html, /core\/tree\/main\/archived\/tools\/vortex-source/);
 assert.match(html, /generated artifacts are built with the monorepo but are not automatically published/i);
 assert.ok(!html.includes('github.com/vortaforge-dev/vortex'), 'no link to retired standalone Vortex repo');

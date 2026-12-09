@@ -3,7 +3,8 @@
 
 The switch itself is the repository-root file `datapacks.disabled.json`
 (`"enabled"` state). The allowlist identifies permitted live roots under `packs/`;
-the archive registry identifies restored tooling. Embedded datapacks in mods
+the archive registry maps those roots through `original_path` or
+`restored_paths` and names restored tooling paths. Embedded datapacks in mods
 remain forbidden in both states. A missing switch file counts as **disabled**.
 
 Commands
@@ -117,8 +118,8 @@ def cmd_enable(args: argparse.Namespace) -> int:
     write_switch(data)
     if MARKER.exists():
         MARKER.unlink()
-    print("[datapacks_disable] datapacks are ENABLED. Only allowlisted packs/ roots and "
-          "paths declared in archived/archive.json restored_paths are active; archived "
+    print("[datapacks_disable] datapacks are ENABLED. Only allowlisted packs/ roots "
+          "with archive mappings and explicitly restored live paths are active; archived "
           "copies remain disarmed.")
     return 0
 
@@ -126,14 +127,11 @@ def cmd_enable(args: argparse.Namespace) -> int:
 def cmd_verify(_args: argparse.Namespace) -> int:
     """Check that the switch is coherent, whichever way it is set.
 
-    This used to assert `enabled is False` unconditionally, so `verify` could only
-    pass while the programme was retired. The moment it was re-enabled through the
-    documented `enable --token ...` path, `verify` failed and so did the CI step
-    that runs it - reporting a deliberate decision as a broken repository.
-
-    A verify step should answer "is this switch internally consistent", not "is the
-    switch in the one state I assumed". Both states are legitimate; what is never
-    legitimate is a switch that contradicts its own marker or its own reason.
+    A previous implementation asserted `enabled is False` unconditionally, so
+    it rejected the deliberate reactivation path. Verification now checks that
+    the switch is internally consistent, not that it has one preferred state.
+    Both enabled and disabled are legitimate; a switch that contradicts its
+    marker, reason or archive registry is not.
     """
     problems: list[str] = []
     data = read_switch()

@@ -2,9 +2,10 @@
 
 Two things have to hold and neither is visible from a green build:
 
-  1. No live identifier still uses the old name. History prose and the
-     `archived/patches/*.patch` series are the exceptions, and they are listed
-     here by name so an accidental new occurrence fails instead of passing.
+  1. No live identifier still uses the old name outside the explicit
+     world-state migration functions. History prose, those narrow migration
+     paths and the `archived/patches/*.patch` series are the exceptions; an
+     accidental new occurrence elsewhere must still fail.
 
   2. The scoreboard rename actually carries the value across. The old scores
      are world state: `#vortacraftmc.archivedpacks.macroengine` is set by hand
@@ -131,17 +132,27 @@ class ScoreMigration(unittest.TestCase):
                               f"{rel}: reset leaves {h} behind for the migration to restore")
 
     def test_nothing_outside_the_migration_reads_an_old_holder(self):
-        allowed = {"archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
-                   "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
-                   "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
-                   "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction"}
+        allowed = {
+            "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
+            "archived/packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
+            "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/init.mcfunction",
+            "packs/macroEngine-Datapack-v26.3/data/macroengine/function/core/config/reset.mcfunction",
+            # Vortex deliberately migrates the old organization-prefixed world
+            # holders once, then clears them. Keep this exception to those four
+            # init/reset functions rather than exempting the whole live tree.
+            "packs/vortex/vortex-dp/data/vortex/function/core/config/init.mcfunction",
+            "packs/vortex/vortex-dp/data/vortex/function/core/config/reset.mcfunction",
+            "packs/vortex/vortex-dp-1.21.8/data/vortex/function/core/config/init.mcfunction",
+            "packs/vortex/vortex-dp-1.21.8/data/vortex/function/core/config/reset.mcfunction",
+        }
         hits = []
         for p in _files():
             if p.suffix != ".mcfunction":
                 continue
             rel = _rel(p)
             if rel in allowed or rel.startswith("archived/tools/vortex-source/"):
-                # Vortex is a frozen upstream source snapshot, not live code.
+                # Frozen source history and explicit one-time migration functions
+                # are expected; no other live function may read an old holder.
                 continue
             t = p.read_text(encoding="utf-8", errors="replace")
             if "#vortacraftmc." in t:

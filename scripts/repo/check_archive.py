@@ -17,7 +17,8 @@ Archive rules
   * Every historical entry must have "disarmed": true. A missing "disarmed" is
     an error, not a default; restoring a live copy does not re-arm the archive.
   * The programme switch explicitly allowlists live pack roots and restored
-    tool paths. Embedded packs in mods remain forbidden.
+    paths. Restored paths may register tooling or a pack root restored from a
+    different historical source; embedded packs in mods remain forbidden.
 
 Location rules
   * "path" must exist, must stay inside the repository, and must start with
@@ -35,8 +36,9 @@ Completeness rules
     archived/tools/ has exactly one registry entry pointing at it, and every
     registry path under archived/ exists (bijection).
   * When enabled, packs/ must match the switch allowlist and each root must
-    map to an archive record. When disabled, packs/ must be empty.
-  * Restored tooling must be declared in "restored_paths" and must agree with
+    map to an archive record via "original_path" or a direct pack-root entry
+    in "restored_paths". When disabled, packs/ must be empty.
+  * Restored live paths must be declared in "restored_paths" and agree with
     the switch.
 
 Exit code 1 on any error. Warnings never fail unless --strict is passed.
@@ -204,7 +206,12 @@ def main(argv: list[str]) -> int:
             if Path(live_path).parts[0] not in LIVE_ROOTS:
                 err(f"{tag}: restored path '{live_path}' must be under a live root")
                 continue
-            restored_paths.add(live_path.rstrip("/"))
+            normalized = live_path.rstrip("/")
+            restored_paths.add(normalized)
+            parts = Path(normalized).parts
+            if (p.get("kind") in {"datapack", "resourcepack"}
+                    and len(parts) == 2 and parts[0] == "packs" and target.is_dir()):
+                registered_pack_roots.add(parts[1])
 
         # --- hard-disable (kill switch) ---------------------------------
         if "disarmed" not in p:

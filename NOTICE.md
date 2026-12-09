@@ -15,7 +15,7 @@ next to it:
   tasks still work for a quick local pass). Changes here must build
   cleanly across **all** subprojects, not just the one you touched — a
   shared dependency bump or API change can silently break a sibling mod.
-- `packs/` — 12 active roots, explicitly allowlisted in
+- `packs/` — 13 active roots, explicitly allowlisted in
   `datapacks.disabled.json` and mapped to frozen historical copies in
   `archived/archive.json`. New roots require both registry and switch updates;
   datapacks embedded in mods are always refused.

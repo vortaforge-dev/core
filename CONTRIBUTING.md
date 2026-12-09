@@ -1,7 +1,7 @@
 # Contributing to vortaforge-dev/core
 
 > [!WARNING]
-> Datapack support is enabled for the 12 roots in `datapacks.disabled.json`.
+> Datapack support is enabled for the 13 roots in `datapacks.disabled.json`.
 > Keep changes within those roots; a new root requires both an allowlist entry
 > and an archive registry record. Datapacks embedded in `mods/` are always
 > blocked. The historical risks remain documented in

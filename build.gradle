@@ -1,11 +1,13 @@
 // =============================================================================
 // vortaforge-dev/core - root build.gradle
 //
-// Datapack support is enabled for the allowlisted packs/ roots.
+// Datapack support is re-enabled for the explicitly allowlisted packs/ roots.
+// Historical pack copies remain frozen and disarmed under archived/.
 //
-// The datapack programme was retired and hard-disarmed. Everything that used
-// to live here for datapacks was extracted verbatim, as separate files, into
-// archived/build/:
+// The programme was retired and hard-disarmed on 2026-11-05. Its datapack
+// Gradle logic was extracted verbatim, as separate files, into archived/build/
+// at that time; selected scripts are still applied below to validate and
+// package only the live allowlisted packs.
 //
 //   archived/build/origin-watermark-helpers.gradle   (was section 3)
 //   archived/build/pack-packaging-helpers.gradle     (was section 3b)
@@ -14,11 +16,11 @@
 //   archived/build/check-packs.gradle                (was section 5 tasks)
 //   archived/build/merge-datapacks.gradle            (was section 6)
 //
-// Those files are applied below. See datapacks.disabled.json and archived/archive.json.
+// The preserved build scripts operate on packs/, not the historical pack
+// copies under archived/. See datapacks.disabled.json and archived/archive.json.
 //
-// This root build now only defines what is still alive: shared repositories,
-// aggregate tasks, verifyMod, the archive registry check, the datapack kill
-// switch check, and the task graph wiring in build-logic/project-tasks.gradle.
+// This root build defines shared repositories, aggregate tasks, verifyMod,
+// switch/archive gates, and task graph wiring in build-logic/project-tasks.gradle.
 //
 // Sections in this file, in order:
 //   1. Shared repositories (allprojects)
@@ -27,7 +29,7 @@
 //   4. checkDatapackSwitch - fails when the datapack switch and its marker
 //      disagree, or a registry entry is armed (both states are legitimate)
 //   5. Archived-project registry (archived/archive.json) - checkArchive /
-//      printArchiveList / printArchiveList; zipPacks and mergeDatapacks are restored via archived/build/*.gradle
+//      printArchiveList; zipPacks and mergeDatapacks are restored via archived/build/*.gradle
 //   6. Root 'check' lifecycle task
 //
 // Logging convention: every task prefixes its own output with "[taskName]".
@@ -213,13 +215,14 @@ task verifyMod {
 // -----------------------------------------------------------------------
 // 4. Datapack kill switch
 //
-// datapacks.disabled.json is the switch ("enabled": false). A missing or
-// unreadable switch counts as DISABLED (fail-closed), so this task fails only
-// when the programme has been deliberately re-armed. The marker file and the
-// registry are cross-checked too: the three must never disagree.
+// datapacks.disabled.json is the switch; enabled and disabled are both valid
+// deliberate states. A missing or unreadable switch counts as DISABLED
+// (fail-closed). This task checks switch/marker/reason consistency and requires
+// every historical registry entry to remain disarmed; it does not decide which
+// state the maintainer should choose.
 //
-// python3 scripts/repo/datapacks_disable.py verify    is the same check outside
-// Gradle, and CI runs both.
+// python3 scripts/repo/datapacks_disable.py verify provides a local CLI check.
+// CI runs this Gradle gate together with checkArchive via verifyProject.
 // -----------------------------------------------------------------------
 tasks.register('checkDatapackSwitch') {
     group = 'verification'
@@ -283,12 +286,13 @@ tasks.register('checkDatapackSwitch') {
 // -----------------------------------------------------------------------
 // 5. Archived-project registry (archived/archive.json)
 //
-// archived/ is deliberately OUTSIDE packs/, so nothing there can be packaged
-// or merged. This section keeps the registry honest:
+// archived/ is deliberately OUTSIDE packs/: historical pack content is never
+// selected for packaging or merging. Selected build scripts under archived/build/
+// operate on live packs/. This section keeps the registry honest:
 //   - checkArchive: validates archived/archive.json against schema_version 2
 //     (shape, enums, unique ids, dates, path existence, hard-disable flags,
-//     bijection between archived/packs|tools and registry entries, no live
-//     datapack tooling, no workflow file under archived/) through
+//     archived/packs|tools registry bijection, restored-path mappings, and no
+//     workflow file under archived/) through
 //     scripts/repo/check_archive.py. Read-only: never writes, never runs anything.
 //     -PcheckArchiveStrict=true also fails on warnings.
 //   - printArchiveList: prints the registry (read-only, lenient).

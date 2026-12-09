@@ -20,6 +20,7 @@ def repositoryRoot = rootProject.projectDir
 def reportDirectory = layout.buildDirectory.dir('reports/repository').get().asFile
 def pythonExecutable = providers.gradleProperty('pythonExecutable').getOrElse('python3')
 def npmExecutable = providers.gradleProperty('npmExecutable').getOrElse('npm')
+def nodeExecutable = providers.gradleProperty('nodeExecutable').getOrElse('node')
 
 def repositorySources = files(fileTree(repositoryRoot) {
     // Generated files and local toolchains must never invalidate a source
@@ -53,6 +54,15 @@ tasks.register('testRepository', Exec) {
     commandLine pythonExecutable, '-m', 'unittest', 'discover', '-s', 'scripts/tests', '-v'
     configureRepositoryInput(delegate)
     markSuccess(delegate, marker('repository-tests'))
+}
+
+tasks.register('testSiteBehavior', Exec) {
+    group = 'verification'
+    description = 'Runs the browserless static-site behavior regression test; it makes no network requests.'
+    workingDir repositoryRoot
+    commandLine nodeExecutable, 'scripts/tests/site_behavior.test.mjs'
+    configureRepositoryInput(delegate)
+    markSuccess(delegate, marker('site-behavior-tests'))
 }
 
 // Fail-closed policy gate: only allowlisted packs and registered restored tools,
@@ -92,7 +102,7 @@ tasks.register('verifyProject') {
     group = 'verification'
     description = 'Runs repository verification: guard, kill switch, archive registry, tests. Never starts a Minecraft server.'
     dependsOn 'guardArchives', 'checkDatapackSwitch', 'checkArchive',
-            'testRepository', 'verifyMod'
+            'testRepository', 'testSiteBehavior', 'verifyMod'
 }
 
 // -----------------------------------------------------------------------------

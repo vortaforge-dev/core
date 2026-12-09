@@ -1,25 +1,62 @@
-# packs/ — retired
+# `packs/` — active allowlisted packs
 
-> [!NOTE]
-> **This directory is empty on purpose.** The only files allowed here are this README and `.gitkeep`. Adding a new pack is refused by the guard (`live-packs-tree`).
+Datapack support is enabled for the 13 top-level roots listed in
+[`../datapacks.disabled.json`](../datapacks.disabled.json). Each root must also
+be mapped to a frozen archive record in
+[`../archived/archive.json`](../archived/archive.json). The archive copies
+remain `disarmed: true`; restoring a separate live copy does not re-arm the
+historical files or certify the live pack as safe.
 
-This directory is intentionally empty.
+The `vortex/` root is the active Vortex 0.5.0 source tree. It contains four
+nested pack roots, each built separately:
 
-**Datapacks were retired on 2026-11-05.** Every pack, datapack generator,
-linter and test harness was archived and disarmed under `../archived/`
-(registry: `../archived/archive.json`, schema v2, every entry
-`"disarmed": true`), and `datapacks.disabled.json` (`"enabled": false`) is the
-kill switch that keeps it that way.
+| Source directory under `packs/` | Output ZIP |
+|---|---|
+| `vortex/vortex-dp/` | `vortex-vortex-dp.zip` |
+| `vortex/vortex-dp-1.21.8/` | `vortex-vortex-dp-1.21.8.zip` |
+| `vortex/examples/vortex-example/` | `vortex-examples-vortex-example.zip` |
+| `vortex/resourcepack/` | `vortex-resourcepack.zip` |
 
-Why: no type safety, no security model, no debugging, no warnings, a low review
-score — bad enough that it would have been better not to ship it at all. The
-maintainer also hit real problems as a plain player using a datapack with no
-client mod installed, and the same class of problems kept coming back in pull
-requests.
+## Build and install
 
-`scripts/repo/datapack_guard.py` refuses new datapack content here in
-`pre-commit`, `pre-push` and CI. This README is the only file this directory
-is allowed to contain.
+Run the guarded pack build from the repository root:
 
-- Policy and install manual: [`../docs/ARCHIVAL.md`](../docs/ARCHIVAL.md)
-- What is archived, and why: [`../archived/README.md`](../archived/README.md)
+```bash
+./gradlew zipPacks -PconfirmZip=yes
+```
+
+Gradle validates the pack metadata and references, then scans every directory
+under `packs/` containing `pack.mcmeta` and writes one ZIP per pack to
+`build/packs-dist/`. `checkPacks` validates one pack at a time, so calls in the
+example to functions/tags in the separate Vortex library produce expected,
+non-fatal external-pack warnings. A repository safeguard test resolves those
+`vortex:` references against `vortex-dp/`; do not treat the pack-local warnings
+as missing Vortex functions. Datapacks need a no-op `_vc_origin.mcfunction`
+provenance watermark; the resource-pack-only Vortex directory is exempt.
+Packaging removes watermarks only from a disposable build copy and never edits
+`packs/`.
+
+Install a datapack ZIP in a world's `datapacks/` directory. Install a resource
+pack ZIP through Minecraft's resource-pack UI. Review any included pack
+documentation for dependencies and check each `pack.mcmeta` for its target
+version before use. The Vortex example requires Vortex 0.5 or newer.
+
+The canonical offline verification and packaging graph is:
+
+```bash
+./gradlew ci -PconfirmZip=yes
+```
+
+CI produces short-lived build artifacts; it does not publish pack releases.
+The landing page intentionally shows no pack download cards until verified
+release assets are available. Datapacks execute with server authority and have
+no sandbox or type system; read [`../SECURITY.md`](../SECURITY.md) and the
+historical risk notes before installing one.
+
+## Archive and policy
+
+Historical copies are preserved under `../archived/` and remain disarmed.
+Do not copy a pack into a new top-level root without updating both the switch
+allowlist and its archive-registry mapping. Datapacks embedded in `mods/` remain
+blocked regardless of the switch. See [`../docs/ARCHIVAL.md`](../docs/ARCHIVAL.md)
+and [`../CONTRIBUTING.md`](../CONTRIBUTING.md) for the full rules.

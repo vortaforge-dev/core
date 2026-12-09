@@ -1,15 +1,34 @@
 # Installation
 
 > [!IMPORTANT]
-> **This is an installation guide, not a rollback guide.** The patches change
-> `main`: the datapack programme is switched off, `packs/` is emptied and 3546
-> files move into `archived/`. Read [`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) §6
-> before you plan any reversal.
+> **Current repository state:** datapack support is enabled for the 13 roots in
+> `datapacks.disabled.json`, including the Vortex source tree under `packs/vortex`.
+> Historical copies under `archived/` remain frozen and disarmed. Do **not** apply
+> the retirement patches documented below to this live tree.
 
-This page covers the patches that implement the 2026-11-05 datapack retirement
-in `vortaforge-dev/core`. The full system description, in one language, is
-[`docs/ARCHIVAL.md`](docs/ARCHIVAL.md). The policy itself is
-[`archived/README.md`](archived/README.md).
+## Install current packs
+
+From the repository root, build the individually validated pack ZIPs:
+
+```bash
+./gradlew zipPacks -PconfirmZip=yes
+```
+
+The outputs are written to `build/packs-dist/`; each `pack.mcmeta` directory
+under `packs/` produces its own ZIP, including the four nested Vortex packs.
+Copy a datapack ZIP into the target world's `datapacks/` directory. Install a
+resource-pack ZIP through Minecraft's resource-pack UI. Review any included
+pack documentation for dependencies and each `pack.mcmeta` for its target
+version before use. The website does not automatically
+publish these build outputs; see [`packs/README.md`](packs/README.md) and
+[`docs/ARCHIVAL.md`](docs/ARCHIVAL.md) for current policy and safety limits.
+
+## Historical 2026-11-05 retirement procedure (reference only)
+
+The remaining sections preserve the old patch procedure for reproducing the
+retirement transition. They describe a historical state in which `packs/` was
+empty and datapack support was disabled; they are not current installation or
+rollback instructions.
 
 | Repository | Patch |
 |---|---|
