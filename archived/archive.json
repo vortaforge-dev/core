@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "updated_on": "2026-11-30",
-  "summary": "Historical datapack sources remain frozen and disarmed under archived/. The datapack programme is deliberately re-enabled by datapacks.disabled.json; active pack roots are listed in its allowlist and restored tooling paths are declared on their archive records.",
+  "updated_on": "2026-12-09",
+  "summary": "Historical datapack sources remain frozen and disarmed under archived/. The datapack programme is deliberately re-enabled by datapacks.disabled.json; active pack roots are listed in its allowlist and mapped by original_path or restored_paths, while restored tooling paths are declared on their archive records.",
   "projects": [
     {
       "id": "dailybonus",
@@ -872,9 +872,13 @@
       "deploy": "not_recommended",
       "successor": null,
       "path": "archived/tools/vortex-source",
+      "restored_paths": [
+        "packs/vortex"
+      ],
       "source_url": "https://github.com/vortaforge-dev/vortex",
       "disarmed": true,
-      "is_datapack": true
+      "is_datapack": true,
+      "description": "Frozen Vortex source and release assets; the allowlisted live counterpart is packs/vortex."
     },
     {
       "id": "vortex-dp",

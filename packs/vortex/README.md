@@ -1,14 +1,21 @@
-# Vortex (0.5.0)
+# Vortex source and companion packs
 
-Library pack: it provides functions for other datapacks and does nothing useful on its own.
-Targets Minecraft 26.4-snapshot-10 (data pack format 128.0). Renamed and reorganized from
-macroEngine-Datapack-v26.3; old-to-new names for this layout are listed in `RENAMES.md`.
+Vortex is a library pack: it provides functions for other datapacks and does
+nothing useful on its own. The monorepo keeps four independent pack/resource-pack
+outputs under this root; every directory in the table has its own `pack.mcmeta`
+and is built as a separate ZIP.
 
-The datapack itself lives in **`vortex-dp/`** (that folder's `pack.mcmeta` + `data/`
-are the pack root; release zips are built from it). This repository root only adds
-docs, scripts, CI and `examples/` around it. The public contract — stable function
-IDs, storage paths and hook tags — is [API.md](API.md); requirements, version
-targets and world assumptions are in [COMPATIBILITY.md](COMPATIBILITY.md).
+| Directory | Purpose and target |
+|---|---|
+| `vortex-dp/` | Vortex 0.5.0 library; Minecraft 26.4-snapshot-10 (data pack format 128.0). Renamed and reorganized from `macroEngine-Datapack-v26.3`; old-to-new names are in `RENAMES.md`. |
+| `vortex-dp-1.21.8/` | Vortex 0.4.0 compatibility pack; Minecraft 1.21.7–1.21.8 (data pack format 81). |
+| `examples/vortex-example/` | Demonstration datapack for Vortex 0.5.0; it is packaged separately and is not part of the library ZIP. |
+| `resourcepack/` | Fresh resource-pack scaffold for Minecraft 1.21.7–1.21.8; no real art assets are included yet. |
+
+The public contract — stable function IDs, storage paths and hook tags — is
+[API.md](API.md); requirements, version targets and world assumptions are in
+[COMPATIBILITY.md](COMPATIBILITY.md). The monorepo's [`packs/README.md`](../README.md)
+documents the output names, packaging safeguards and install locations.
 
 ## Layout (`vortex-dp/data/vortex/function/`)
 

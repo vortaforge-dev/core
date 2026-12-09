@@ -330,14 +330,90 @@ class LiveTreeSafeguards(unittest.TestCase):
         roots = {p.name for p in packs.iterdir() if p.is_dir()}
         self.assertTrue(switch["enabled"])
         self.assertEqual(roots, allowlist)
-        registered = {Path(p["original_path"]).name for p in registry["projects"]
-                      if p.get("kind") in {"datapack", "resourcepack"}
-                      and isinstance(p.get("original_path"), str)
-                      and p["original_path"].startswith("packs/")}
+        registered = set()
+        for project in registry["projects"]:
+            if project.get("kind") not in {"datapack", "resourcepack"}:
+                continue
+            original = project.get("original_path")
+            if isinstance(original, str) and original.startswith("packs/"):
+                registered.add(Path(original).name)
+            restored = project.get("restored_paths", [])
+            if isinstance(restored, list):
+                for live_path in restored:
+                    if not isinstance(live_path, str):
+                        continue
+                    parts = Path(live_path).parts
+                    if len(parts) == 2 and parts[0] == "packs" and (ROOT / live_path).is_dir():
+                        registered.add(parts[1])
         self.assertEqual(registered, allowlist)
         for name in sorted(allowlist):
             with self.subTest(pack=name):
                 self.assertTrue(any((packs / name).rglob("pack.mcmeta")))
+
+    def test_vortex_root_is_registered_and_four_pack_outputs_have_provenance(self):
+        switch = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8"))
+        registry = json.loads((ROOT / "archived" / "archive.json").read_text(encoding="utf-8"))
+        self.assertTrue(switch["enabled"])
+        self.assertIn("vortex", switch["allowlist"])
+        record = next(project for project in registry["projects"] if project["id"] == "vortex-source")
+        self.assertIsNone(record.get("original_path"),
+                          "the old source lived in a standalone repository, not packs/")
+        self.assertIn("packs/vortex", record.get("restored_paths", []))
+        self.assertIs(record.get("disarmed"), True)
+
+        root = ROOT / "packs" / "vortex"
+        pack_paths = {meta.parent.relative_to(root).as_posix() for meta in root.rglob("pack.mcmeta")}
+        self.assertEqual(pack_paths, {
+            "examples/vortex-example", "resourcepack", "vortex-dp", "vortex-dp-1.21.8",
+        })
+
+        watermarks = {
+            "vortex-dp": "vortex",
+            "vortex-dp-1.21.8": "vortex",
+            "examples/vortex-example": "vortex_example",
+        }
+        for relative, namespace in watermarks.items():
+            with self.subTest(pack=relative):
+                pack = root / relative
+                watermark = pack / "data" / namespace / "function" / "_vc_origin.mcfunction"
+                self.assertTrue(watermark.is_file(), f"{relative} needs a provenance watermark")
+                content = watermark.read_text(encoding="utf-8")
+                self.assertIn(f"# pack:      {pack.name}\n", content)
+                self.assertIn(f"# namespace: {namespace}\n", content)
+                self.assertIn(f"# source:    packs/vortex/{relative}\n", content)
+                executable = [line for line in content.splitlines()
+                              if line.strip() and not line.lstrip().startswith("#")]
+                self.assertEqual(executable, [], "provenance watermarks must remain no-op comments")
+
+        self.assertFalse((root / "resourcepack" / "data").exists(),
+                         "resource-pack-only outputs do not require a datapack watermark")
+
+    def test_vortex_example_library_references_resolve_in_vortex_050(self):
+        example = ROOT / "packs" / "vortex" / "examples" / "vortex-example" / "data"
+        library_data = ROOT / "packs" / "vortex" / "vortex-dp" / "data"
+        reference = re.compile(r"\bfunction\s+(#?vortex:[a-z0-9_./-]+)")
+        found = []
+        for source in example.rglob("*.mcfunction"):
+            for line_number, line in enumerate(source.read_text(encoding="utf-8").splitlines(), 1):
+                if line.lstrip().startswith("#"):
+                    continue
+                found.extend((match.group(1), source, line_number)
+                             for match in reference.finditer(line))
+        self.assertTrue(found, "the example should exercise Vortex 0.5.0 functions/tags")
+
+        for ref, source, line_number in found:
+            is_tag = ref.startswith("#")
+            value = ref[1:] if is_tag else ref
+            namespace, path = value.split(":", 1)
+            if is_tag:
+                candidates = (library_data / namespace / "tags" / "function" / f"{path}.json",
+                              library_data / namespace / "tags" / "functions" / f"{path}.json")
+            else:
+                candidates = (library_data / namespace / "function" / f"{path}.mcfunction",
+                              library_data / namespace / "functions" / f"{path}.mcfunction")
+            with self.subTest(reference=ref):
+                self.assertTrue(any(candidate.is_file() for candidate in candidates),
+                                f"{source.relative_to(ROOT)}:{line_number} requires missing Vortex ref {ref}")
 
     def test_live_restored_tools_match_the_archive_registry(self):
         switch = json.loads((ROOT / "datapacks.disabled.json").read_text(encoding="utf-8"))

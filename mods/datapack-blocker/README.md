@@ -44,4 +44,4 @@ This is a tripwire for "someone drops a new pack in and the server restarts", no
 
 ## Why this exists
 
-This complements the `packs/` maintenance-mode policy described in the repo root README: for servers that want to keep running existing datapacks but stop accepting new ones without review, this mod enforces that boundary automatically instead of relying on an operator remembering to check the folder by hand.
+This is a separate server-side tripwire, not the repository guard. The root README's allowlist controls source changes in this repository; this mod fingerprints the packs installed in a particular world and can quarantine unexpected changes before a dedicated server starts. It helps operators keep an existing set of packs without relying on a manual folder check, subject to the trust-on-first-use and other limitations above.

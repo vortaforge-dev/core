@@ -2,11 +2,13 @@
 """datapack_guard - fail-closed gate against new datapacks, archived-code
 revival, and blocklisted accounts.
 
-This repository retired its datapack programme on 2026-11-05 (see
-archived/archive.json). This script is the machine-enforced half of that
-decision: it runs before a commit, on every push, and in CI, and it refuses
-anything that would bring a datapack - or a datapack developer who is on the
-blocklist - back in.
+Datapack support is re-enabled only for the roots explicitly allowlisted in
+`datapacks.disabled.json` and mapped by `archived/archive.json`; historical
+pack copies remain frozen and disarmed. This script runs before commits and
+pushes and in CI. It permits changes within registered live roots while the
+switch is enabled, but refuses unregistered roots, datapacks embedded in mods,
+unapproved revival of archived code, and blocked accounts under the policy's
+mode-specific rules.
 
 Modes (combine freely; at least one source of changes is required)
 -------------------------------------------------------------------
@@ -273,12 +275,20 @@ def is_registered_pack_root(name: str, root: Path) -> bool:
     except (OSError, ValueError):
         return False
     projects = registry.get("projects") if isinstance(registry, dict) else None
-    return isinstance(projects, list) and any(
-        isinstance(project, dict)
-        and project.get("original_path") == f"packs/{name}"
-        and project.get("kind") in {"datapack", "resourcepack"}
-        for project in projects
-    )
+    if not isinstance(projects, list):
+        return False
+    live_root = f"packs/{name}"
+    for project in projects:
+        if not isinstance(project, dict) or project.get("kind") not in {"datapack", "resourcepack"}:
+            continue
+        if project.get("original_path") == live_root:
+            return True
+        restored = project.get("restored_paths", [])
+        if isinstance(restored, list) and any(
+                isinstance(item, str) and item.rstrip("/") == live_root
+                for item in restored):
+            return True
+    return False
 
 
 def is_registered_restored_path(path: str, root: Path) -> bool:

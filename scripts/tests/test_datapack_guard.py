@@ -81,6 +81,10 @@ class GuardRules(unittest.TestCase):
             "M\tpacks/RTWrapper/datapack/RTWrapper-Datapack/pack.mcmeta\n")
         self.assertEqual(result.returncode, 0, result.stdout)
 
+    def test_restored_pack_root_can_be_registered_by_restored_path(self):
+        result = guard_with_changes("M\tpacks/vortex/vortex-dp/pack.mcmeta\n")
+        self.assertEqual(result.returncode, 0, result.stdout)
+
     def test_new_datapack_outside_packs_follows_the_switch(self):
         """Datapack content outside packs/ and outside mods/ follows the switch.
 
@@ -496,6 +500,9 @@ class Wiring(unittest.TestCase):
         self.assertIn("tasks.register('guardArchives'", tasks)
         self.assertIn("scripts/repo/datapack_guard.py", tasks)
         self.assertIn("dependsOn 'guardArchives', 'checkDatapackSwitch', 'checkArchive'", tasks)
+        self.assertIn("'testRepository', 'testSiteBehavior', 'verifyMod'", tasks)
+        self.assertIn("tasks.register('testSiteBehavior', Exec)", tasks)
+        self.assertIn("scripts/tests/site_behavior.test.mjs", tasks)
         self.assertIn("dependsOn 'buildAll', 'zipPacks', 'writeProjectInventory'", tasks)
         root = self.read("build.gradle")
         self.assertIn("tasks.register('checkDatapackSwitch')", root)

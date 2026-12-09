@@ -20,12 +20,13 @@
   "guikitfw",
   "macroEngine-Datapack-v26.3",
   "macroEngine-Resourcepack-v26.3",
-  "vf_macro"
+  "vf_macro",
+  "vortex"
  ],
  "denylist": [],
  "$comment": "enabled=true: datapack support is re-enabled. Only allowlisted packs/ roots with archive registry entries are accepted; embedded packs in mods remain blocked. Marker archived/datapacks.disabled must be absent.",
  "enabled_on": "2026-11-30",
- "enabled_reason": "The maintainer re-enabled the datapack programme and restored the allowlisted packs and tooling; archived copies remain frozen and disarmed.",
+ "enabled_reason": "The maintainer re-enabled the datapack programme and restored the allowlisted packs and tooling. Vortex 0.5.0 was added as the live vortex root on 2026-12-07; archived copies remain frozen and disarmed.",
  "enabled_by": "vortaforge maintainer",
  "disabled_on": "2026-11-05",
  "disabled_reason": "Restoring disabled state after round-trip test"
