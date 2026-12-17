@@ -2,7 +2,7 @@
 
 ## Scope and method
 
-Read-only review of the current `core`, `vortex`, `docs`, `.github`, and `vf-macro-backport` clones, selected historical core snapshots, public workflow-run metadata, and relevant source files. This report is the only intended repository change; application source, workflows, tests, and configuration were not edited. Tests and checks listed below were run locally; the full Gradle CI graph was not run.
+Read-only review of the current `core`, `vortex`, `docs`, `.github`, and `vf-macro-backport` clones, selected historical core snapshots, public workflow-run metadata, and relevant source files. The audit itself was read-only; this file is a point-in-time snapshot of findings. Subsequent remediation changes are recorded at the end. Tests and checks listed below were run locally; the full Gradle CI graph was not run during the audit.
 
 ## Executive summary
 
@@ -38,6 +38,17 @@ The main actionable findings are a mismatch between backup workflow defaults and
 ## Validation and limitations
 
 Passed locally: core Python suite (262), dpgen (5), Vortex Node tests, `.github` blocklist-sync tests (16), site behavior, JSON/YAML parsing, shell syntax, and the archive/switch/ref checks above. The full Gradle CI graph was not run; PHP was unavailable locally, so the Docs build was not reproduced. Remaining uncertainties include the exact Docs verifier diagnostic, Vortex startup-failure cause, the exact SHA for the skipped-step Actions run, release-environment approval rules, and the aggregate historical file/line count.
+
+## Remediation follow-up — 2026-12-17
+
+After the audit snapshot, the following fixes were prepared on remediation branches:
+
+- **Core backup and release:** manual backup inputs now default to metadata-only (`include_git: false`, `include_source: false`), and the dry-run follows the same input-derived options. The release publisher is actually paused with a literal false job condition and read-only permissions.
+- **Core CI/ref audit:** the archive guard, ref-policy audit, and archive/switch checks are active workflow steps; guard-report upload runs even after a failure. The quality-gate job now requires `datapack-guard` as well as build and package jobs before it reports verified.
+- **Mirror safety:** the `.github` blocklist workflow fetches the fixed automation branch and uses an explicit `--force-with-lease`; a concurrent update now causes the push to fail rather than being silently overwritten. The mirror remains distribution-only, not org-wide enforcement.
+- **Vortex attribution/version wording:** duplicate credits rows were removed, the input-rule path now includes `api/`, and the credits no longer imply every historical commit has an AI trailer. The core root credits record both the 2026-11-30 restoration and these remediation changes; the Vortex credits record the remediation as Arena.ai Agent Mode-assisted. The 1.21.8 metadata and current compatibility summaries now name only 1.21.8, the version with recorded runtime validation; historical changelog entries were left intact.
+- **Intentionally not changed:** no unverified format bump was made to the 26.4-snapshot-10 pack; the released 26.4 format still needs a tested port. The Docs verifier failure and Vortex pre-job startup failure remain historical, with no exact diagnostic/cause available. Historical commits were not rewritten to add missing trailers. Ward remains CI-only, and the version matrix remains explicitly scoped to Gradle subprojects rather than being expanded into an unverified full-pack matrix.
+- **Post-change checks:** the targeted core invariant suite passed (25), backup safety tests passed (8), and `.github` sync tests passed (17). Local datapack guard covered 2 changed paths with no findings; ref audit checked 5 refs with no findings; strict archive validation checked 40 projects with no findings; switch verification reported 0 problems; metadata JSON parsed and the two Vortex credits copies match. `test-spyglass-scan.mjs` passed. The full core test command and Vortex `npm test` each timed out in this sandbox; the Vortex run stopped in `test-callback-contract.mjs`. A full `./gradlew ci` attempt also failed when the local Gradle 9.8.2 daemon disappeared during project configuration under JDK 21; no compile or test failure was reported. Hosted CI remains the authoritative check.
 
 ## Key references
 

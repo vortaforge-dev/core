@@ -79,11 +79,11 @@ on:
       include_git:
         description: "Also include bare repositories and wikis (full git history)"
         type: boolean
-        default: true
+        default: false
       include_source:
         description: "Also include plain (non-bare) source checkouts (implies include_git)"
         type: boolean
-        default: true
+        default: false
   # schedule:
   #   - cron: "0 4 * * 1" # Weekly, Monday 04:00 UTC
 
@@ -201,7 +201,9 @@ jobs:
       # itself aborted on a fresh BACKUP_DIR, so this step would not have
       # been meaningful before.)
       - name: Dry run
-        run: bash scripts/ops/backup-org.sh --dry-run --no-source
+        # Uses the same input-derived INCLUDE_* values as the real run so the
+        # preview exercises the selected backup scope without writing data.
+        run: bash scripts/ops/backup-org.sh --dry-run
         env:
           GH_TOKEN: ${{ secrets.ORG_READ_TOKEN }}
           ACCOUNT_TOKEN: ${{ secrets.ACCOUNT_READ_TOKEN }}

@@ -559,6 +559,30 @@ class BackupSafety(unittest.TestCase):
         self.raw_script = (ROOT / "scripts" / "ops" / "backup-org.sh").read_text(encoding="utf-8")
         self.workflow = (ROOT / ".github" / "workflows" / "backup-org.yml").read_text(encoding="utf-8")
 
+    def test_manual_dispatch_defaults_to_metadata_only(self):
+        lines = self.workflow.splitlines()
+        for input_name in ("include_git", "include_source"):
+            with self.subTest(input=input_name):
+                header = f"      {input_name}:"
+                self.assertIn(header, lines, f"missing workflow input {input_name}")
+                start = lines.index(header)
+                block = []
+                for line in lines[start + 1:]:
+                    if (line.startswith("      ") and line.endswith(":")) or line == "  # schedule:":
+                        break
+                    block.append(line)
+                self.assertIn("        default: false", block)
+        self.assertIn('INCLUDE_GIT="${INCLUDE_GIT:-0}"', self.script)
+        self.assertIn('INCLUDE_SOURCE="${INCLUDE_SOURCE:-0}"', self.script)
+
+    def test_dry_run_rehearses_the_selected_include_options(self):
+        lines = self.workflow.splitlines()
+        start = lines.index("      - name: Dry run")
+        end = lines.index("      - name: Run backup", start + 1)
+        dry_run = lines[start:end]
+        self.assertIn("        run: bash scripts/ops/backup-org.sh --dry-run", dry_run)
+        self.assertFalse(any("--no-source" in line for line in dry_run))
+
     def test_dependency_is_pinned_and_hash_checked(self):
         self.assertNotRegex(self.script, r"pip install[^\n]*github-backup(?![=])",
                             "an unpinned `pip install github-backup` is back")

@@ -3,6 +3,23 @@
 This file records which parts of the repository were written or changed with AI assistance, so that
 AI involvement is visible in the repository itself and not only through commit authorship.
 
+## 2026-12-17 - fix: audit-driven backup, release and datapack policy gaps
+
+**Tool:** Arena.ai Agent Mode, at the maintainer's request.
+
+- `.github/workflows/backup-org.yml`: aligned manual include defaults with the script's metadata-only default and made the dry run follow the selected inputs.
+- `.github/workflows/build.yml` and `quality.yml`: paused release publication, enabled the datapack/ref/archive checks, and made the quality gate require the datapack-guard job.
+- `scripts/tests/test_repo_invariants.py` and `test_repository_safeguards.py`: added regression checks for the paused publisher, active datapack policy gates, and backup defaults/dry-run behavior.
+- `packs/vortex/CREDITS.md` and `packs/vortex/README.md`: corrected the credits ledger and limited the current runtime-validation claim to 1.21.8; `packs/vortex/vortex-dp-1.21.8/pack.mcmeta` now names that validated version. `docs/audits/2026-12-17-vortaforge-audit.md` records the remediation follow-up.
+- **Not performed:** no release was published and no Minecraft server was started. The full local Gradle run ended when its daemon disappeared during project configuration; targeted offline checks passed.
+
+## 2026-11-30 - revert: restore the pre-agent tree
+
+**Tool:** Claude (Anthropic), as recorded by the author and `Assisted-by` trailer in commit `15aa7e31`.
+
+- Restored the repository tree to the public `3fef95e` baseline plus the organization-link rewrite, including archived datapack content, EOL guard lines, CI guard wiring and Gradle verification tasks. The six hash-locked provenance files were preserved; Git history was retained.
+- This was a tree restoration, not a new compatibility port. The audit compared the resulting tree with `3fef95e`; no new in-game validation is claimed here.
+
 ## 2026-11-21 - test(backup): align test_unencrypted_archive_cannot_be_uploaded with the encrypt=none workflow
 
 **Tool:** Claude (Anthropic), at the maintainer's request. **Anti-Review:** no independent human review had been recorded when this entry was prepared.
