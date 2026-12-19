@@ -625,7 +625,7 @@ except Exception: pass' 2>/dev/null || true)"
     elif [ "$(lc "$SELF_LOGIN")" = "$(lc "$TARGET")" ]; then
       log "Token belongs to '$TARGET'; private repositories are included."
     else
-      note "the token belongs to '$SELF_LOGIN', not '$TARGET': only PUBLIC repositories of '$TARGET' can be backed up"
+      warn "the token belongs to '$SELF_LOGIN', not '$TARGET': only PUBLIC repositories of '$TARGET' can be backed up (private repos, gists and private metadata are NOT included). Use a PAT of '$TARGET' as ACCOUNT_TOKEN."
     fi
   fi
 fi
@@ -1297,7 +1297,7 @@ if [ "$DRY_RUN" != 1 ]; then
   if [ "${meta_n:-0}" -lt 3 ]; then
     die "backup collected only $meta_n JSON file(s) - API access is broken (token scope, GITHUB_API, gh/curl). Refusing to produce an empty archive."
   fi
-  log "Collected $meta_n metadata file(s)"
+  log "Collected $meta_n metadata file(s); repositories listed: ${REPO_LIST_N:-0}; repo folders: $(find "$BACKUP_DIR/repositories" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')"
 fi
 
 # ---------------------------------------------------------------------- manifest
@@ -1429,6 +1429,9 @@ if [ "$ENCRYPT" = 7z ]; then
     log "Testing archive"
     7z t -p"$PW1" -bd "$ARCHIVE" >/dev/null || die "archive test failed"
     log "Archive test passed"
+    ARCH_ENTRIES="$(7z l -ba -p"$PW1" "$ARCHIVE" 2>/dev/null | wc -l | tr -d ' ')" || ARCH_ENTRIES=0
+    log "Archive content: ${ARCH_ENTRIES:-0} entries (listed with the password; some viewers show header-encrypted 7z as empty)"
+    [ "${ARCH_ENTRIES:-0}" -ge 3 ] || die "archive lists only ${ARCH_ENTRIES:-0} entries - refusing to finish"
   fi
   unset PW1 PW2
 elif [ "$ENCRYPT" = gpg ]; then
