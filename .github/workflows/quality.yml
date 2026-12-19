@@ -46,7 +46,6 @@ jobs:
           python-version: "3.12"
 
       - name: Guard the archive (diff, blocklist, registry, kill switch)
-        if: false
         shell: bash
         env:
           # Metadata only, never credentials. The numeric id is the
@@ -118,7 +117,6 @@ jobs:
           exit "${status:-0}"
 
       - name: Ref policy (branch and tag names)
-        if: false
         shell: bash
         # `--audit-refs` existed but only ever ran when a human typed it, so the
         # ref_patterns policy in the blocklist was documentation rather than
@@ -131,7 +129,6 @@ jobs:
           python3 scripts/repo/datapack_guard.py --audit-refs
 
       - name: Archive verification (kill switch + registry)
-        if: false
         shell: bash
         run: |
           set -euo pipefail
@@ -143,7 +140,7 @@ jobs:
           python3 scripts/repo/pack_warning.py --check
 
       - name: Upload guard report
-        if: false
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: datapack-guard-report
@@ -355,7 +352,7 @@ jobs:
 
   gate:
     name: Quality gate
-    needs: [verify, guigenmc-package]
+    needs: [datapack-guard, verify, guigenmc-package]
     if: always()
     runs-on: ubuntu-latest
     outputs:
@@ -369,6 +366,7 @@ jobs:
         id: gate
         shell: bash
         env:
+          GUARD: ${{ needs.datapack-guard.result }}
           VERIFY: ${{ needs.verify.result }}
           PACKAGE: ${{ needs.guigenmc-package.result }}
         run: |
@@ -378,11 +376,12 @@ jobs:
             echo
             echo "| Job | Result |"
             echo "|---|---|"
+            echo "| Datapack guard | \`$GUARD\` |"
             echo "| Verify, test and package | \`$VERIFY\` |"
             echo "| guigenmc package | \`$PACKAGE\` |"
           } >> "$GITHUB_STEP_SUMMARY"
 
-          if [ "$VERIFY" = success ] && [ "$PACKAGE" = success ]; then
+          if [ "$GUARD" = success ] && [ "$VERIFY" = success ] && [ "$PACKAGE" = success ]; then
             echo "verified=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi

@@ -6,15 +6,15 @@ on:
   workflow_dispatch:
 
 # The reusable quality workflow checks out and runs repository code with a
-# read-only token. Only the publish job receives write permission; it never
-# checks out or executes repository code and consumes only the gated artifact.
+# read-only token. The release-publishing job is deliberately disabled until
+# an append-only release design and approval controls are reviewed.
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  # A main-branch run may be waiting for release-environment approval. Never
-  # cancel it with a newer push; other refs can safely keep only the latest run.
+  # Preserve main-branch quality-run results; other refs can safely keep only
+  # the latest run.
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
@@ -25,12 +25,15 @@ jobs:
   publish:
     name: Publish packs-latest
     needs: quality
-    if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    # Keep publishing paused until the append-only design and required
+    # release-environment reviewers are verified. Do not enable by changing
+    # this condition alone.
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
     permissions:
-      contents: write
+      contents: read
 
     # Configure required reviewers on this environment to make publishing an
     # explicit approval rather than an automatic side effect of a green build.
