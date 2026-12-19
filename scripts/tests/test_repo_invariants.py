@@ -124,10 +124,46 @@ class ReusableQualityWorkflowInvariants(unittest.TestCase):
 
         self.assertIn("uses: ./.github/workflows/quality.yml", build)
         self.assertIn("needs: quality", build)
-        self.assertIn("contents: write", build)
+        self.assertIn("contents: read", build)
+        self.assertNotIn("contents: write", build)
         self.assertIn("actions/download-artifact@", build)
         self.assertIn("SHA256SUMS", build)
         self.assertNotIn("actions/checkout@", build)
+
+
+class DatapackQualityGateInvariants(unittest.TestCase):
+    """The datapack policies and their gate must actually run in reusable CI."""
+
+    def setUp(self):
+        path = os.path.join(ROOT, ".github", "workflows", "quality.yml")
+        with open(path, encoding="utf-8") as fh:
+            self.quality = fh.read()
+
+    def step(self, name):
+        marker = f"      - name: {name}\n"
+        self.assertIn(marker, self.quality)
+        return self.quality.split(marker, 1)[1].split("\n      - name:", 1)[0]
+
+    def test_guard_ref_and_archive_steps_are_not_disabled(self):
+        names = (
+            "Guard the archive (diff, blocklist, registry, kill switch)",
+            "Ref policy (branch and tag names)",
+            "Archive verification (kill switch + registry)",
+        )
+        for name in names:
+            with self.subTest(step=name):
+                self.assertNotRegex(self.step(name), r"(?m)^\s*if:\s*false\s*$")
+        self.assertIn("--protect --blocklist --pr --check-archive", self.step(names[0]))
+        self.assertIn("--audit-refs", self.step(names[1]))
+        self.assertIn("check_archive.py --strict", self.step(names[2]))
+
+    def test_guard_report_uploads_even_when_guard_fails(self):
+        self.assertRegex(self.step("Upload guard report"), r"(?m)^        if: always\(\)$")
+
+    def test_datapack_guard_is_required_by_quality_output(self):
+        self.assertRegex(self.quality, r"(?m)^    needs: \[datapack-guard, verify, guigenmc-package\]$")
+        self.assertIn("GUARD: ${{ needs.datapack-guard.result }}", self.quality)
+        self.assertIn('if [ "$GUARD" = success ] && [ "$VERIFY" = success ]', self.quality)
 
 
 class ReleaseAssetPreservationInvariants(unittest.TestCase):
@@ -140,12 +176,9 @@ class ReleaseAssetPreservationInvariants(unittest.TestCase):
         self.assertIn("\n  publish:\n", build)
         publish = build.split("\n  publish:\n", 1)[1]
         publish = re.split(r"(?m)^  [A-Za-z_][A-Za-z0-9_-]*:\s*$", publish, maxsplit=1)[0]
-        self.assertRegex(
-            publish,
-            r"(?m)^    if: \$\{\{ github\.ref == 'refs/heads/main' "
-            r"&& \(github\.event_name == 'push' "
-            r"\|\| github\.event_name == 'workflow_dispatch'\) \}\}$",
-        )
+        self.assertRegex(publish, r"(?m)^    if: \$\{\{\s*false\s*\}\}$")
+        self.assertIn("      contents: read", publish)
+        self.assertNotIn("      contents: write", publish)
         self.assertIn("          overwrite_files: false", publish)
         self.assertNotIn("gh release delete-asset", publish)
         self.assertIn("Retained older release assets", publish)

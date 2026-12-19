@@ -8,7 +8,7 @@ and is built as a separate ZIP.
 | Directory | Purpose and target |
 |---|---|
 | `vortex-dp/` | Vortex 0.5.0 library; Minecraft 26.4-snapshot-10 (data pack format 128.0). Renamed and reorganized from `macroEngine-Datapack-v26.3`; old-to-new names are in `RENAMES.md`. |
-| `vortex-dp-1.21.8/` | Vortex 0.4.0 compatibility pack; Minecraft 1.21.7–1.21.8 (data pack format 81). |
+| `vortex-dp-1.21.8/` | Vortex 0.4.0 compatibility pack; format 81, with runtime validation recorded only for 1.21.8 (no 1.21.7 runtime claim). |
 | `examples/vortex-example/` | Demonstration datapack for Vortex 0.5.0; it is packaged separately and is not part of the library ZIP. |
 | `resourcepack/` | Fresh resource-pack scaffold for Minecraft 1.21.7–1.21.8; no real art assets are included yet. |
 
