@@ -7,11 +7,16 @@
 #
 # AI disclosure: the scope/account, git/source and unencrypted-archive changes
 # in this file (script v4.0) were written with AI assistance (Claude,
-# Anthropic), 2026-11-21.
+# Anthropic), 2026-11-21. The `org` input and the target fixes (2026-12-19)
+# were also written with AI assistance (Claude, Anthropic).
 #
 # What gets backed up (workflow inputs, see `on:` below):
 #   scope           org (default) | account | both. `both` runs the script once
 #                   per target and produces one archive each.
+#   org             Organization login for scope org/both. Empty = the
+#                   BACKUP_ORG repository variable, then `vortaforge`.
+#   account         Personal account login for scope account/both. Empty = the
+#                   BACKUP_ACCOUNT repository variable.
 #   include_git     OFF by default. Adds the bare repositories and wikis, i.e.
 #                   the full git history. Without it the archive is metadata
 #                   only: issues, PRs, releases, labels, Actions / security /
@@ -32,7 +37,9 @@
 #                          that is silently missing most of its sections -
 #                          the script reports each gap as a warning, so check
 #                          the warning count in the job summary rather than
-#                          trusting a green run.
+#                          trusting a green run. The token must have access to
+#                          the organization named by the `org` input /
+#                          BACKUP_ORG.
 #   BACKUP_ARCHIVE_PASSWORD   Passphrase for the encrypted archive. Required
 #                          whenever `encrypt` (below) is 7z or gpg; leave the
 #                          secret unset only if you intend to always run this
@@ -45,18 +52,20 @@
 #                          is a classic token. Without this secret the account
 #                          target falls back to ORG_READ_TOKEN. Private
 #                          repositories of the account are only included when
-#                          the token belongs to that account.
+#                          the token belongs to that account (the script now
+#                          warns when it does not).
 #
 # Optional repo/environment variables:
-#   BACKUP_ORG             Organization to back up. Defaults to vortaforge
-#                          (the script's own default) when unset.
+#   BACKUP_ORG             Organization to back up when the `org` input is
+#                          empty. Defaults to vortaforge (the script's own
+#                          default) when unset.
 #   BACKUP_ACCOUNT         Personal account to back up for scope=account/both
 #                          when the `account` input is left empty.
 #
 # Manual-trigger only by default, same reasoning as CODEOWNERS Sync's
 # maintenance pause: no unattended token use while the org is quiet. Uncomment
 # the schedule block to back up automatically again. A scheduled run always
-# uses the org target with encrypt=gpg, metadata only.
+# uses the org target with encrypt=gpg and the metadata-only defaults.
 name: Organization Backup
 
 on:
@@ -67,6 +76,10 @@ on:
         type: choice
         default: org
         options: [org, account, both]
+      org:
+        description: "Organization login (for scope org/both; empty = BACKUP_ORG variable, then vortaforge)"
+        type: string
+        default: ""
       account:
         description: "Personal account login (for scope account/both; empty = BACKUP_ACCOUNT variable)"
         type: string
@@ -100,7 +113,7 @@ jobs:
     # Named so the run page shows what the job does instead of the bare id.
     name: Back up organization / account
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360          # raised from 180 – full git + source can take longer
 
     permissions:
       contents: read
@@ -109,7 +122,9 @@ jobs:
       SCOPE: ${{ inputs.scope || 'org' }}
       # The script backs up whichever of ORG / ACCOUNT is non-empty, and both
       # when both are. ORG is empty for scope=account, ACCOUNT for scope=org.
-      ORG: ${{ (inputs.scope != 'account' && (vars.BACKUP_ORG || 'vortaforge-dev')) || '' }}
+      # ORG: the `org` input wins, then the BACKUP_ORG variable, then the
+      # script's own default (vortaforge).
+      ORG: ${{ (inputs.scope != 'account' && (inputs.org || vars.BACKUP_ORG || 'vortaforge')) || '' }}
       ACCOUNT: ${{ ((inputs.scope == 'account' || inputs.scope == 'both') && (inputs.account || vars.BACKUP_ACCOUNT)) || '' }}
       ENCRYPT: ${{ inputs.encrypt || 'gpg' }}
       INCLUDE_GIT: ${{ (inputs.include_git && '1') || '0' }}
@@ -172,6 +187,9 @@ jobs:
             echo "::error::encrypt=$ENCRYPT needs the BACKUP_ARCHIVE_PASSWORD secret set."
             exit 1
           fi
+          # Say plainly what this run will back up, so a wrong scope is
+          # visible in the first seconds instead of after the artifact.
+          echo "Targets: org='${ORG:-<none>}' account='${ACCOUNT:-<none>}' (scope=$SCOPE)"
         env:
           GH_TOKEN: ${{ secrets.ORG_READ_TOKEN }}
           ACCOUNT_TOKEN: ${{ secrets.ACCOUNT_READ_TOKEN }}
@@ -197,9 +215,7 @@ jobs:
       # Rehearse first. --dry-run exercises argument parsing, the token
       # pre-flight and every stage's branch selection without writing an
       # archive, so a broken script fails here in seconds instead of forty
-      # minutes into a real backup. (Until the 2026-10-08 fixes --dry-run
-      # itself aborted on a fresh BACKUP_DIR, so this step would not have
-      # been meaningful before.)
+      # minutes into a real backup.
       - name: Dry run
         # Uses the same input-derived INCLUDE_* values as the real run so the
         # preview exercises the selected backup scope without writing data.
@@ -228,10 +244,13 @@ jobs:
             cat "$OUT_DIR"/*.sha256
             echo '```'
             echo
-            echo "Scope: \`$SCOPE\` | Encryption: \`$ENCRYPT\` | Include git: \`$INCLUDE_GIT\` | Include source: \`$INCLUDE_SOURCE\`"
+            echo "Scope: \`$SCOPE\` | Org: \`${ORG:-none}\` | Account: \`${ACCOUNT:-none}\` | Encryption: \`$ENCRYPT\` | Include git: \`$INCLUDE_GIT\` | Include source: \`$INCLUDE_SOURCE\`"
             echo
             if [ "$INCLUDE_GIT" != 1 ] && [ "$INCLUDE_SOURCE" != 1 ]; then
               echo "Metadata-only backup: no git history and no source code."
+              echo
+            else
+              echo "Full backup: bare repositories + wikis + plain source checkouts + all metadata."
               echo
             fi
             if [ "$ENCRYPT" = none ]; then
@@ -243,8 +262,15 @@ jobs:
             echo "Warnings during the run: \`${warns:-unknown}\`"
             echo
             echo "A non-zero count means sections were skipped (usually a"
-            echo "missing token scope). The archive is still usable, but it is"
-            echo "not a complete backup of the organization."
+            echo "missing token scope, or a token that does not belong to the"
+            echo "account being backed up). The archive is still usable, but it"
+            echo "is not a complete backup."
+            echo
+            # What was actually collected, straight from the logs.
+            echo "Collected / archive lines from the log:"
+            echo '```'
+            cat "$OUT_DIR"/backup-*.log 2>/dev/null | grep -E 'Collected |Archive content' || echo "(none found)"
+            echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           # Defensive: the script already refuses plaintext under
           # UPLOAD_ARCHIVE=1 without ALLOW_PLAINTEXT_UPLOAD, but a hand-edited
@@ -265,6 +291,7 @@ jobs:
             ${{ env.OUT_DIR }}/*.tar.gz.gpg
             ${{ env.OUT_DIR }}/*.7z
             ${{ env.OUT_DIR }}/*.sha256
+            ${{ env.OUT_DIR }}/restore-*.sh
           # Keep for a while on the Actions side too, independent of KEEP
           # (which only prunes files inside a single, ephemeral runner).
           retention-days: 14
@@ -278,5 +305,6 @@ jobs:
           path: |
             ${{ env.OUT_DIR }}/*.tar.gz
             ${{ env.OUT_DIR }}/*.sha256
+            ${{ env.OUT_DIR }}/restore-*.sh
           retention-days: 14
           if-no-files-found: error

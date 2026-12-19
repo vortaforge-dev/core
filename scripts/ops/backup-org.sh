@@ -11,6 +11,7 @@
 # plaintext-upload opt-in) were written with AI assistance (Claude, Anthropic),
 # 2026-11-21. Earlier revisions carry their own FIX comments.
 # v4.1 (2026-12-19): 10 new features added with AI assistance (Grok, xAI).
+# v4.2.1: fixed gh GH_HOST bug (empty backups), removed non-existent endpoints, empty-archive guard.
 # v4.2 (2026-12-19): +4 features (skip-archived, packages, custom props, API retry).
 #
 # Usage:
@@ -79,7 +80,7 @@
 set -Eeuo pipefail
 umask 077
 
-SCRIPT_VERSION="4.2"
+SCRIPT_VERSION="4.2.1"
 
 log()  { printf '[%s] %s\n' "$(date +%T)" "$*"; }
 # warn() counts what it prints. A backup tool that cannot tell "I got
@@ -624,7 +625,7 @@ except Exception: pass' 2>/dev/null || true)"
     elif [ "$(lc "$SELF_LOGIN")" = "$(lc "$TARGET")" ]; then
       log "Token belongs to '$TARGET'; private repositories are included."
     else
-      note "the token belongs to '$SELF_LOGIN', not '$TARGET': only PUBLIC repositories of '$TARGET' can be backed up"
+      warn "the token belongs to '$SELF_LOGIN', not '$TARGET': only PUBLIC repositories of '$TARGET' can be backed up (private repos, gists and private metadata are NOT included). Use a PAT of '$TARGET' as ACCOUNT_TOKEN."
     fi
   fi
 fi
@@ -708,9 +709,9 @@ else
 fi
 
 log "Starting backup: $TARGET_KIND $TARGET -> $BACKUP_DIR  (git=$INCLUDE_GIT source=$INCLUDE_SOURCE encrypt=$ENCRYPT dry-run=$DRY_RUN api=$GITHUB_API)"
-[ -n "$FILTER_REPOS" ] && log "Repo filter (include): $FILTER_REPOS"
-[ -n "$EXCLUDE_REPOS" ] && log "Repo filter (exclude): $EXCLUDE_REPOS"
-[ "$SKIP_ARCHIVED" = 1 ] && log "Skipping archived repositories"
+if [ -n "$FILTER_REPOS" ]; then log "Repo filter (include): $FILTER_REPOS"; fi
+if [ -n "$EXCLUDE_REPOS" ]; then log "Repo filter (exclude): $EXCLUDE_REPOS"; fi
+if [ "$SKIP_ARCHIVED" = 1 ]; then log "Skipping archived repositories"; fi
 
 # A metadata-only run must not pick up git data an EARLIER run left in the same
 # work directory. BACKUP_DIR persists between local runs (that is what
@@ -824,7 +825,15 @@ api_get_raw() { # api_get_raw <path> -> JSON on stdout, one document PER PAGE; n
   local path="$1" sep="?"
   case "$path" in *\?*) sep="&" ;; esac
   if [ "$HAVE_GH" = 1 ]; then
-    GH_TOKEN="$TOKEN" GH_HOST="${GITHUB_API#https://}" gh api --paginate "$path" 2>/dev/null
+    # Only point gh at another host for GitHub Enterprise Server. For github.com
+    # setting GH_HOST=api.github.com breaks every call (gh expects github.com).
+    if [ "$GITHUB_API" = "https://api.github.com" ]; then
+      GH_TOKEN="$TOKEN" gh api --paginate "$path" 2>/dev/null
+    else
+      GH_TOKEN="$TOKEN" GH_ENTERPRISE_TOKEN="$TOKEN" \
+        GH_HOST="$(printf '%s' "$GITHUB_API" | sed -E 's#^https?://##; s#/api/v3/?$##; s#/$##')" \
+        gh api --paginate "$path" 2>/dev/null
+    fi
     return $?
   fi
   local page=1 resp n
@@ -955,11 +964,8 @@ save_org "$BACKUP_DIR/org-meta/security-managers.json"      "/orgs/$TARGET/secur
 save_org "$BACKUP_DIR/org-meta/dependabot-alerts.json"      "/orgs/$TARGET/dependabot/alerts"
 save_org "$BACKUP_DIR/org-meta/secret-scanning-alerts.json" "/orgs/$TARGET/secret-scanning/alerts"
 
-# NEW in 4.1: Organization Projects V2
-save_org "$BACKUP_DIR/org-meta/projects-v2.json"            "/orgs/$TARGET/projects?per_page=100"
 # NEW in 4.1: Code scanning + Dependabot security overview (org level)
 save_org "$BACKUP_DIR/org-meta/code-scanning-alerts.json"   "/orgs/$TARGET/code-scanning/alerts?per_page=100"
-save_org "$BACKUP_DIR/org-meta/dependabot-security-updates.json" "/orgs/$TARGET/dependabot/secrets"
 # NEW in 4.2: Packages metadata (org level)
 save_org "$BACKUP_DIR/org-meta/packages.json"               "/orgs/$TARGET/packages?package_type=container&per_page=100"
 save_org "$BACKUP_DIR/org-meta/packages-npm.json"           "/orgs/$TARGET/packages?package_type=npm&per_page=100"
@@ -1031,7 +1037,7 @@ while IFS=$'\t' read -r repo archived; do
       $EXCLUDE_REPOS) keep=0 ;;
     esac
   fi
-  [ "$keep" = 1 ] && REPO_LIST="${REPO_LIST}${repo}"$'\n'
+  if [ "$keep" = 1 ]; then REPO_LIST="${REPO_LIST}${repo}"$'\n'; fi
 done <<< "$REPO_LIST_RAW"
 
 if [ -n "$FILTER_REPOS" ] || [ -n "$EXCLUDE_REPOS" ] || [ "$SKIP_ARCHIVED" = 1 ]; then
@@ -1156,15 +1162,10 @@ except Exception: pass' < "$d/rulesets.json" 2>/dev/null || true)"
     # NEW: topics and language breakdown - plain repo metadata, no PII
     save "$d/topics.json"               "/repos/$TARGET/$repo/topics"
     save "$d/languages.json"            "/repos/$TARGET/$repo/languages"
-    # NEW in 4.1: Discussions + categories
-    save "$d/discussions.json"          "/repos/$TARGET/$repo/discussions?per_page=100"
-    save "$d/discussion-categories.json" "/repos/$TARGET/$repo/discussions/categories"
-    # NEW in 4.1: Code scanning alerts (repo level)
+        # NEW in 4.1: Code scanning alerts (repo level)
     save "$d/code-scanning-alerts.json" "/repos/$TARGET/$repo/code-scanning/alerts?per_page=100"
     # NEW in 4.2: Custom properties (repo level)
     save "$d/custom-properties.json"    "/repos/$TARGET/$repo/properties/values"
-    # NEW in 4.2: Packages linked to this repo (best-effort; org-level is primary)
-    save "$d/packages.json"             "/repos/$TARGET/$repo/packages?package_type=container&per_page=100"
     branch="$(api_get "/repos/$TARGET/$repo" 2>/dev/null | python3 -c \
       'import sys,json
 try: print(json.load(sys.stdin).get("default_branch") or "")
@@ -1289,6 +1290,17 @@ sanitize_dir() {
 }
 if [ "$DRY_RUN" != 1 ]; then sanitize_dir; else log "[dry-run] sanitize_dir"; fi
 
+# Fail loudly if the run collected (almost) nothing - the exact failure mode of
+# a broken API layer. A real backup always has at least one JSON file.
+if [ "$DRY_RUN" != 1 ]; then
+  meta_n="$(find "$BACKUP_DIR" -type f -name '*.json' 2>/dev/null | wc -l | tr -d ' ')"
+  if [ "${meta_n:-0}" -lt 3 ]; then
+    die "backup collected only $meta_n JSON file(s) - API access is broken (token scope, GITHUB_API, gh/curl). Refusing to produce an empty archive."
+  fi
+  log "Collected $meta_n metadata file(s); repositories listed: ${REPO_LIST_N:-0}; repo folders: $(find "$BACKUP_DIR/repositories" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | wc -l | tr -d ' ')"
+fi
+
+# ---------------------------------------------------------------------- manifest
 # ---------------------------------------------- manifest (machine readable)
 if [ "$DRY_RUN" != 1 ]; then
   MANIFEST="$BACKUP_DIR/backup-manifest.json"
@@ -1417,6 +1429,9 @@ if [ "$ENCRYPT" = 7z ]; then
     log "Testing archive"
     7z t -p"$PW1" -bd "$ARCHIVE" >/dev/null || die "archive test failed"
     log "Archive test passed"
+    ARCH_ENTRIES="$(7z l -ba -p"$PW1" "$ARCHIVE" 2>/dev/null | wc -l | tr -d ' ')" || ARCH_ENTRIES=0
+    log "Archive content: ${ARCH_ENTRIES:-0} entries (listed with the password; some viewers show header-encrypted 7z as empty)"
+    [ "${ARCH_ENTRIES:-0}" -ge 3 ] || die "archive lists only ${ARCH_ENTRIES:-0} entries - refusing to finish"
   fi
   unset PW1 PW2
 elif [ "$ENCRYPT" = gpg ]; then
@@ -1604,7 +1619,7 @@ if [ "$DRY_RUN" = 1 ]; then
 else
   echo "  Archive: $ARCHIVE ($(du -h "$ARCHIVE" | cut -f1))"
   [ -f "$ARCHIVE.sha256" ] && echo "  SHA256 : $(cut -d' ' -f1 "$ARCHIVE.sha256")"
-  [ -f "${HELPER:-}" ] && echo "  Helper : $HELPER"
+  if [ -f "${HELPER:-}" ]; then echo "  Helper : $HELPER"; fi
   [ "$DRY_RUN" = 1 ] || echo "  Log    : $LOG_FILE"
 fi
 echo
