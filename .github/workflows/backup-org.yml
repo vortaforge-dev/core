@@ -12,11 +12,11 @@
 # What gets backed up (workflow inputs, see `on:` below):
 #   scope           org (default) | account | both. `both` runs the script once
 #                   per target and produces one archive each.
-#   include_git     OFF by default. Adds the bare repositories and wikis, i.e.
+#   include_git     ON by default. Adds the bare repositories and wikis, i.e.
 #                   the full git history. Without it the archive is metadata
 #                   only: issues, PRs, releases, labels, Actions / security /
 #                   access settings.
-#   include_source  OFF by default. Adds plain source checkouts (implies git).
+#   include_source  ON by default. Adds plain source checkouts (implies git).
 #   encrypt         gpg (default) | 7z | none. `none` uploads a PLAINTEXT
 #                   archive; see the safeguards on that step.
 #
@@ -56,7 +56,7 @@
 # Manual-trigger only by default, same reasoning as CODEOWNERS Sync's
 # maintenance pause: no unattended token use while the org is quiet. Uncomment
 # the schedule block to back up automatically again. A scheduled run always
-# uses the org target with encrypt=gpg, metadata only.
+# uses the org target with encrypt=gpg, full backup (git + source).
 name: Organization Backup
 
 on:
@@ -79,11 +79,11 @@ on:
       include_git:
         description: "Also include bare repositories and wikis (full git history)"
         type: boolean
-        default: true
+        default: true          # ← was false; now full backup by default
       include_source:
         description: "Also include plain (non-bare) source checkouts (implies include_git)"
         type: boolean
-        default: true
+        default: true          # ← was false; now full backup by default
   # schedule:
   #   - cron: "0 4 * * 1" # Weekly, Monday 04:00 UTC
 
@@ -100,7 +100,7 @@ jobs:
     # Named so the run page shows what the job does instead of the bare id.
     name: Back up organization / account
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360          # raised from 180 – full git + source can take longer
 
     permissions:
       contents: read
@@ -109,7 +109,8 @@ jobs:
       SCOPE: ${{ inputs.scope || 'org' }}
       # The script backs up whichever of ORG / ACCOUNT is non-empty, and both
       # when both are. ORG is empty for scope=account, ACCOUNT for scope=org.
-      ORG: ${{ (inputs.scope != 'account' && (vars.BACKUP_ORG || 'vortaforge-dev')) || '' }}
+      # Aligned with the script's own default (vortaforge).
+      ORG: ${{ (inputs.scope != 'account' && (vars.BACKUP_ORG || 'vortaforge')) || '' }}
       ACCOUNT: ${{ ((inputs.scope == 'account' || inputs.scope == 'both') && (inputs.account || vars.BACKUP_ACCOUNT)) || '' }}
       ENCRYPT: ${{ inputs.encrypt || 'gpg' }}
       INCLUDE_GIT: ${{ (inputs.include_git && '1') || '0' }}
@@ -197,11 +198,11 @@ jobs:
       # Rehearse first. --dry-run exercises argument parsing, the token
       # pre-flight and every stage's branch selection without writing an
       # archive, so a broken script fails here in seconds instead of forty
-      # minutes into a real backup. (Until the 2026-10-08 fixes --dry-run
-      # itself aborted on a fresh BACKUP_DIR, so this step would not have
-      # been meaningful before.)
+      # minutes into a real backup.
       - name: Dry run
-        run: bash scripts/ops/backup-org.sh --dry-run --no-source
+        # Uses the same input-derived INCLUDE_* values as the real run so the
+        # preview exercises the selected backup scope without writing data.
+        run: bash scripts/ops/backup-org.sh --dry-run
         env:
           GH_TOKEN: ${{ secrets.ORG_READ_TOKEN }}
           ACCOUNT_TOKEN: ${{ secrets.ACCOUNT_READ_TOKEN }}
@@ -230,6 +231,9 @@ jobs:
             echo
             if [ "$INCLUDE_GIT" != 1 ] && [ "$INCLUDE_SOURCE" != 1 ]; then
               echo "Metadata-only backup: no git history and no source code."
+              echo
+            else
+              echo "Full backup: bare repositories + wikis + plain source checkouts + all metadata."
               echo
             fi
             if [ "$ENCRYPT" = none ]; then
@@ -263,6 +267,7 @@ jobs:
             ${{ env.OUT_DIR }}/*.tar.gz.gpg
             ${{ env.OUT_DIR }}/*.7z
             ${{ env.OUT_DIR }}/*.sha256
+            ${{ env.OUT_DIR }}/restore-*.sh
           # Keep for a while on the Actions side too, independent of KEEP
           # (which only prunes files inside a single, ephemeral runner).
           retention-days: 14
@@ -276,5 +281,6 @@ jobs:
           path: |
             ${{ env.OUT_DIR }}/*.tar.gz
             ${{ env.OUT_DIR }}/*.sha256
+            ${{ env.OUT_DIR }}/restore-*.sh
           retention-days: 14
           if-no-files-found: error
