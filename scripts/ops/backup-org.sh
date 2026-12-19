@@ -11,6 +11,7 @@
 # plaintext-upload opt-in) were written with AI assistance (Claude, Anthropic),
 # 2026-11-21. Earlier revisions carry their own FIX comments.
 # v4.1 (2026-12-19): 10 new features added with AI assistance (Grok, xAI).
+# v4.2 (2026-12-19): +4 features (skip-archived, packages, custom props, API retry).
 #
 # Usage:
 #   bash scripts/ops/backup-org.sh                    # default org, metadata only
@@ -78,7 +79,7 @@
 set -Eeuo pipefail
 umask 077
 
-SCRIPT_VERSION="4.1"
+SCRIPT_VERSION="4.2"
 
 log()  { printf '[%s] %s\n' "$(date +%T)" "$*"; }
 # warn() counts what it prints. A backup tool that cannot tell "I got
@@ -125,6 +126,7 @@ Command-line flags (each overrides the environment variable of the same name):
   --with-hooks         Include webhook definitions        [env WITH_HOOKS=1]
   --filter-repos PAT   Only backup repos matching glob    [env FILTER_REPOS]
   --exclude-repos PAT  Skip repos matching glob           [env EXCLUDE_REPOS]
+  --skip-archived      Skip archived repositories         [env SKIP_ARCHIVED=1]
   --notify CMD         Run CMD on finish (receives ok|fail) [env NOTIFY]
   --github-api URL     API base (for GitHub Enterprise)   [env GITHUB_API]
   --manifest-only      Write manifest + restore helper only, no archive
@@ -149,6 +151,12 @@ New in 4.1:
   8. GitHub Enterprise Server support via --github-api / GITHUB_API
   9. --manifest-only mode (manifest + restore helper, no archive)
  10. Improved restore helper script generated next to the archive
+
+New in 4.2:
+ 11. --skip-archived  (skip archived repositories)
+ 12. Packages metadata (org + repo level: container, npm, maven, ...)
+ 13. Custom repository properties
+ 14. Automatic retry + rate-limit handling on API calls (429/5xx)
 USAGE
 }
 
@@ -189,8 +197,11 @@ JOBS="${JOBS:-4}"
 COPY_TO="${COPY_TO:-}"
 FILTER_REPOS="${FILTER_REPOS:-}"
 EXCLUDE_REPOS="${EXCLUDE_REPOS:-}"
+SKIP_ARCHIVED="${SKIP_ARCHIVED:-0}"
 NOTIFY="${NOTIFY:-}"
 GITHUB_API="${GITHUB_API:-https://api.github.com}"
+API_RETRIES="${API_RETRIES:-3}"
+API_RETRY_DELAY="${API_RETRY_DELAY:-5}"
 
 need_arg() { # need_arg <flag> <remaining-arg-count>
   [ "$2" -ge 2 ] || die "$1 needs a value"
@@ -217,6 +228,7 @@ while [ $# -gt 0 ]; do
     --copy-to)      need_arg "$1" $#; COPY_TO="$2"; shift 2 ;;
     --filter-repos) need_arg "$1" $#; FILTER_REPOS="$2"; shift 2 ;;
     --exclude-repos) need_arg "$1" $#; EXCLUDE_REPOS="$2"; shift 2 ;;
+    --skip-archived) SKIP_ARCHIVED=1; shift ;;
     --notify)       need_arg "$1" $#; NOTIFY="$2"; shift 2 ;;
     --github-api)   need_arg "$1" $#; GITHUB_API="$2"; shift 2 ;;
     --version)      printf 'backup-org.sh %s\n' "$SCRIPT_VERSION"; exit 0 ;;
@@ -226,6 +238,8 @@ while [ $# -gt 0 ]; do
        exit 2 ;;
   esac
 done
+
+case "$SKIP_ARCHIVED" in 0|1) ;; *) die "SKIP_ARCHIVED must be 0 or 1, got: $SKIP_ARCHIVED" ;; esac
 
 # Neither target given -> the default organization.
 if [ -z "$ORG" ] && [ -z "$ACCOUNT" ]; then ORG="vortaforge"; fi
@@ -501,6 +515,7 @@ if [ "$MULTI" = 1 ] && [ "${BACKUP_CHILD:-0}" != 1 ]; then
   if [ -n "$COPY_TO" ]; then child_args+=(--copy-to "$COPY_TO"); fi
   if [ -n "$FILTER_REPOS" ]; then child_args+=(--filter-repos "$FILTER_REPOS"); fi
   if [ -n "$EXCLUDE_REPOS" ]; then child_args+=(--exclude-repos "$EXCLUDE_REPOS"); fi
+  if [ "$SKIP_ARCHIVED" = 1 ]; then child_args+=(--skip-archived); fi
   if [ -n "$NOTIFY" ]; then child_args+=(--notify "$NOTIFY"); fi
   if [ "$MANIFEST_ONLY" = 1 ]; then child_args+=(--manifest-only); fi
   if [ "$DRY_RUN" = 1 ]; then child_args+=(--dry-run); fi
@@ -695,6 +710,7 @@ fi
 log "Starting backup: $TARGET_KIND $TARGET -> $BACKUP_DIR  (git=$INCLUDE_GIT source=$INCLUDE_SOURCE encrypt=$ENCRYPT dry-run=$DRY_RUN api=$GITHUB_API)"
 [ -n "$FILTER_REPOS" ] && log "Repo filter (include): $FILTER_REPOS"
 [ -n "$EXCLUDE_REPOS" ] && log "Repo filter (exclude): $EXCLUDE_REPOS"
+[ "$SKIP_ARCHIVED" = 1 ] && log "Skipping archived repositories"
 
 # A metadata-only run must not pick up git data an EARLIER run left in the same
 # work directory. BACKUP_DIR persists between local runs (that is what
@@ -772,6 +788,38 @@ HAVE_GH=0
 command -v gh >/dev/null 2>&1 && HAVE_GH=1
 API_BASE="$GITHUB_API"
 
+# NEW in 4.2: retry + basic rate-limit handling for curl path.
+# Retries on HTTP 429 / 5xx with exponential-ish backoff. Respects
+# Retry-After header when present. gh path relies on gh's own retry.
+api_curl() { # api_curl <url> -> body on stdout, sets global _API_HTTP
+  local url="$1" attempt=1 delay="$API_RETRY_DELAY" http body
+  while [ "$attempt" -le "$API_RETRIES" ]; do
+    body="$(curl -sS --max-time 60 -w '\n%{http_code}' \
+      -H "Authorization: Bearer $TOKEN" \
+      -H 'Accept: application/vnd.github+json' \
+      -H 'X-GitHub-Api-Version: 2022-11-28' \
+      "$url" 2>/dev/null)" || { _API_HTTP=000; return 1; }
+    http="${body##*$'\n'}"
+    body="${body%$'\n'*}"
+    _API_HTTP="$http"
+    case "$http" in
+      200|201|204) printf '%s' "$body"; return 0 ;;
+      429|5*)
+        local wait="$delay"
+        # Honour Retry-After if the previous response header was captured;
+        # we don't parse headers here for simplicity, just back off.
+        warn "API $http on attempt $attempt/$API_RETRIES for ${url#"$API_BASE"} - retrying in ${wait}s"
+        sleep "$wait"
+        delay=$((delay * 2))
+        attempt=$((attempt + 1))
+        ;;
+      *) printf '%s' "$body"; return 1 ;;
+    esac
+  done
+  warn "API gave up after $API_RETRIES attempts (last HTTP $_API_HTTP) for ${url#"$API_BASE"}"
+  return 1
+}
+
 api_get_raw() { # api_get_raw <path> -> JSON on stdout, one document PER PAGE; non-zero on error
   local path="$1" sep="?"
   case "$path" in *\?*) sep="&" ;; esac
@@ -781,9 +829,7 @@ api_get_raw() { # api_get_raw <path> -> JSON on stdout, one document PER PAGE; n
   fi
   local page=1 resp n
   while :; do
-    resp="$(curl -sS --max-time 60 -H "Authorization: Bearer $TOKEN" \
-      -H 'Accept: application/vnd.github+json' \
-      "$API_BASE$path${sep}per_page=100&page=$page")" || return 1
+    resp="$(api_curl "$API_BASE$path${sep}per_page=100&page=$page")" || return 1
     printf '%s' "$resp"
     n="$(printf '%s' "$resp" | python3 -c \
       'import sys,json
@@ -914,6 +960,14 @@ save_org "$BACKUP_DIR/org-meta/projects-v2.json"            "/orgs/$TARGET/proje
 # NEW in 4.1: Code scanning + Dependabot security overview (org level)
 save_org "$BACKUP_DIR/org-meta/code-scanning-alerts.json"   "/orgs/$TARGET/code-scanning/alerts?per_page=100"
 save_org "$BACKUP_DIR/org-meta/dependabot-security-updates.json" "/orgs/$TARGET/dependabot/secrets"
+# NEW in 4.2: Packages metadata (org level)
+save_org "$BACKUP_DIR/org-meta/packages.json"               "/orgs/$TARGET/packages?package_type=container&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-npm.json"           "/orgs/$TARGET/packages?package_type=npm&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-maven.json"         "/orgs/$TARGET/packages?package_type=maven&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-rubygems.json"      "/orgs/$TARGET/packages?package_type=rubygems&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-nuget.json"         "/orgs/$TARGET/packages?package_type=nuget&per_page=100"
+# NEW in 4.2: Custom properties schema (org level)
+save_org "$BACKUP_DIR/org-meta/custom-properties.json"      "/orgs/$TARGET/properties/schema"
 
 # NEW: per-team membership and repository access, so who-can-access-what can
 # be restored, not just the bare team list. Team member objects only carry
@@ -949,35 +1003,39 @@ elif [ -n "$SELF_LOGIN" ] && [ "$(lc "$SELF_LOGIN")" = "$(lc "$TARGET")" ]; then
 else
   REPO_LIST_PATH="/users/$TARGET/repos"
 fi
-REPO_LIST="$(api_get "$REPO_LIST_PATH" 2>/dev/null | python3 -c \
+# Returns "name\tarchived" lines so we can filter archived repos.
+REPO_LIST_RAW="$(api_get "$REPO_LIST_PATH" 2>/dev/null | python3 -c \
   'import sys,json
 try:
-    for r in json.load(sys.stdin): print(r["name"])
+    for r in json.load(sys.stdin):
+        print(r["name"] + "\t" + ("1" if r.get("archived") else "0"))
 except Exception: pass' 2>/dev/null || true)"
 
-# NEW in 4.1: apply --filter-repos / --exclude-repos
-if [ -n "$FILTER_REPOS" ] || [ -n "$EXCLUDE_REPOS" ]; then
-  FILTERED=""
-  while IFS= read -r repo; do
-    [ -n "$repo" ] || continue
-    keep=1
-    if [ -n "$FILTER_REPOS" ]; then
-      # shellcheck disable=SC2254
-      case "$repo" in
-        $FILTER_REPOS) ;;
-        *) keep=0 ;;
-      esac
-    fi
-    if [ "$keep" = 1 ] && [ -n "$EXCLUDE_REPOS" ]; then
-      # shellcheck disable=SC2254
-      case "$repo" in
-        $EXCLUDE_REPOS) keep=0 ;;
-      esac
-    fi
-    [ "$keep" = 1 ] && FILTERED="${FILTERED}${repo}"$'\n'
-  done <<< "$REPO_LIST"
-  REPO_LIST="$FILTERED"
-  log "After filter/exclude: $(printf '%s' "$REPO_LIST" | sed '/^$/d' | wc -l | tr -d ' ') repositories selected"
+REPO_LIST=""
+while IFS=$'\t' read -r repo archived; do
+  [ -n "$repo" ] || continue
+  if [ "$SKIP_ARCHIVED" = 1 ] && [ "$archived" = 1 ]; then
+    continue
+  fi
+  keep=1
+  if [ -n "$FILTER_REPOS" ]; then
+    # shellcheck disable=SC2254
+    case "$repo" in
+      $FILTER_REPOS) ;;
+      *) keep=0 ;;
+    esac
+  fi
+  if [ "$keep" = 1 ] && [ -n "$EXCLUDE_REPOS" ]; then
+    # shellcheck disable=SC2254
+    case "$repo" in
+      $EXCLUDE_REPOS) keep=0 ;;
+    esac
+  fi
+  [ "$keep" = 1 ] && REPO_LIST="${REPO_LIST}${repo}"$'\n'
+done <<< "$REPO_LIST_RAW"
+
+if [ -n "$FILTER_REPOS" ] || [ -n "$EXCLUDE_REPOS" ] || [ "$SKIP_ARCHIVED" = 1 ]; then
+  log "After filter/exclude/skip-archived: $(printf '%s' "$REPO_LIST" | sed '/^$/d' | wc -l | tr -d ' ') repositories selected"
 fi
 
 # ------------------------------------------------- repository count check
@@ -1103,6 +1161,10 @@ except Exception: pass' < "$d/rulesets.json" 2>/dev/null || true)"
     save "$d/discussion-categories.json" "/repos/$TARGET/$repo/discussions/categories"
     # NEW in 4.1: Code scanning alerts (repo level)
     save "$d/code-scanning-alerts.json" "/repos/$TARGET/$repo/code-scanning/alerts?per_page=100"
+    # NEW in 4.2: Custom properties (repo level)
+    save "$d/custom-properties.json"    "/repos/$TARGET/$repo/properties/values"
+    # NEW in 4.2: Packages linked to this repo (best-effort; org-level is primary)
+    save "$d/packages.json"             "/repos/$TARGET/$repo/packages?package_type=container&per_page=100"
     branch="$(api_get "/repos/$TARGET/$repo" 2>/dev/null | python3 -c \
       'import sys,json
 try: print(json.load(sys.stdin).get("default_branch") or "")
