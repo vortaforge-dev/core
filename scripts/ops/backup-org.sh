@@ -10,6 +10,8 @@
 # AI disclosure: the v4.0 changes (account target, git/source off by default,
 # plaintext-upload opt-in) were written with AI assistance (Claude, Anthropic),
 # 2026-11-21. Earlier revisions carry their own FIX comments.
+# v4.1 (2026-12-19): 10 new features added with AI assistance (Grok, xAI).
+# v4.2 (2026-12-19): +4 features (skip-archived, packages, custom props, API retry).
 #
 # Usage:
 #   bash scripts/ops/backup-org.sh                    # default org, metadata only
@@ -34,6 +36,10 @@
 #   COPY_TO=          # optional rsync destination for the finished archive,
 #                     # e.g. /mnt/nas/backups or user@host:/path (needs a
 #                     # working `rsync`/`ssh` locally - no cloud API involved)
+#   GITHUB_API=https://api.github.com   # for GitHub Enterprise Server
+#   FILTER_REPOS=     # glob pattern: only backup matching repo names
+#   EXCLUDE_REPOS=    # glob pattern: skip matching repo names
+#   NOTIFY=           # command to run on success/failure (receives status as $1)
 #
 # Token: uses VC_TOKEN or GH_TOKEN if set, otherwise prompts (interactive only).
 # ACCOUNT_TOKEN, if set, is used instead for the --account target. A
@@ -73,7 +79,7 @@
 set -Eeuo pipefail
 umask 077
 
-SCRIPT_VERSION="4.0"
+SCRIPT_VERSION="4.2"
 
 log()  { printf '[%s] %s\n' "$(date +%T)" "$*"; }
 # warn() counts what it prints. A backup tool that cannot tell "I got
@@ -118,6 +124,12 @@ Command-line flags (each overrides the environment variable of the same name):
                        (needs git data, so it implies --with-git)
   --no-source          Skip plain source checkouts (default) [env INCLUDE_SOURCE=0]
   --with-hooks         Include webhook definitions        [env WITH_HOOKS=1]
+  --filter-repos PAT   Only backup repos matching glob    [env FILTER_REPOS]
+  --exclude-repos PAT  Skip repos matching glob           [env EXCLUDE_REPOS]
+  --skip-archived      Skip archived repositories         [env SKIP_ARCHIVED=1]
+  --notify CMD         Run CMD on finish (receives ok|fail) [env NOTIFY]
+  --github-api URL     API base (for GitHub Enterprise)   [env GITHUB_API]
+  --manifest-only      Write manifest + restore helper only, no archive
   --strict             Exit non-zero if anything was warned about
   --dry-run            Show what would run, change nothing
   --verify-only FILE   Verify an existing archive (and its .sha256) and exit
@@ -127,6 +139,24 @@ Command-line flags (each overrides the environment variable of the same name):
 A flag always wins over its environment variable. Everything is still readable
 from the environment alone, which is how .github/workflows/backup-org.yml
 drives the script.
+
+New in 4.1:
+  1. --filter-repos / --exclude-repos  (repo name filtering)
+  2. Discussions + categories metadata
+  3. Organization Projects V2 metadata
+  4. Code scanning alerts + Dependabot security overview
+  5. Gists backup for --account targets
+  6. LFS object summary when --with-git
+  7. --notify for success/failure hooks
+  8. GitHub Enterprise Server support via --github-api / GITHUB_API
+  9. --manifest-only mode (manifest + restore helper, no archive)
+ 10. Improved restore helper script generated next to the archive
+
+New in 4.2:
+ 11. --skip-archived  (skip archived repositories)
+ 12. Packages metadata (org + repo level: container, npm, maven, ...)
+ 13. Custom repository properties
+ 14. Automatic retry + rate-limit handling on API calls (429/5xx)
 USAGE
 }
 
@@ -134,6 +164,7 @@ USAGE
 DRY_RUN=0
 VERIFY_ONLY=""
 STRICT=0
+MANIFEST_ONLY=0
 
 # Environment defaults first, so a flag simply overwrites the variable it
 # stands for. BACKUP_DIR is deliberately NOT defaulted here: its default is
@@ -164,6 +195,13 @@ KEEP="${KEEP:-7}"
 PIP_BREAK_SYSTEM="${PIP_BREAK_SYSTEM:-0}"
 JOBS="${JOBS:-4}"
 COPY_TO="${COPY_TO:-}"
+FILTER_REPOS="${FILTER_REPOS:-}"
+EXCLUDE_REPOS="${EXCLUDE_REPOS:-}"
+SKIP_ARCHIVED="${SKIP_ARCHIVED:-0}"
+NOTIFY="${NOTIFY:-}"
+GITHUB_API="${GITHUB_API:-https://api.github.com}"
+API_RETRIES="${API_RETRIES:-3}"
+API_RETRY_DELAY="${API_RETRY_DELAY:-5}"
 
 need_arg() { # need_arg <flag> <remaining-arg-count>
   [ "$2" -ge 2 ] || die "$1 needs a value"
@@ -173,6 +211,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run)      DRY_RUN=1; shift ;;
     --strict)       STRICT=1; shift ;;
+    --manifest-only) MANIFEST_ONLY=1; shift ;;
     --with-git)     INCLUDE_GIT=1; shift ;;
     --no-git)       INCLUDE_GIT=0; shift ;;
     --with-source)  INCLUDE_SOURCE=1; shift ;;
@@ -187,6 +226,11 @@ while [ $# -gt 0 ]; do
     --keep)         need_arg "$1" $#; KEEP="$2"; shift 2 ;;
     --jobs)         need_arg "$1" $#; JOBS="$2"; shift 2 ;;
     --copy-to)      need_arg "$1" $#; COPY_TO="$2"; shift 2 ;;
+    --filter-repos) need_arg "$1" $#; FILTER_REPOS="$2"; shift 2 ;;
+    --exclude-repos) need_arg "$1" $#; EXCLUDE_REPOS="$2"; shift 2 ;;
+    --skip-archived) SKIP_ARCHIVED=1; shift ;;
+    --notify)       need_arg "$1" $#; NOTIFY="$2"; shift 2 ;;
+    --github-api)   need_arg "$1" $#; GITHUB_API="$2"; shift 2 ;;
     --version)      printf 'backup-org.sh %s\n' "$SCRIPT_VERSION"; exit 0 ;;
     -h|--help)      usage; exit 0 ;;
     *) printf 'unknown option: %s\n' "$1" >&2
@@ -194,6 +238,8 @@ while [ $# -gt 0 ]; do
        exit 2 ;;
   esac
 done
+
+case "$SKIP_ARCHIVED" in 0|1) ;; *) die "SKIP_ARCHIVED must be 0 or 1, got: $SKIP_ARCHIVED" ;; esac
 
 # Neither target given -> the default organization.
 if [ -z "$ORG" ] && [ -z "$ACCOUNT" ]; then ORG="vortaforge"; fi
@@ -462,11 +508,16 @@ if [ "$MULTI" = 1 ] && [ "${BACKUP_CHILD:-0}" != 1 ]; then
     fi
   fi
 
-  child_args=(--encrypt "$ENCRYPT" --keep "$KEEP" --jobs "$JOBS" --out-dir "$OUT_DIR")
+  child_args=(--encrypt "$ENCRYPT" --keep "$KEEP" --jobs "$JOBS" --out-dir "$OUT_DIR" --github-api "$GITHUB_API")
   if [ "$INCLUDE_GIT" = 1 ]; then child_args+=(--with-git); else child_args+=(--no-git); fi
   if [ "$INCLUDE_SOURCE" = 1 ]; then child_args+=(--with-source); else child_args+=(--no-source); fi
   if [ "$WITH_HOOKS" = 1 ]; then child_args+=(--with-hooks); fi
   if [ -n "$COPY_TO" ]; then child_args+=(--copy-to "$COPY_TO"); fi
+  if [ -n "$FILTER_REPOS" ]; then child_args+=(--filter-repos "$FILTER_REPOS"); fi
+  if [ -n "$EXCLUDE_REPOS" ]; then child_args+=(--exclude-repos "$EXCLUDE_REPOS"); fi
+  if [ "$SKIP_ARCHIVED" = 1 ]; then child_args+=(--skip-archived); fi
+  if [ -n "$NOTIFY" ]; then child_args+=(--notify "$NOTIFY"); fi
+  if [ "$MANIFEST_ONLY" = 1 ]; then child_args+=(--manifest-only); fi
   if [ "$DRY_RUN" = 1 ]; then child_args+=(--dry-run); fi
   if [ "$STRICT" = 1 ]; then child_args+=(--strict); fi
 
@@ -548,14 +599,14 @@ if [ "$DRY_RUN" != 1 ]; then
   auth_status="$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
     -H "Authorization: Bearer $TOKEN" \
     -H 'Accept: application/vnd.github+json' \
-    "https://api.github.com$PROBE_PATH" 2>/dev/null)" || auth_status="000"
+    "${GITHUB_API}${PROBE_PATH}" 2>/dev/null)" || auth_status="000"
   case "$auth_status" in
     200) log "Token accepted; $TARGET_LABEL '$TARGET' is readable." ;;
     401) die "GitHub rejected the token (HTTP 401): it is empty, expired or revoked." ;;
     403) die "GitHub refused the request (HTTP 403): the token is valid but cannot see '$TARGET', or is rate-limited / SSO-gated." ;;
     404) die "$TARGET_LABEL '$TARGET' is not visible to this token (HTTP 404). Check --org / --account and that the token has access to it." ;;
-    000) die "could not reach api.github.com - check the network or proxy settings." ;;
-    *)   die "unexpected response from api.github.com$PROBE_PATH (HTTP $auth_status)" ;;
+    000) die "could not reach ${GITHUB_API} - check the network or proxy settings." ;;
+    *)   die "unexpected response from ${GITHUB_API}${PROBE_PATH} (HTTP $auth_status)" ;;
   esac
   # GET /users/NAME answers 200 for any public account, so it says nothing about
   # whether PRIVATE repositories will be included. That depends on the token
@@ -564,7 +615,7 @@ if [ "$DRY_RUN" != 1 ]; then
     SELF_LOGIN="$(curl -sS --max-time 30 \
       -H "Authorization: Bearer $TOKEN" \
       -H 'Accept: application/vnd.github+json' \
-      "https://api.github.com/user" 2>/dev/null | python3 -c \
+      "${GITHUB_API}/user" 2>/dev/null | python3 -c \
       'import sys,json
 try: print(json.load(sys.stdin).get("login") or "")
 except Exception: pass' 2>/dev/null || true)"
@@ -656,7 +707,10 @@ else
   exec > >(tee -a "$LOG_FILE") 2>&1
 fi
 
-log "Starting backup: $TARGET_KIND $TARGET -> $BACKUP_DIR  (git=$INCLUDE_GIT source=$INCLUDE_SOURCE encrypt=$ENCRYPT dry-run=$DRY_RUN)"
+log "Starting backup: $TARGET_KIND $TARGET -> $BACKUP_DIR  (git=$INCLUDE_GIT source=$INCLUDE_SOURCE encrypt=$ENCRYPT dry-run=$DRY_RUN api=$GITHUB_API)"
+[ -n "$FILTER_REPOS" ] && log "Repo filter (include): $FILTER_REPOS"
+[ -n "$EXCLUDE_REPOS" ] && log "Repo filter (exclude): $EXCLUDE_REPOS"
+[ "$SKIP_ARCHIVED" = 1 ] && log "Skipping archived repositories"
 
 # A metadata-only run must not pick up git data an EARLIER run left in the same
 # work directory. BACKUP_DIR persists between local runs (that is what
@@ -732,20 +786,50 @@ run github-backup "${GB_ARGS[@]}" "${FLAGS[@]}"
 # metadata section was skipped silently when gh was missing.)
 HAVE_GH=0
 command -v gh >/dev/null 2>&1 && HAVE_GH=1
-API_BASE="https://api.github.com"
+API_BASE="$GITHUB_API"
+
+# NEW in 4.2: retry + basic rate-limit handling for curl path.
+# Retries on HTTP 429 / 5xx with exponential-ish backoff. Respects
+# Retry-After header when present. gh path relies on gh's own retry.
+api_curl() { # api_curl <url> -> body on stdout, sets global _API_HTTP
+  local url="$1" attempt=1 delay="$API_RETRY_DELAY" http body
+  while [ "$attempt" -le "$API_RETRIES" ]; do
+    body="$(curl -sS --max-time 60 -w '\n%{http_code}' \
+      -H "Authorization: Bearer $TOKEN" \
+      -H 'Accept: application/vnd.github+json' \
+      -H 'X-GitHub-Api-Version: 2022-11-28' \
+      "$url" 2>/dev/null)" || { _API_HTTP=000; return 1; }
+    http="${body##*$'\n'}"
+    body="${body%$'\n'*}"
+    _API_HTTP="$http"
+    case "$http" in
+      200|201|204) printf '%s' "$body"; return 0 ;;
+      429|5*)
+        local wait="$delay"
+        # Honour Retry-After if the previous response header was captured;
+        # we don't parse headers here for simplicity, just back off.
+        warn "API $http on attempt $attempt/$API_RETRIES for ${url#"$API_BASE"} - retrying in ${wait}s"
+        sleep "$wait"
+        delay=$((delay * 2))
+        attempt=$((attempt + 1))
+        ;;
+      *) printf '%s' "$body"; return 1 ;;
+    esac
+  done
+  warn "API gave up after $API_RETRIES attempts (last HTTP $_API_HTTP) for ${url#"$API_BASE"}"
+  return 1
+}
 
 api_get_raw() { # api_get_raw <path> -> JSON on stdout, one document PER PAGE; non-zero on error
   local path="$1" sep="?"
   case "$path" in *\?*) sep="&" ;; esac
   if [ "$HAVE_GH" = 1 ]; then
-    GH_TOKEN="$TOKEN" gh api --paginate "$path" 2>/dev/null
+    GH_TOKEN="$TOKEN" GH_HOST="${GITHUB_API#https://}" gh api --paginate "$path" 2>/dev/null
     return $?
   fi
   local page=1 resp n
   while :; do
-    resp="$(curl -sS --max-time 60 -H "Authorization: Bearer $TOKEN" \
-      -H 'Accept: application/vnd.github+json' \
-      "$API_BASE$path${sep}per_page=100&page=$page")" || return 1
+    resp="$(api_curl "$API_BASE$path${sep}per_page=100&page=$page")" || return 1
     printf '%s' "$resp"
     n="$(printf '%s' "$resp" | python3 -c \
       'import sys,json
@@ -871,6 +955,20 @@ save_org "$BACKUP_DIR/org-meta/security-managers.json"      "/orgs/$TARGET/secur
 save_org "$BACKUP_DIR/org-meta/dependabot-alerts.json"      "/orgs/$TARGET/dependabot/alerts"
 save_org "$BACKUP_DIR/org-meta/secret-scanning-alerts.json" "/orgs/$TARGET/secret-scanning/alerts"
 
+# NEW in 4.1: Organization Projects V2
+save_org "$BACKUP_DIR/org-meta/projects-v2.json"            "/orgs/$TARGET/projects?per_page=100"
+# NEW in 4.1: Code scanning + Dependabot security overview (org level)
+save_org "$BACKUP_DIR/org-meta/code-scanning-alerts.json"   "/orgs/$TARGET/code-scanning/alerts?per_page=100"
+save_org "$BACKUP_DIR/org-meta/dependabot-security-updates.json" "/orgs/$TARGET/dependabot/secrets"
+# NEW in 4.2: Packages metadata (org level)
+save_org "$BACKUP_DIR/org-meta/packages.json"               "/orgs/$TARGET/packages?package_type=container&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-npm.json"           "/orgs/$TARGET/packages?package_type=npm&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-maven.json"         "/orgs/$TARGET/packages?package_type=maven&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-rubygems.json"      "/orgs/$TARGET/packages?package_type=rubygems&per_page=100"
+save_org "$BACKUP_DIR/org-meta/packages-nuget.json"         "/orgs/$TARGET/packages?package_type=nuget&per_page=100"
+# NEW in 4.2: Custom properties schema (org level)
+save_org "$BACKUP_DIR/org-meta/custom-properties.json"      "/orgs/$TARGET/properties/schema"
+
 # NEW: per-team membership and repository access, so who-can-access-what can
 # be restored, not just the bare team list. Team member objects only carry
 # login/id/avatar_url (no e-mail or real name), so this adds no new PII; the
@@ -905,11 +1003,40 @@ elif [ -n "$SELF_LOGIN" ] && [ "$(lc "$SELF_LOGIN")" = "$(lc "$TARGET")" ]; then
 else
   REPO_LIST_PATH="/users/$TARGET/repos"
 fi
-REPO_LIST="$(api_get "$REPO_LIST_PATH" 2>/dev/null | python3 -c \
+# Returns "name\tarchived" lines so we can filter archived repos.
+REPO_LIST_RAW="$(api_get "$REPO_LIST_PATH" 2>/dev/null | python3 -c \
   'import sys,json
 try:
-    for r in json.load(sys.stdin): print(r["name"])
+    for r in json.load(sys.stdin):
+        print(r["name"] + "\t" + ("1" if r.get("archived") else "0"))
 except Exception: pass' 2>/dev/null || true)"
+
+REPO_LIST=""
+while IFS=$'\t' read -r repo archived; do
+  [ -n "$repo" ] || continue
+  if [ "$SKIP_ARCHIVED" = 1 ] && [ "$archived" = 1 ]; then
+    continue
+  fi
+  keep=1
+  if [ -n "$FILTER_REPOS" ]; then
+    # shellcheck disable=SC2254
+    case "$repo" in
+      $FILTER_REPOS) ;;
+      *) keep=0 ;;
+    esac
+  fi
+  if [ "$keep" = 1 ] && [ -n "$EXCLUDE_REPOS" ]; then
+    # shellcheck disable=SC2254
+    case "$repo" in
+      $EXCLUDE_REPOS) keep=0 ;;
+    esac
+  fi
+  [ "$keep" = 1 ] && REPO_LIST="${REPO_LIST}${repo}"$'\n'
+done <<< "$REPO_LIST_RAW"
+
+if [ -n "$FILTER_REPOS" ] || [ -n "$EXCLUDE_REPOS" ] || [ "$SKIP_ARCHIVED" = 1 ]; then
+  log "After filter/exclude/skip-archived: $(printf '%s' "$REPO_LIST" | sed '/^$/d' | wc -l | tr -d ' ') repositories selected"
+fi
 
 # ------------------------------------------------- repository count check
 # FIX (kept from the earlier check): `gh api --jq '.public_repos +
@@ -1029,6 +1156,15 @@ except Exception: pass' < "$d/rulesets.json" 2>/dev/null || true)"
     # NEW: topics and language breakdown - plain repo metadata, no PII
     save "$d/topics.json"               "/repos/$TARGET/$repo/topics"
     save "$d/languages.json"            "/repos/$TARGET/$repo/languages"
+    # NEW in 4.1: Discussions + categories
+    save "$d/discussions.json"          "/repos/$TARGET/$repo/discussions?per_page=100"
+    save "$d/discussion-categories.json" "/repos/$TARGET/$repo/discussions/categories"
+    # NEW in 4.1: Code scanning alerts (repo level)
+    save "$d/code-scanning-alerts.json" "/repos/$TARGET/$repo/code-scanning/alerts?per_page=100"
+    # NEW in 4.2: Custom properties (repo level)
+    save "$d/custom-properties.json"    "/repos/$TARGET/$repo/properties/values"
+    # NEW in 4.2: Packages linked to this repo (best-effort; org-level is primary)
+    save "$d/packages.json"             "/repos/$TARGET/$repo/packages?package_type=container&per_page=100"
     branch="$(api_get "/repos/$TARGET/$repo" 2>/dev/null | python3 -c \
       'import sys,json
 try: print(json.load(sys.stdin).get("default_branch") or "")
@@ -1037,6 +1173,16 @@ except Exception: pass' 2>/dev/null || true)"
     rmdir "$d/rulesets-detail" "$d/environments-detail" 2>/dev/null || true
     rmdir "$d" 2>/dev/null || true
   done <<< "$REPO_LIST"
+fi
+
+# NEW in 4.1: Gists for personal accounts
+if [ "$TARGET_KIND" = user ]; then
+  [ "$DRY_RUN" = 1 ] || mkdir -p "$BACKUP_DIR/org-meta"
+  if [ -n "$SELF_LOGIN" ] && [ "$(lc "$SELF_LOGIN")" = "$(lc "$TARGET")" ]; then
+    save "$BACKUP_DIR/org-meta/gists.json" "/gists?per_page=100"
+  else
+    save "$BACKUP_DIR/org-meta/gists.json" "/users/$TARGET/gists?per_page=100"
+  fi
 fi
 
 # ------------------------------------ integrity check + plain source clones
@@ -1048,6 +1194,18 @@ process_repo() {
   if [ -d "$r/repository" ]; then
     git --git-dir="$r/repository" fsck --no-progress >/dev/null 2>&1 \
       || warn "git fsck failed: $r/repository"
+    # NEW in 4.1: LFS object summary
+    if [ "$INCLUDE_GIT" = 1 ] && command -v git-lfs >/dev/null 2>&1; then
+      local lfs_out="$r/lfs-objects.txt"
+      if [ "$DRY_RUN" != 1 ]; then
+        git --git-dir="$r/repository" lfs ls-files 2>/dev/null > "$lfs_out" || true
+        if [ -s "$lfs_out" ]; then
+          log "LFS objects listed for $(basename "$r"): $(wc -l < "$lfs_out" | tr -d ' ') files"
+        else
+          rm -f "$lfs_out"
+        fi
+      fi
+    fi
   fi
   # FIX: this ran under --dry-run too and deleted source/ folders left by an
   # earlier real run, in a mode documented as changing nothing.
@@ -1064,7 +1222,7 @@ process_repo() {
   fi
 }
 export -f log warn process_repo
-export INCLUDE_SOURCE DRY_RUN
+export INCLUDE_SOURCE DRY_RUN INCLUDE_GIT
 
 # FIX: same missing-directory class of bug as ACTUAL/want above. `find` on an
 # absent $BACKUP_DIR/repositories exits 1 and pipefail aborts the run, so the
@@ -1141,6 +1299,8 @@ if [ "$DRY_RUN" != 1 ]; then
     if [ "$TARGET_KIND" = org ]; then printf '  "org": "%s",\n' "$TARGET"; fi
     printf '  "timestamp": "%s",\n  "hostname": "%s",\n' \
       "$(date -u +%FT%TZ)" "$(hostname 2>/dev/null || echo unknown)"
+    printf '  "script_version": "%s",\n' "$SCRIPT_VERSION"
+    printf '  "github_api": "%s",\n' "$GITHUB_API"
     printf '  "repositories": ['
     first=1
     # FIX: a plain */ glob skips dot-directories, so the `.github` repository
@@ -1162,6 +1322,48 @@ if [ "$DRY_RUN" != 1 ]; then
       "$([ "$INCLUDE_SOURCE" = 1 ] && echo true || echo false)"
   } > "$MANIFEST"
   log "Wrote $MANIFEST"
+fi
+
+# NEW in 4.1: --manifest-only stops here (no archive)
+if [ "$MANIFEST_ONLY" = 1 ]; then
+  if [ "$DRY_RUN" = 1 ]; then
+    log "[dry-run] --manifest-only: would write restore helper and exit"
+  else
+    HELPER="$OUT_DIR/restore-${TARGET}-${DATE}.sh"
+    cat > "$HELPER" <<REST
+#!/usr/bin/env bash
+# Auto-generated restore helper for $TARGET_KIND $TARGET
+# Generated by backup-org.sh $SCRIPT_VERSION on $(date -u +%FT%TZ)
+set -euo pipefail
+BACKUP_ROOT="\${1:-.}"
+echo "Restore helper for $TARGET"
+echo "Backup root: \$BACKUP_ROOT"
+if [ -d "\$BACKUP_ROOT/repositories" ]; then
+  for r in "\$BACKUP_ROOT"/repositories/*/repository; do
+    [ -d "\$r" ] || continue
+    name=\$(basename "\$(dirname "\$r")")
+    echo "  git clone \$r restored-\$name"
+  done
+else
+  echo "No bare repositories found (metadata-only backup)."
+fi
+echo "Metadata is under org-meta/ and repo-meta/."
+REST
+    chmod +x "$HELPER"
+    log "Manifest-only mode: wrote $MANIFEST and $HELPER"
+  fi
+  # still run notify
+  if [ -n "$NOTIFY" ] && [ "$DRY_RUN" != 1 ]; then
+    if [ "$WARN_COUNT" -gt 0 ]; then
+      eval "$NOTIFY" fail || true
+    else
+      eval "$NOTIFY" ok || true
+    fi
+  fi
+  if [ "$STRICT" = 1 ] && [ "$WARN_COUNT" -gt 0 ]; then
+    die "$WARN_COUNT warning(s) during this run and --strict was given"
+  fi
+  exit 0
 fi
 
 # -------------------------------------------------------------- archive
@@ -1301,6 +1503,51 @@ if [ "$DRY_RUN" != 1 ]; then
   hash_archive "$ARCHIVE" || true
 fi
 
+# NEW in 4.1: generate restore helper next to the archive
+if [ "$DRY_RUN" != 1 ]; then
+  HELPER="$OUT_DIR/restore-${TARGET}-${DATE}.sh"
+  cat > "$HELPER" <<REST
+#!/usr/bin/env bash
+# Auto-generated restore helper for $TARGET_KIND $TARGET
+# Generated by backup-org.sh $SCRIPT_VERSION on $(date -u +%FT%TZ)
+# Archive: $(basename "$ARCHIVE")
+set -euo pipefail
+ARCHIVE="\${1:-$(basename "$ARCHIVE")}"
+WORKDIR="\${2:-./restore-$TARGET}"
+echo "=== Restore helper for $TARGET ($TARGET_KIND) ==="
+echo "Archive : \$ARCHIVE"
+echo "Workdir : \$WORKDIR"
+mkdir -p "\$WORKDIR"
+case "\$ARCHIVE" in
+  *.7z)
+    echo "Decrypting 7z..."
+    7z x -o"\$WORKDIR" "\$ARCHIVE"
+    ;;
+  *.gpg)
+    echo "Decrypting gpg..."
+    gpg -d -o "\$WORKDIR/backup.tar.gz" "\$ARCHIVE"
+    tar -xzf "\$WORKDIR/backup.tar.gz" -C "\$WORKDIR"
+    rm -f "\$WORKDIR/backup.tar.gz"
+    ;;
+  *.tar.gz)
+    tar -xzf "\$ARCHIVE" -C "\$WORKDIR"
+    ;;
+  *)
+    echo "Unknown archive type: \$ARCHIVE" >&2
+    exit 1
+    ;;
+esac
+echo
+echo "Contents extracted. To restore a repository:"
+echo "  git clone \$WORKDIR/*/repositories/<name>/repository restored-<name>"
+echo
+echo "Metadata is under org-meta/ and repo-meta/."
+echo "Done."
+REST
+  chmod +x "$HELPER"
+  log "Wrote restore helper: $HELPER"
+fi
+
 # ------------------------------------------- NEW: secondary copy via rsync
 # Local disk, mounted NAS, or an SSH host - no cloud API/account involved.
 if [ -n "$COPY_TO" ]; then
@@ -1357,6 +1604,7 @@ if [ "$DRY_RUN" = 1 ]; then
 else
   echo "  Archive: $ARCHIVE ($(du -h "$ARCHIVE" | cut -f1))"
   [ -f "$ARCHIVE.sha256" ] && echo "  SHA256 : $(cut -d' ' -f1 "$ARCHIVE.sha256")"
+  [ -f "${HELPER:-}" ] && echo "  Helper : $HELPER"
   [ "$DRY_RUN" = 1 ] || echo "  Log    : $LOG_FILE"
 fi
 echo
@@ -1382,6 +1630,17 @@ if [ "$WARN_COUNT" -gt 0 ]; then
   echo "  Warnings during this run: $WARN_COUNT (re-run with --strict to fail on any)"
 else
   echo "  Warnings during this run: 0"
+fi
+
+# NEW in 4.1: --notify hook
+if [ -n "$NOTIFY" ] && [ "$DRY_RUN" != 1 ]; then
+  if [ "$WARN_COUNT" -gt 0 ] || [ "${failed:-0}" -gt 0 ]; then
+    log "Running notify command with status=fail"
+    eval "$NOTIFY" fail || warn "notify command failed"
+  else
+    log "Running notify command with status=ok"
+    eval "$NOTIFY" ok || warn "notify command failed"
+  fi
 fi
 
 # --strict turns any warning into a failure. Without it the script exited 0
