@@ -3,6 +3,14 @@
 This file records which parts of the repository were written or changed with AI assistance, so that
 AI involvement is visible in the repository itself and not only through commit authorship.
 
+## 2026-12-26 - eol: discontinue the project
+
+**AI ile yazıldı.** **Tool:** Claude (Anthropic), at the maintainer's request.
+
+- Commit "docs: discontinuation warnings": README, INSTALL, SECURITY, CONTRIBUTING.
+- Commit "eol: disable code and workflows": outside `archived/`, added early exits to mcfunction, shell, batch, Python, JS and Java mod entry points; disabled workflow jobs and composite actions.
+- Not performed: no build, no Minecraft server. Static syntax checks only.
+
 ## 2026-12-17 - fix: audit-driven backup, release and datapack policy gaps
 
 **Tool:** Arena.ai Agent Mode, at the maintainer's request.

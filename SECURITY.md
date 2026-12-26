@@ -1,3 +1,11 @@
+> [!CAUTION]
+> **Bu proje durdurulmuştur. Bakımı yapılmıyor, kullanmayın.**
+> **This project is discontinued and unmaintained. Do not use it.**
+> Kod ve iş akışları bilerek devre dışı bırakıldı. Eski sürümler ve release dosyaları bu durdurmayı içermez.
+> Code and workflows are intentionally disabled. Older commits and release files do not include this stop.
+>
+> _AI ile yazıldı._
+
 # Security Policy
 
 > [!CAUTION]
