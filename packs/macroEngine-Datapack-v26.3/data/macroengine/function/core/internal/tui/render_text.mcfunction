@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/tui/render_text [INTERNAL]
 # Renders macroengine:tui in.text (with %tokens%, in.args) into the plain string macroengine:tui t.
 # Leaves t unset when in.text is missing or the template is invalid.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Vortex player module — advancement relay for 'interact_smoker'.
 # Advancements can only reward plain functions, so this entry exists to
 # forward the trigger into the internal dispatch tag, which other packs

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/themed_body [MACRO]
 $data modify storage vortex:dialog_theme args.text set value $(text)
 data modify storage vortex:dialog_theme args.width set value 300

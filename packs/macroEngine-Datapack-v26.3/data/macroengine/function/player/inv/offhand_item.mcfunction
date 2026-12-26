@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:player/inv/offhand_item
 # Runs a command/function for each player in @a whose offhand

@@ -35,6 +35,7 @@ public class DeathPointMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         settings = SettingsFile.loadOrCreate(FabricLoader.getInstance().getConfigDir().resolve("death-point.json"), LOGGER);
 
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, damageSource) -> {

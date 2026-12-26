@@ -1,4 +1,5 @@
 """Verify the archived EOL candidates remain intact; no game runtime."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import hashlib
 import json
 import unittest

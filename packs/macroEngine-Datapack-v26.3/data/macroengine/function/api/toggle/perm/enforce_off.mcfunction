@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/perm/enforce_off
 # Turn permission enforcement OFF: every api/perm/require and api/perm/check passes for everybody.
 # systems/cmd_gate (stored-string commands) is strict and keeps enforcing cmd.dynamic.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Sets #ok=1 if guikit:in.menu exists in lib (and reg)
 scoreboard players set #ok guikit.const 0
 execute unless data storage guikit:in menu run return 0

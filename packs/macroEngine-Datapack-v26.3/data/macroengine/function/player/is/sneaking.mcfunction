@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:player/is/sneaking
 # Checks whether a named player is currently sneaking.

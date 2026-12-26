@@ -9,6 +9,7 @@ worth pinning down with a test rather than a comment.
 Run:  python3 tools/test_split_guard.py
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import sys
 import tempfile

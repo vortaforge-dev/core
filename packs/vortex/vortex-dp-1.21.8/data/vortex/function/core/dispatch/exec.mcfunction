@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:core/dispatch/exec [MACRO]
 # THE ONLY file in vortex that executes $function $(func).

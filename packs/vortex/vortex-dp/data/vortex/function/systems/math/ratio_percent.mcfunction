@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/math/ratio_percent [MACRO]
 # Computes what percent part is of total (integer, rounds toward zero).

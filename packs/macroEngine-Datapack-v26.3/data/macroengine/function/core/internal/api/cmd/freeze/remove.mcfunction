@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/cmd/freeze/internal/remove  [INTERNAL]
 # Runs AS the player being unfrozen.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 execute unless data storage vf_macro:string build_list[0] run scoreboard players set #vf_macro.resolve_done vf_macro 1
 

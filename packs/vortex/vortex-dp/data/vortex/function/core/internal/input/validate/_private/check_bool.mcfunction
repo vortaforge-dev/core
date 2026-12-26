@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/input/validate/_private/check_bool  [INTERNAL]
 # ======================================================================================

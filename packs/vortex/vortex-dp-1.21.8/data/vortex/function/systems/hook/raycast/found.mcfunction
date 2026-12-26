@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Block found!
 # Increment hook.placed scoreboard
 execute if data storage vortex:engine modules{hook:0b} run return 0

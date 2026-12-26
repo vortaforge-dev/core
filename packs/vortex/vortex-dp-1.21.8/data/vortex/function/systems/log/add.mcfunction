@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/log/add (internal)
 # Called by error/warn/info/debug — do not call directly.
 # Appends to the 30-entry ring buffer in vortex:engine log_display.

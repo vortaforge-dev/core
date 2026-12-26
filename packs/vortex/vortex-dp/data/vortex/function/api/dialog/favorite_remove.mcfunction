@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/favorite_remove [MACRO]
 $data modify storage vortex:dialog_favorites args set value {key:"$(key)"}
 function vortex:core/internal/dialog/context

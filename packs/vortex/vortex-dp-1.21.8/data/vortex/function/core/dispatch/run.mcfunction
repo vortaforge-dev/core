@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:core/dispatch/run
 # Central function dispatch hub — called via #vortex:internal/dispatch.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/action_execute
 data modify storage vortex:dialog_dispatch stack[-1].result set value 0
 execute if data storage vortex:dialog_dispatch stack[-1].current{type:"function"} store result storage vortex:dialog_dispatch stack[-1].result int 1 run function vortex:core/internal/dialog/action_function with storage vortex:dialog_action

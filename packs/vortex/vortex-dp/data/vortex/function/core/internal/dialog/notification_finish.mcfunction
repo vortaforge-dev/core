@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/notification_finish [MACRO]
 $data modify storage vortex:dialog_notification resume set from storage vortex:dialog_db players.p$(id).notify_return
 $data modify storage vortex:dialog_db players.p$(id).notify_return set value {}

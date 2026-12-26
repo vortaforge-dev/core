@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Fill guikit:work queue with interactive widgets on current page from lib
 data modify storage guikit:work queue set value []
 execute unless data storage guikit:ctx menu run return 0

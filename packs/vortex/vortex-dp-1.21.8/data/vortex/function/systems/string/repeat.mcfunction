@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/string/repeat
 # Repeats a single character (char) exactly `count` times (1–16).
 # Params: char (single character), count (integer 1–16)

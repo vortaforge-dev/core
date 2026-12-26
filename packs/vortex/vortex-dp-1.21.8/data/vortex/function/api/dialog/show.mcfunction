@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/show
 execute unless entity @s[type=minecraft:player] run return 0
 execute store result score #owner vortex.dialog_tmp run data get storage vortex:dialog_work owner

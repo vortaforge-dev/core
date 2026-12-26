@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/perm/group/remove [MACRO]  INPUT: $(player) $(group)
 # Removes an online player from a group: drops the group.<group> tag and
 # the perm.<name> tag of every permission in the group. KNOWN LIMIT: if

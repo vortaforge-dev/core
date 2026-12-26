@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/force_apply
 # Actually performs the force re-init: drops the loaded flag and
 # re-runs the full init pipeline, discarding any live engine state

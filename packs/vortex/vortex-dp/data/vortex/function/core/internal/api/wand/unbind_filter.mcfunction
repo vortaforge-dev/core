@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/wand/unbind_filter
 # Write back entries from _wand_unbinds that do not match _wand_filter_tag.
 

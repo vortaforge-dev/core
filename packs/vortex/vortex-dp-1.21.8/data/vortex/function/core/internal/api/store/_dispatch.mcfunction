@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/store/_dispatch [INTERNAL]
 # Sets tmp.val from tmp.nm, or leaves it unset when the token is unknown.
 execute if data storage vortex:store tmp{nm:"nl"} run data modify storage vortex:store tmp.val set value "\n"

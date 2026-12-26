@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:world/time/phase
 # not exist on 1.21.8. The ranges below (0..23999) need ticks-into-day, i.e.
 # the older `daytime` argument.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Copy the action list and start the bounded iterator.
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run data modify storage tunnelscript_core:work actions set from storage tunnelscript:in actions

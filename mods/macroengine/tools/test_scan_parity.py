@@ -10,6 +10,7 @@ quietly when someone edits one and forgets the other.
 This test fails when they disagree, so the mirror cannot silently become stale.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import re
 import unittest

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/dbg/clear
 # Empties dbg.out and dbg.err. Caller: vortex.admin tag required.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

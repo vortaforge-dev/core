@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/perm/trigger/check_bind
 execute unless data storage vortex:engine _ptd_binds[0] run return 0
 

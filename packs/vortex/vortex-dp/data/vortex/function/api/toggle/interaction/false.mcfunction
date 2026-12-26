@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/interaction/false — Disable the interaction (IE) module
 
 execute unless entity @s[tag=vortex.admin] run return 0

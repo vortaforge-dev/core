@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/log/warn
 # Usage: $function vortex:systems/log/warn {message:"[System] Something suspicious"}
 # Level: 2

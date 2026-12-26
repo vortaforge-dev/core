@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/on_jump
 # Binds a function or command to the "jumped" event.
 #

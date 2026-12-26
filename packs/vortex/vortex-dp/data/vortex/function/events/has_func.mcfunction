@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:events/has_func
 # Checks whether one specific function is registered for an event (events/has only says

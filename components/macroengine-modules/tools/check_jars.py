@@ -20,6 +20,7 @@ Run:  python3 tools/check_jars.py [--dist build/dist]
 Exit: 0 every jar is a loadable mod; 1 otherwise.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import json

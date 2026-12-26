@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Consume clist[] one command at a time and run it through the command block.
 # Bounded by #counter (max_actions); finite recursion, never an auto-loop.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/show
 # Reads a global value (api/store/get) and prints it to @s with tellraw.
 #

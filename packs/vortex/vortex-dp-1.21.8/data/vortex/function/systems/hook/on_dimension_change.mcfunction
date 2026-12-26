@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/on_dimension_change
 # Advancement reward: runs when changed_dimension triggers.
 # @s = player who changed dimension

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Cooldown gate. Sets #allowed (tunnelscript.vars) to 1 when allowed, else 0.
 # A cooldown_max of 0 or less disables the gate.

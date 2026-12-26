@@ -5,6 +5,7 @@ here (they run in the normal repository suite) so the archived harness cannot
 be quietly edited into something unsafe if it is ever restored. No Minecraft
 server is started: the "server" is a plain Python process that only opens a
 TCP socket."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import os
 import subprocess
 import sys

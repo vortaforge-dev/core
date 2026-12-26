@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/scan_deny
 # INPUT  macroengine:text: s, tbl (name of a table in macroengine:text_map)
 # RETURN 1 if any character of s is a key of that table, else 0.

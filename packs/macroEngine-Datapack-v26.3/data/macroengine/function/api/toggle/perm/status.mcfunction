@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/perm/status
 # Prints the permission switches to @s (enforcement, per-command permissions, default).
 

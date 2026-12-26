@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/copy [MACRO]
 # Copies one NBT value to another place.
 # Input (macro args): from, from_path, to, to_path   (from/to are storage ids)

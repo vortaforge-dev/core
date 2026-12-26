@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Show a summary of captured minecart inputs. Full log: storage tunnelscript:minecart log[].
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run tellraw @s [{"text":"[TunnelScript] Minecart input history","color":"aqua","bold":true}]

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/split
 # INPUT  vortex:text: s, sep (strings; "" splits into characters),
 #          n (int, optional: 0 all, +n first n separators, -n last n separators),

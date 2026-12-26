@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper core uninstall.
 # Reverses everything core/load.mcfunction + core/meta_init.mcfunction set up.
 # Safe to run even if RTWrapper was never loaded (all removes are unconditional

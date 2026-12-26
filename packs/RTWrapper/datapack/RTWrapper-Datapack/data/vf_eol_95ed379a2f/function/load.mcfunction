@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage vf_eol_95ed379a2f:lifecycle initialized run scoreboard objectives add vfE95ed379a2f dummy
 data modify storage vf_eol_95ed379a2f:lifecycle initialized set value 1b
 scoreboard players add #ticks vfE95ed379a2f 0

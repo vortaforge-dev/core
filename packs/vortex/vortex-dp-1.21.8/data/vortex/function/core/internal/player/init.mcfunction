@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Vortex player module — init (load step 3 of 3).
 # Starts the two loops and registers every scoreboard the module reads from.
 # Objective names are the module's stable interface (hooks and other systems

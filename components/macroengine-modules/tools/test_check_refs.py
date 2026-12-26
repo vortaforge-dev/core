@@ -23,6 +23,7 @@ Run: python3 tools/test_check_refs.py
 """
 
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import pathlib

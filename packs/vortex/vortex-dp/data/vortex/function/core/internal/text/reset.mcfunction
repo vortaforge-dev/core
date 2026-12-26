@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/reset
 # Drops the working buffers of the text module. Callers copy their result out first.
 data remove storage vortex:text s

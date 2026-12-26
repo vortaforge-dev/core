@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/player/add_var_clamped [MACRO] [INTERNAL]
 # $(player), $(key) validated; #ext_pv_d / _min / _max prepared by player/var/add_clamped.

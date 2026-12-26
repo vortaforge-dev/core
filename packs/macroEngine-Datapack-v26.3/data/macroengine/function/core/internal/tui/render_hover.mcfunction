@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/tui/render_hover [INTERNAL]
 # Renders macroengine:tui in.hover (with %tokens%, in.args) into the plain string macroengine:tui h.
 # Falls back to "Click to run" when in.hover is missing or invalid.

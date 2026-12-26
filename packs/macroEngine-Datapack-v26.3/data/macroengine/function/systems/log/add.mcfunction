@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/log/add (internal)
 # Called by error/warn/info/debug — do not call directly.
 # Appends to the 30-entry ring buffer in macroengine:engine log_display.

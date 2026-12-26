@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/text/bool [MACRO]
 # Prints an NBT boolean or 0/1 as "yes" / "no".

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/internal/api/cmd/other/multi_cmd/exec_object
 # Evaluates the entry's condition, then dispatches.

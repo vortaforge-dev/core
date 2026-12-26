@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/input/int_to_score [MACRO] [INTERNAL]
 # $(s) is a string that already passed input/validate/check (optional '-', digits only)

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/tui/header - title bar for @s, same look as api/toggle/show
 #
 # INPUT vortex:tui in:  text (string with %tokens%, required), args (optional)

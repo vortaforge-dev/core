@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/rng/pick [MACRO]
 # Chooses one element uniformly at random from a list.

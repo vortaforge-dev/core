@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/perm/group/assign [MACRO]  INPUT: $(player) $(group)
 # Puts an online player into a group: adds the group.<group> tag and one
 # perm.<name> tag per permission in the group, which is exactly what

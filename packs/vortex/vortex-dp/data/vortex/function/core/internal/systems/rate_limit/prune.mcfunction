@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/rate_limit/prune — Remove hits outside the sliding window [MACRO]
 # Input: $(rule_key), vortex:rate_limit.prune_before (int, from evaluate)
 #

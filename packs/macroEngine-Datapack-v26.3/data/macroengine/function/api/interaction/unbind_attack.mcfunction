@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/interaction/unbind_attack [MACRO]
 execute if data storage macroengine:engine modules{interaction:0b} run return 0
 execute unless data storage macroengine:engine interaction_binds.attack[0] run return 0

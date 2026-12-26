@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/catalog_sorted [MACRO]
 $data modify storage vortex:dialog_sort model set value {title:$(title),size:$(size),page:$(page),items:$(items)}
 $data modify storage vortex:dialog_sort descending set value $(descending)

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Run one script from a public VortaForge checkout in the selected working directory."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import importlib.util
 import json
 import os

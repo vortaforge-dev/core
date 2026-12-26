@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /scoreboard.
 # Parameter order: category, action, subject, objective, value, operation, source, source_objective
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

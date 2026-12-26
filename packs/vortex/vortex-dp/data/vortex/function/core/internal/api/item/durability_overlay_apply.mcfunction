@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/item/durability_overlay_apply
 # Internal — do not call directly. Second pass of api/item/durability_overlay.
 # Expects: {player:"...",slot:"...",vortex:{...}}

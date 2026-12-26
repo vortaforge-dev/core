@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/math/lerp_clamped [MACRO]
 execute if data storage vortex:engine modules{math:0b} run return 0
 $scoreboard players set $lc_a vortex.tmp $(a)

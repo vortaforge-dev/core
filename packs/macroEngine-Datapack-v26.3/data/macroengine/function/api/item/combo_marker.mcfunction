@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/item/combo_marker
 #
 # Stamps a consecutive-use counter under minecraft:custom_data.macroengine.combo

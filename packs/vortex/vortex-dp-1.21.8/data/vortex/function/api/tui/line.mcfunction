@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/tui/line - one line of text for @s
 #
 # INPUT vortex:tui in:

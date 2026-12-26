@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/get/dimension [MACRO]
 data remove storage macroengine:output result
 $data modify storage macroengine:output result set from entity @a[name=$(player),limit=1] Dimension

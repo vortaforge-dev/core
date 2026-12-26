@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /setblock.
 # Provide contiguous parameters in this order:
 # pos, block, mode

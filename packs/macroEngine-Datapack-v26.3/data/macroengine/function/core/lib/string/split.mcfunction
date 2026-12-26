@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/split
 # Input:  macroengine:input string      — original string
 #         macroengine:input separator   — split delimiter (default " ", ""=each char)

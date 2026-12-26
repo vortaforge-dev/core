@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/color/internal/lerp_exec [MACRO]
 # Internal — called by api/color/lerp.
 # Reads macroengine:engine color.gradients.$(gradient)[$(step)] into output.

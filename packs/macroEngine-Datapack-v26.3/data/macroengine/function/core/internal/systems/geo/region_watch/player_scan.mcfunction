@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/region_watch/internal/player_scan
 # @s = the player to check
 # Reads coordinates to storage, then iterates all regions.

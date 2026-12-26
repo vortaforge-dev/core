@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/on_using_item
 # @s = player who triggered the event
 data modify storage vortex:engine _hook_fire_tmp set value {event:"using_item"}

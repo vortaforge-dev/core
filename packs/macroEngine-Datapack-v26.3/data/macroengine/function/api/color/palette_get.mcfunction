@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/color/palette_get [MACRO]
 # Reads a color alias from the runtime palette.
 #

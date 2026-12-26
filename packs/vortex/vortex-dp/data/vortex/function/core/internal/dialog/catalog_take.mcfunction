@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/catalog_take
 execute unless score #left vortex.dialog_tmp matches 1.. run return 0
 execute unless data storage vortex:dialog_catalog queue[0] run return 0

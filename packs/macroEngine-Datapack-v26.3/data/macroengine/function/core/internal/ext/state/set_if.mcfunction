@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:core/internal/ext/state/set_if [MACRO] [INTERNAL]
 # $(player), $(from), $(to) validated by core/state/set_if.

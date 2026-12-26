@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/lib/once/per_player_reset
 # Deletes the once_per_player record — function can run again.

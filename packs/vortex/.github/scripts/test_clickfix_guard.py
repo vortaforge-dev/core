@@ -1,4 +1,5 @@
 # AI-assisted: written with Claude (Anthropic); see the PR description and commit trailer.
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import os
 import sys
 import unittest

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/internal/evaluate — Sliding window core [MACRO]
 # Input: $(key), $(limit), $(window), $(hits) (array, not used directly here)
 #

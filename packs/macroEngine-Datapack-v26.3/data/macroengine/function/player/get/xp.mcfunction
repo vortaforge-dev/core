@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/get/xp [MACRO]
 data modify storage macroengine:output found set value 0b
 

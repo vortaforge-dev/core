@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Enqueue rtwrapper:api request for later processing.
 # Accepts either {cmd:"..."} or {type:"..."}; proc normalizes type -> cmd.
 execute if data storage rtwrapper:api request.cmd run data modify storage rtwrapper:runtime queue append from storage rtwrapper:api request

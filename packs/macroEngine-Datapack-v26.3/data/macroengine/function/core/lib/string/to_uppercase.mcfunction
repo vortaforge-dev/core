@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/to_uppercase
 # Fast variant — covers a-z only (faster)
 # Input:  macroengine:input string — string to convert

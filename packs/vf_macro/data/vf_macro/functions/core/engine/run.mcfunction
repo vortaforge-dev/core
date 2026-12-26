@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 scoreboard objectives add vf_macro dummy
 scoreboard players set #vf_macro.skip vf_macro 0
 

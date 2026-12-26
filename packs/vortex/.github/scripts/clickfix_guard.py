@@ -12,6 +12,7 @@ through GITHUB_EVENT_PATH, never through shell interpolation.
 
 Default: ON (clickfix-guard.json "enabled": true). Dry run: CLICKFIX_DRY_RUN=1.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import html
 import json
 import os

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/push [MACRO]
 execute store result score #depth vortex.dialog_tmp run data get storage vortex:dialog_db players.p$(id).history
 execute if score #depth vortex.dialog_tmp matches 16.. run return 0

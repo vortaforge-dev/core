@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 data modify storage vf_macro:internal cur_key set from storage vf_macro:internal expand_keys[0]
 data remove storage vf_macro:internal expand_keys[0]

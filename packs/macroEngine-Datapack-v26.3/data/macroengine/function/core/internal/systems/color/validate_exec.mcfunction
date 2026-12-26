@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/color/internal/validate_exec [MACRO]
 # Internal — called by api/color/validate.
 # Sets macroengine:output result to 1b if $(color) is a known named color,

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/geo/region_watch/unregister
 # Deletes a registered region. Player state scores are not cleared

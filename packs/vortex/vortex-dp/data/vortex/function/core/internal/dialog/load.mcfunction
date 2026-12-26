@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/load
 scoreboard objectives add vortex.dialog_id dummy
 scoreboard objectives add vortex.dialog_sys dummy

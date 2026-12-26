@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/block/validate
 # Asks whether an operation would be allowed, without doing it.
 # INPUT  macroengine:input id, x, y, z, slot (optional), item (optional), op ("insert" default,

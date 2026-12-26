@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/log/info
 # Usage: $function macroengine:systems/log/info {message:"[System] Something happened"}
 # Level: 3

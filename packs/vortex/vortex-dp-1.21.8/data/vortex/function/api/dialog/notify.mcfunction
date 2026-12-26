@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/notify [MACRO]
 $data modify storage vortex:dialog_notification entry set value {title:$(title),body:$(body),width:$(width)}
 execute store result score #notify_width vortex.dialog_tmp run data get storage vortex:dialog_notification entry.width

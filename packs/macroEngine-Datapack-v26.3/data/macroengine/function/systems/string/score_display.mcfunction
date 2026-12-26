@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/string/score_display
 # Sends a formatted label: value line from a scoreboard objective.

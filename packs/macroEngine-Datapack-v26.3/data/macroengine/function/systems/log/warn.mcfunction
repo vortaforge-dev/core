@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/log/warn
 # Usage: $function macroengine:systems/log/warn {message:"[System] Something suspicious"}
 # Level: 2

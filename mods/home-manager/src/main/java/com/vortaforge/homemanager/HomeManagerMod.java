@@ -47,6 +47,7 @@ public class HomeManagerMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         settings = SettingsFile.loadOrCreate(FabricLoader.getInstance().getConfigDir().resolve("home-manager.json"), LOGGER);
 
         ServerLifecycleEvents.SERVER_STARTED.register(this::load);

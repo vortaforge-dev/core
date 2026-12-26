@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/check — Sliding window check + consume [MACRO]
 #
 # The core API call. Checks whether the key is under its configured limit

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/gamerule/internal/persist [MACRO]
 # Writes the normalized rule name + value into macroengine:engine gamerules compound.
 # Called exclusively by macroengine:api/gamerule/set — do NOT call directly.

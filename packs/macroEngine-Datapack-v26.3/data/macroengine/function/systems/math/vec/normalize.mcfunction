@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/math/vec/normalize
 # Scales vector to unit length (×1000 fixed-point).

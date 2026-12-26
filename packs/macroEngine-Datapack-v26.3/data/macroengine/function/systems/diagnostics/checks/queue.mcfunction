@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/diagnostics/checks/queue
 # Internal: called by systems/diagnostics/collect. Reads the work queue size and the applied cap.
 # Codes: queue.over_cap  queue.not_draining:sys_queue_off

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/config/_set_lookup [MACRO, INTERNAL]
 # $(key) already passed safe_name. It only READS the schema here; a key that is not a schema entry
 # (including dotted paths into an entry) leaves config_sc without a type and nothing is written.

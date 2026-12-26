@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ============================================================
 # vortex:systems/uuid/cache_clear
 # Clears all cache (all entries saved with uuid/store)

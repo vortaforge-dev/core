@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/block/list
 # Prints the registered custom blocks to @s.
 execute if data storage vortex:engine modules{block:0b} run return 0

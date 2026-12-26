@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/internal/api/cmd/other/multi_cmd/cleanup_cond_depth_one [MACRO]
 # INPUT: $(d) — one nesting depth level

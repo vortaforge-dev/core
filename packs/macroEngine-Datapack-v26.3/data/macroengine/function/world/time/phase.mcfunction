@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:world/time/phase — 26.3 World Clocks
 execute store result score $tp_t macroengine.tmp run time query minecraft:day
 execute store result storage macroengine:output daytime int 1 run scoreboard players get $tp_t macroengine.tmp

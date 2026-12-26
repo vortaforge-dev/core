@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/stats
 data modify storage vortex:dialog_stats snapshot set value {global:{},player:{}}
 function vortex:core/internal/dialog/event_context

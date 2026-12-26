@@ -1,3 +1,4 @@
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import importlib.util,json,pathlib,tempfile,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[2];spec=importlib.util.spec_from_file_location('eol',ROOT/'archived/eol-kit/eol.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class EOL(unittest.TestCase):

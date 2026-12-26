@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:core/internal/systems/hook/on_brewed_potion [INTERNAL]
 # Advancement reward. @s = the player who takes a potion out of a brewing stand.

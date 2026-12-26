@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/fiber/internal/resume_exec [MACRO]
 # INPUT: $(id), $(func)
 # Fed from _fib_cur.

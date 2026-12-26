@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/cb/apply_defaults
 # Fills in missing x/y/z fields before the macro call.
 execute unless data storage vortex:input cb.x run data modify storage vortex:input cb.x set value 0

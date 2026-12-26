@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/unload
 # Removes every storage entry owned by the text module.
 data remove storage macroengine:text s

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/config/_get_exec [MACRO, INTERNAL]
 # Only keys present in the schema are readable; a dotted path into a schema entry has no type and is refused.
 data remove storage macroengine:engine config_sc

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/auto_refresh_configure
 function vortex:api/dialog/auto_refresh_stop
 execute unless data storage vortex:dialog_work view.callback run return 0

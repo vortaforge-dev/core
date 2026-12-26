@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:world/entity/count [MACRO]
 scoreboard players set $ent_count vortex.tmp 0
 $execute as @e[type=$(type),tag=$(tag)] run scoreboard players add $ent_count vortex.tmp 1

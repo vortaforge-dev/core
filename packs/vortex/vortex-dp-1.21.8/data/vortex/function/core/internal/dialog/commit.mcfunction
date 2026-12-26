@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/commit [MACRO]
 $data modify storage vortex:dialog_db players.p$(id).frame set from storage vortex:dialog_work
 $data modify storage vortex:dialog_db players.p$(id).view set from storage vortex:dialog_work view

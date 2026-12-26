@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Normalise request shape, then prepare dispatch.
 # Supported request shapes:
 #   {cmd:"tp", params:{target:"@s", x:"0", y:"80", z:"0"}}

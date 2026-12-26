@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/string/to_lowercase
 # Fast variant — covers A-Z only (faster)
 # Input:  vortex:input string — string to convert

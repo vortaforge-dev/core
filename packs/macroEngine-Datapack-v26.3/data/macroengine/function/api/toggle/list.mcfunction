@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/list
 # Prints the enabled/disabled state of all DL modules.
 #

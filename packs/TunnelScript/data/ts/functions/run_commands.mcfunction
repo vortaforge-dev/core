@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Run many commands in one pass. Input: storage tunnelscript:in
 #   { "commands": [ "say one", "say two" ] }

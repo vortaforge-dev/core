@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/rng/dice [MACRO]
 # Rolls one die with N sides (1..sides), using the seeded generator.

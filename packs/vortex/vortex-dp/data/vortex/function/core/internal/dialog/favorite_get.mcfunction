@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/favorite_get [MACRO]
 data modify storage vortex:dialog_favorites result set value {}
 data modify storage vortex:dialog_favorites found set value 0b

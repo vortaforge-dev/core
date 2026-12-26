@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/container/_pos [INTERNAL, MACRO: x, y, z (input key names)]
 # Validates three coordinate keys of vortex:input as ints in world range.
 # RETURN 1 valid, 0 invalid.

@@ -16,6 +16,7 @@ public class RTWrapper implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         CommandRegistrationCallback.EVENT.register(
                 (dispatcher, registryAccess, environment) -> RTWrapperCommand.register(dispatcher));
 

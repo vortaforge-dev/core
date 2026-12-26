@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # guikit :: api/open
 # Input: storage guikit:in {menu:"id", page:0, timer:N}
 # Block menus: lib menus.<id>.container is chest|barrel|… and pos:[x,y,z]

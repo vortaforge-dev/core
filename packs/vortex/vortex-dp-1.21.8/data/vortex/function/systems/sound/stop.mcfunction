@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/sound/stop
 # Stops a specific sound (and category) on a target selector.
 #

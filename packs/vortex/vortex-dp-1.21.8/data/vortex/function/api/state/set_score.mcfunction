@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/state/set_score
 # Sets a player's integer state on the vortex.state scoreboard.
 # Usage: $function vortex:api/state/set_score {value:1}

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/internal/api/cmd/other/multi_cmd/cond_all_enter [MACRO]
 # INPUT: $(d) — nesting depth, used to build depth-indexed storage keys

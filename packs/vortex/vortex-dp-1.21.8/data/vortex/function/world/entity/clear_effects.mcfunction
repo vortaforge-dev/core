@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:world/entity/clear_effects
 # Clears all active potion effects from entities matching type+tag.

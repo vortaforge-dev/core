@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/cooldown/extend [MACRO]
 execute store result score $ce_base macroengine.tmp run scoreboard players get $epoch macroengine.time
 scoreboard players operation $ce_exp macroengine.tmp = $ce_base macroengine.tmp

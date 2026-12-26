@@ -21,6 +21,7 @@ Run:  python3 tools/check_manifest_parity.py [--dist build/dist] [--manifest mod
 Exit: 0 exact match; 1 mismatch; 2 environment error.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import json

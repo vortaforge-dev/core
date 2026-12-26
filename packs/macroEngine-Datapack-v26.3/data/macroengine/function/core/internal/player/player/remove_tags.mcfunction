@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — drop all state tags before this tick's
 # detection runs. Tags are re-added below when their condition holds.
 

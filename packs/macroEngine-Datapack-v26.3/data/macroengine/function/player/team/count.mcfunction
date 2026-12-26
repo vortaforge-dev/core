@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/team/count [MACRO]
 scoreboard players set $team_cnt macroengine.tmp 0
 $execute as @a[team=$(team)] run scoreboard players add $team_cnt macroengine.tmp 1

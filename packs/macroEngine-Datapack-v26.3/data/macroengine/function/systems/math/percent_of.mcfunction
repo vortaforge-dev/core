@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/math/percent_of [MACRO]
 # Computes percent% of value (integer division, rounds toward zero).

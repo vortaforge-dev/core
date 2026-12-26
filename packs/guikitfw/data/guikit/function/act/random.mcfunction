@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage guikit:act w.random.rewards[0] run return 0
 scoreboard players set #sum guikit.tmp 0
 data modify storage guikit:work rewards set from storage guikit:act w.random.rewards

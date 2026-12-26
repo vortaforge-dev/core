@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:tui/button - clickable [ label ] for @s that runs a function
 #
 # INPUT macroengine:tui in:

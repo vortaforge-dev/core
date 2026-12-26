@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:world/entity/internal/random_assign  [INTERNAL]
 # Called via "execute as @e[...] run function ..." — runs as each

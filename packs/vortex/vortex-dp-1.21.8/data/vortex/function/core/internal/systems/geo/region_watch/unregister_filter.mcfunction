@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/geo/region_watch/unregister_filter
 # Iterates _rw_src list.
 # Copies entries whose id does not match _rw_unbind_id to _rw_new.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/internal/init_online
 # @s = online player
 # Called once per online player during load to ensure pid is assigned.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /spreadplayers.
 # Provide contiguous parameters in this order:
 # center, spread_distance, max_range, height_mode, respect_teams, targets

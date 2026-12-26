@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/geo/as_nearby_player [MACRO]
 execute if data storage vortex:engine modules{geo:0b} run return 0
 $data modify storage vortex:engine _dispatch.func set value "$(func)"

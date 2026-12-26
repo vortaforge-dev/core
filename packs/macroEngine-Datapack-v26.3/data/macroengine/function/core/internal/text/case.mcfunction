@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/case [INTERNAL] maps every character of s through table macroengine:text tbl
 data remove storage macroengine:text err
 data remove storage macroengine:text out

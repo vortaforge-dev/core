@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/cb/seq_expand_loop
 # Pops first cmd from _cb_seq.cmds, computes its delay, pushes to queue.
 

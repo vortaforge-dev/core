@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:demo/hook_callback
 # Hook + callback: how processing bound through vortex:systems/hook still
 # runs when macro_function is OFF (macro off = the callback is the

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/queue/internal/exec_next
 # Pops work_queue[0] into _wq_job, removes it from the list,
 # then dispatches to the appropriate runner.

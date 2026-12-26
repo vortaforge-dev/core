@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cmd/time_of
 # Usage: /function vortex:api/cmd/time_of {clock:"vortex:test", action:"set", value:"12000"}
 # For action:"query", value is a time query argument: "gametime", a timeline

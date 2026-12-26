@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/var/swap [MACRO]
 $data modify storage macroengine:engine _swap.tmp set from storage macroengine:engine players.$(player_a).$(key)
 $data modify storage macroengine:engine players.$(player_a).$(key) set from storage macroengine:engine players.$(player_b).$(key)

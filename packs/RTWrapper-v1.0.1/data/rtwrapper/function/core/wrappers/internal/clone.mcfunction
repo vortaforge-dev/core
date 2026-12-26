@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /clone.
 # Provide contiguous parameters in this order:
 # begin, end, destination, mask_mode, clone_mode, filter

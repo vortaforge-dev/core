@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Raycast loop
 # Check if there is a non-air block at the current position
 

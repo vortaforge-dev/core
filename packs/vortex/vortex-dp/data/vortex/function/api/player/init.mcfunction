@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/init [MACRO]
 $execute unless data storage vortex:engine players.$(player) run data modify storage vortex:engine players.$(player) set value {}
 $execute unless data storage vortex:engine players.$(player).coins run data modify storage vortex:engine players.$(player).coins set value 0

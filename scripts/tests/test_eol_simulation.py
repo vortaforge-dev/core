@@ -1,4 +1,5 @@
 """Offline model of the exact generated lifecycle commands; not Minecraft runtime."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import json,re,unittest,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];FOLDER=ROOT/'archived/eol-candidates'

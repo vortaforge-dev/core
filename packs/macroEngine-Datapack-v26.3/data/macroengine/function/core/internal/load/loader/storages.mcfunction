@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/load/loader/storages
 # Initializes macroengine:engine storage fields that do not yet exist.
 # (moved from macroengine:core/internal/load/load/storages in v26.3 — load/ vs loader/

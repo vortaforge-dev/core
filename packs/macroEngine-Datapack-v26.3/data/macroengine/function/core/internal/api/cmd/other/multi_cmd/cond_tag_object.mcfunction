@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/cmd/other/multi_cmd/cond_tag_object
 # Object form. `has` defaults to 1b when omitted.
 

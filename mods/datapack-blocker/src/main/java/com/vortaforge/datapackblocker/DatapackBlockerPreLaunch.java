@@ -19,6 +19,7 @@ import java.util.Properties;
 public final class DatapackBlockerPreLaunch implements PreLaunchEntrypoint {
     @Override
     public void onPreLaunch() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         if (FabricLoader.getInstance().getEnvironmentType() != EnvType.SERVER) {
             return;
         }

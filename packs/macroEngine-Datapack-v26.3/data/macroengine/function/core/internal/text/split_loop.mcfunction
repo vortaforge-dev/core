@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/split_loop [INTERNAL] one segment per separator match
 execute unless data storage macroengine:text idx[0] run return 0
 execute store result score #tx_k macroengine.tmp run data get storage macroengine:text idx[0]

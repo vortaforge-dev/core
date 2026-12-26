@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# EOL: proje durduruldu (AI ile yazildi)
+echo "EOL: proje durduruldu (AI ile yazildi)" >&2
+exit 1
 # Lint the repository's Minecraft packs with the locked Spyglass language server.
 # No source files are rewritten and no Minecraft server is started.
 set -uo pipefail

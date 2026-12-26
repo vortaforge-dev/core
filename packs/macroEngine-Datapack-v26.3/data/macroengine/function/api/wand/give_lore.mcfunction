@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/wand/give_lore
 # Writes the wand with lore to mainhand (item replace).

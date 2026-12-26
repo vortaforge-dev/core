@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_addr [INTERNAL]
 # Builds macroengine:container tmp.k {x,y,z[,slot][,slot2][,tx,ty,tz]} from macroengine:input.
 # Every value is checked as a NUMBER first (see _num). RETURN 1 valid, 0 invalid.

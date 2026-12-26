@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/wand/internal/fire [MACRO]
 # Run the bind based on func or cmd field.
 

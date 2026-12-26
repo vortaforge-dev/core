@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/lifecycle
 data remove storage vortex:dialog_event route
 data remove storage vortex:dialog_event value

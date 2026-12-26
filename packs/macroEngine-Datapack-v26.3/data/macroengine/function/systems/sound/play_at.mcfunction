@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/sound/play_at
 # Coordinate-targeted playsound. Anyone within range of (x,y,z) hears it.
 # Use for world-position sounds (explosions, ambient effects, etc.).

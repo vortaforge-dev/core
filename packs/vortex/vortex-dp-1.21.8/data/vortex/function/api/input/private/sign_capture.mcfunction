@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:api/input/private/sign_capture  [INTERNAL]
 # Strategy: copy block entity → extract from storage (more reliable than direct paths).

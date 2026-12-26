@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/title/_apply [MACRO, INTERNAL]
 # $(fade_in) $(stay) $(fade_out) are numbers copied from storage by show_p.
 # vortex:title t and s are plain strings; interpret=false prints them as written.

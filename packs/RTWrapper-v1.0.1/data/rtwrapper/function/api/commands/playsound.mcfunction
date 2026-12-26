@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /playsound.
 # Parameter order: sound, source, targets, pos, volume, pitch, min_volume
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

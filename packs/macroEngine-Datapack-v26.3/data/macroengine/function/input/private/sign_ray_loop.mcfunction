@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Hit any sign-like block
 execute if block ~ ~ ~ #minecraft:all_signs run return run function macroengine:input/private/sign_capture
 execute if block ~ ~ ~ #minecraft:signs run return run function macroengine:input/private/sign_capture

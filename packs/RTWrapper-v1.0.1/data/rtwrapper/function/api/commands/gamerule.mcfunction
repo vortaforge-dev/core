@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /gamerule.
 # Parameter order: rule, value
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

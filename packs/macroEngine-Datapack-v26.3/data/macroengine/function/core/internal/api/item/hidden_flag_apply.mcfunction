@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/item/hidden_flag_apply
 # Internal — do not call directly. Second pass of api/item/hidden_flag.
 # Expects: {player:"...",slot:"...",macroengine:{...}}

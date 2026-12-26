@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/in_sphere [MACRO]
 execute if data storage macroengine:engine modules{geo:0b} run return 0
 data modify storage macroengine:output result set value 0b

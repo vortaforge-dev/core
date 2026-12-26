@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/on_item_use
 # Reward: item_use advancement (using_item trigger)
 execute if data storage macroengine:engine modules{hook:0b} run return 0

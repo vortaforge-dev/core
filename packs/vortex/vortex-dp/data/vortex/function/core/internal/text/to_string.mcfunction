@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/to_string
 # INPUT  vortex:text: in (any value)    OUTPUT vortex:text: out (string)   or err
 # RETURN 1 on success, 0 on failure.

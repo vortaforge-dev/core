@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/bind_exec [MACRO]
 # INPUT: $(event) - required
 # vortex:input.func OR vortex:input.cmd - one must exist

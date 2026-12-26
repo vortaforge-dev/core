@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # idx into options — walk
 execute store result score #i guikit.tmp run data get storage guikit:work idx
 execute unless data storage guikit:work opts[0] run return 0

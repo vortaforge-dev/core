@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_slot_set_m [INTERNAL, MACRO: x, y, z, slot]
 $execute unless data block $(x) $(y) $(z) Items run return 0
 $data remove block $(x) $(y) $(z) Items[{Slot:$(slot)b}]

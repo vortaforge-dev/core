@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_slot [INTERNAL, MACRO: f]
 # Like _num, plus a range check 0..255. RETURN 1 valid, 0 invalid.
 scoreboard players set #macroengine.chk macroengine.tmp 0

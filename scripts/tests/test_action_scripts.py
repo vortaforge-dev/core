@@ -1,4 +1,5 @@
 """Offline tests for public download, execute and Python actions."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import contextlib
 import importlib.util
 import io

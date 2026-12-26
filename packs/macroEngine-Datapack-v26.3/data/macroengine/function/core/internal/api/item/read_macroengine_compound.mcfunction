@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/item/read_macroengine_compound
 # Internal — do not call directly.
 #

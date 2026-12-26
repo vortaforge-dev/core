@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute if score #i guikit.tmp >= #width guikit.tmp run return 0
 # threshold: cell i filled if cur/max > i/width ≈ cur * width > i * max
 scoreboard players operation #lhs guikit.var = #cur guikit.tmp

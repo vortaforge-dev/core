@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Advancement reward: runs when placed_block triggers
 # Find the newly placed block in the direction the player is looking
 

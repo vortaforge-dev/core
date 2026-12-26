@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/block/hopper_out
 # Hopper-style output from a registered custom block (same as take, but the handler sees op=hopper_out).
 #

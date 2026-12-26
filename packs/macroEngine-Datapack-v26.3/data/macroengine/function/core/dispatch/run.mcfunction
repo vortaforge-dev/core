@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/dispatch/run
 # Central function dispatch gateway — called via #macroengine:internal/dispatch.

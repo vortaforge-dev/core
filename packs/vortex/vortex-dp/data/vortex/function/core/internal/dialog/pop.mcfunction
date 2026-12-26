@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/pop [MACRO]
 $data modify storage vortex:dialog_nav target set from storage vortex:dialog_db players.p$(id).history[-1]
 $data remove storage vortex:dialog_db players.p$(id).history[-1]

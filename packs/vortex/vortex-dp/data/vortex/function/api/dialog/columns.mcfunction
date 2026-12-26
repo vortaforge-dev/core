@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/columns [MACRO]
 $data modify storage vortex:dialog_layout args set value {columns:$(columns)}
 execute store result score #columns vortex.dialog_tmp run data get storage vortex:dialog_layout args.columns

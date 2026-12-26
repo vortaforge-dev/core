@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/block/hopper_in
 # Hopper-style input into a registered custom block (same as insert, but the handler sees op=hopper_in).
 #

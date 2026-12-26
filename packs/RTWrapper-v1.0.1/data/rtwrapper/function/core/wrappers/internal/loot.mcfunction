@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /loot.
 # Provide contiguous parameters in this order:
 # action, target, target_slot, source_kind, source, tool

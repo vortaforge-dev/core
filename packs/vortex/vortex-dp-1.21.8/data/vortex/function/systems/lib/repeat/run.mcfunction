@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/repeat/run [MACRO]
 $data modify storage vortex:engine _repeat.func set value "$(func)"
 $scoreboard players set $rep_n vortex.tmp $(count)

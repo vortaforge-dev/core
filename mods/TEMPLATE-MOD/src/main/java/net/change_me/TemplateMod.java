@@ -15,6 +15,7 @@ public class TemplateMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
 		// This code runs as soon as Minecraft is in a mod-load-ready state.
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.

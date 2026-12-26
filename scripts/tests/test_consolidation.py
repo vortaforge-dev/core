@@ -1,4 +1,5 @@
 """Offline provenance, archive and workflow checks for the consolidation."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import hashlib,json,pathlib,subprocess,unittest
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 def digest(path):return hashlib.sha256(path.read_bytes()).hexdigest()

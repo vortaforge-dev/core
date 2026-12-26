@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/cb/internal/seq_expand
 # Converts cb.cmds list + interval into individual cb_queue entries.
 # Each entry gets ticks_left = (index + 1) * interval.

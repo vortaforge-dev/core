@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/var/transfer [MACRO]
 $execute store result score $tr_f macroengine.tmp run data get storage macroengine:engine players.$(from).$(key)
 $scoreboard players set $tr_a macroengine.tmp $(amount)

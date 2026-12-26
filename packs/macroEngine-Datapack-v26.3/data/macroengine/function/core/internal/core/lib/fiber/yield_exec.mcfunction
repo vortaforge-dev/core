@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/fiber/internal/yield_exec [MACRO]
 # INPUT: $(id), $(resume), $(delay)
 

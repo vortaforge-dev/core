@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_dispatch [INTERNAL]
 # Sets tmp.val from tmp.nm, or leaves it unset when the token is unknown.
 execute if data storage macroengine:store tmp{nm:"nl"} run data modify storage macroengine:store tmp.val set value "\n"

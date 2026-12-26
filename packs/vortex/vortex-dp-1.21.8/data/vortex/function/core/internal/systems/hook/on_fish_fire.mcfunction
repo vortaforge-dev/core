@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/on_fish_fire
 # @s = the fishing player
 data modify storage vortex:engine _hook_fire_tmp set value {event:"fish_caught"}

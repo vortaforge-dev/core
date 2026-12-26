@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/perm/cmd_off
 # Per-command permissions OFF (default): api/cmd/* wrappers are not permission-checked.
 

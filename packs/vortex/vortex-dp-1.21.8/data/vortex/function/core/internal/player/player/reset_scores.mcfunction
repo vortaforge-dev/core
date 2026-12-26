@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Vortex player module — zero every event counter after dispatch so
 # each statistic fires at most once per tick.
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/queue/exec_next
 # Pops work_queue[0] into _wq_job, removes it from the list,
 # then dispatches to the appropriate runner.

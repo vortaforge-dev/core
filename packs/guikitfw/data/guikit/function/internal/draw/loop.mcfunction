@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage guikit:draw widgets[0] run return 0
 data modify storage guikit:draw w set from storage guikit:draw widgets[0]
 data remove storage guikit:draw widgets[0]

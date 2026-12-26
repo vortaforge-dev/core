@@ -1,4 +1,5 @@
 """Check offline candidate JSON inventory; this is not a game-runtime test."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import importlib.util,json,unittest,zipfile,tempfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2];P=ROOT/'archived/eol-kit/analyze_candidates.py';spec=importlib.util.spec_from_file_location('audit',P);audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/audit/count
 # Number of stored audit entries (0..100).
 # Output: vortex:output result (int) and the function return value.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/perm/exec [MACRO]
 execute if data storage macroengine:engine modules{perm:0b} run return 0
 scoreboard players set $pex_pid macroengine.tmp 0

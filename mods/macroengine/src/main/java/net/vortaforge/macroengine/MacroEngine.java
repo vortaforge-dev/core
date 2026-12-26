@@ -63,6 +63,7 @@ public final class MacroEngine implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         LOG.info("macroEngine starting - validator only, no bundled data pack");
 
         registerModules();

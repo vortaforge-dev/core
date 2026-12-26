@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # guikit :: core/tick
 
 execute as @a[scores={guikit.timer=1..}] run scoreboard players remove @s guikit.timer 1

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/theme_apply [MACRO]
 $execute unless data storage vortex:dialog_themes entries.$(key) run return 0
 $data modify storage vortex:dialog_work theme set from storage vortex:dialog_themes entries.$(key)

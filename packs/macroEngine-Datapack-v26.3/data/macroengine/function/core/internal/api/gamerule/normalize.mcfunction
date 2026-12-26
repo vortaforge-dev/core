@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/gamerule/normalize  [INTERNAL]
 # Normalizes the rule name in macroengine:input rule: spaces become underscores, then ASCII
 # lowercase. Result goes to macroengine:input _gamerule_norm. If the name contains a double

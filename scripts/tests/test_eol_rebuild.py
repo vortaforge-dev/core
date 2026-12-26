@@ -1,4 +1,5 @@
 """Offline rebuild manifest and transactional checks."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import hashlib,importlib.util,json,pathlib,tempfile,unittest,zipfile
 ROOT=pathlib.Path(__file__).resolve().parents[2];spec=importlib.util.spec_from_file_location('rebuilder',ROOT/'archived/eol-kit/rebuild_candidates.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Rebuild(unittest.TestCase):

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/form_rules
 execute unless data storage vortex:dialog_event route.rules run return 1
 execute store result score #rule_step vortex.dialog_tmp run data get storage vortex:dialog_event route.rules.step

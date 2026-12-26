@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/callback/blocked/cmd [MACRO]
 # Called by a guard line when macro_cmd is switched off: instead of dropping the call silently,
 # the site is reported as a callback with module "macro_cmd".

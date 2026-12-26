@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Tag this player's container as guikit.me
 tag @e[type=#guikit:container,tag=guikit.cart] remove guikit.me
 scoreboard players operation #pid guikit.tmp = @s guikit.pid

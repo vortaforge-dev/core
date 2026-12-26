@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/schedule/renew [MACRO]
 $execute unless data storage vortex:engine schedules.$(key) run return 0
 $data modify storage vortex:engine _sched_tmp set from storage vortex:engine schedules.$(key)

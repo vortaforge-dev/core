@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /item.
 # Parameter order: action, target_kind, target, slot, modifier, source_kind, source, source_slot, item, count
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

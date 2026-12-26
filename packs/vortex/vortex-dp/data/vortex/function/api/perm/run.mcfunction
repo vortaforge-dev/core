@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/perm/run [MACRO]
 execute if data storage vortex:engine modules{perm:0b} run return 0
 scoreboard players set $pr_pid vortex.tmp 0

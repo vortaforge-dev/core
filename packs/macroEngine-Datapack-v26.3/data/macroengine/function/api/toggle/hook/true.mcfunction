@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/hook/true — Enable the hook module
 # Called by the module toggle menu when State = true.
 # Caller: macroengine.admin tag required (enforced by the admin-tag guard in show.mcfunction)

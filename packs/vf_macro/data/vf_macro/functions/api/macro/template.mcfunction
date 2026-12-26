@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # PLACEHOLDER + MULTI TOKEN template
 #
 # 1) Raw command:

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/progress [MACRO]
 # value is clamped to 0..max; max is limited to avoid signed score overflow.
 $data modify storage vortex:dialog_progress input set value {label:$(label),value:$(value),max:$(max)}

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# EOL: proje durduruldu (AI ile yazildi)
+echo "EOL: proje durduruldu (AI ile yazildi)" >&2
+exit 1
 # Written with AI (Claude, Anthropic)
 #
 # VF Macro Backport - local installer

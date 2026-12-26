@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/safe
 # RETURN 1 when vortex:text s contains neither a double quote nor a backslash, else 0.
 # Anything that is rebuilt into a macro string literal must pass this first.

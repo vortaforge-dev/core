@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # DL Tick Engine — Simplified Entry Point
 # Driven by #minecraft:tick function tag (guaranteed 1/game-tick, no drift).
 #

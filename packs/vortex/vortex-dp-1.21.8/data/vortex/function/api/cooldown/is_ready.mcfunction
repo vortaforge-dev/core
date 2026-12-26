@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cooldown/is_ready [MACRO]
 $data modify storage vortex:input player set value "$(player)"
 $data modify storage vortex:input key set value "$(key)"

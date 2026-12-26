@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/guarded_button [MACRO]
 $data modify storage vortex:dialog_work route set value {label:$(label),callback:$(callback),payload:$(payload),guard:"$(guard)"}
 execute store result score #ok vortex.dialog_tmp run function vortex:core/internal/dialog/ticket

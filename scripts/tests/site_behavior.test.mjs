@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 // Offline DOM/JavaScript regression checks for index.html. No network calls.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

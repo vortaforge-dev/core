@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Private — dispatches a vfm_menu action code to its handler, then resets it
 # and re-enables triggers (vanilla disables a trigger objective after each use).
 execute if score @s vfm_menu matches 1 run function vf_macro:trigger/menu

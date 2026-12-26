@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/color/validate [MACRO]
 # Checks whether a color string is a known named color or a valid hex code.
 #

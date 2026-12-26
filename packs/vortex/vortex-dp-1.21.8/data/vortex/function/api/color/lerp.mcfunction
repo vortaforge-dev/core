@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/color/lerp [MACRO]
 # Looks up a precomputed lerp step from a named gradient table.
 # Gradients are registered via vortex:api/color/gradient_set.

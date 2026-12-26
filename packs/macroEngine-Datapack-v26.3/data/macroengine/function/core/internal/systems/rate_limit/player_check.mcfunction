@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/internal/player_check — Auto-ensure player bucket if needed [MACRO]
 # Input: $(ensure_key) — the full compound key from check
 #

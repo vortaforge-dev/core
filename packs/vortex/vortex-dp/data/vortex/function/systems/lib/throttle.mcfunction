@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/throttle [MACRO]
 scoreboard players set $thr_go vortex.tmp 1
 

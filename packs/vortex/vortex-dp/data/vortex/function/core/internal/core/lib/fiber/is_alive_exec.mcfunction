@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/fiber/is_alive_exec [MACRO]
 # INPUT: $(id)
 

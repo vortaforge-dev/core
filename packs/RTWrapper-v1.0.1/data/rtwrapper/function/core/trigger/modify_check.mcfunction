@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Macro: called with storage rtwrapper:api trigger (fields: objective, optional action,
 # optional reset_mode). Fails (no-op) if the objective is not registered.
 $execute unless data storage rtwrapper:triggers registry[{objective:"$(objective)"}] run return fail

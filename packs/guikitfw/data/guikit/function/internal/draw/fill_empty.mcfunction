@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Fill unoccupied slots with menu.default_filler or gray pane (guigen fill_empty)
 execute unless data storage guikit:draw menu{fill_empty:1b} unless data storage guikit:draw menu.fill_empty run return 0
 data modify storage guikit:work filler set from storage guikit:draw menu.default_filler

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/action_loop
 execute unless data storage vortex:dialog_dispatch stack[-1].pending[0] run return 1
 data modify storage vortex:dialog_dispatch stack[-1].current set from storage vortex:dialog_dispatch stack[-1].pending[0]

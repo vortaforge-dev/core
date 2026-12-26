@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/container/slot_swap
 # Swaps two slots of one container. An empty slot swaps too (the item moves).
 # INPUT  vortex:input x, y, z, slot, slot2

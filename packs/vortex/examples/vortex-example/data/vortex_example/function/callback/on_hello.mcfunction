@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:callback/on_hello
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md in the repo root.
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/filter_collect
 execute unless data storage vortex:dialog_filter queue[0] run return 1
 data modify storage vortex:dialog_filter item set from storage vortex:dialog_filter queue[0]

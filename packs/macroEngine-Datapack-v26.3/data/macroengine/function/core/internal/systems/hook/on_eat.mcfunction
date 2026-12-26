@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_eat
 # @s = the eating player
 scoreboard players add @s macroengine.hook_eat 1

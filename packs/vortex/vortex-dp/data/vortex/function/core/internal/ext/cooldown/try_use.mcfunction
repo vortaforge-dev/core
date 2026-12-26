@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/cooldown/try_use [MACRO] [INTERNAL]
 # $(player), $(key) validated by core/cooldown/try_use.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Record the command that was just pulsed, then trim the log to #log_max.
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run data modify storage tunnelscript:log entries append from storage tunnelscript:in cmd

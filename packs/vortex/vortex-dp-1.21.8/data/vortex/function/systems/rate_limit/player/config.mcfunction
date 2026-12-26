@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/rate_limit/player/config — Register per-player rate limit rule [MACRO]
 #
 # Creates one template rule. The player bucket key is "player:<key>:<player>".

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/color/internal/resolve_exec [MACRO]
 # Called with storage macroengine:engine color {} — reads palette.$(color).
 # If the key exists in palette, copies it to macroengine:output result.

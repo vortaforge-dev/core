@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/player/assign_pid [MACRO]
 execute store result score $next_pid macroengine.tmp run data get storage macroengine:engine _pid_seq
 

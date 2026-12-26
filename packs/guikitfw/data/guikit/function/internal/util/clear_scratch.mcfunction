@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data remove storage guikit:in menu
 data remove storage guikit:in page
 data remove storage guikit:in timer

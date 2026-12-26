@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/math/vec/internal/arccos_lookup
 # $vang_dot macroengine.tmp = cos×1000 value ([-1000, 1000])
 # 10° resolution arccos lookup table.

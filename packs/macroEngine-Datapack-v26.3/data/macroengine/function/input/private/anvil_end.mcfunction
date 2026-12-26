@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:input/private/anvil_end  [INTERNAL]
 # @s = player. Closes the anvil session.
 tag @s remove macroengine.anvil_session

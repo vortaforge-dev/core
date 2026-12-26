@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/perm/group/_apply_loop [INTERNAL]
 # Applies vortex:engine _grp_tmp.pending (permission names) to the
 # player whose pid is $grp_pid, adding or removing perm.<name> tags

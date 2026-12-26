@@ -16,6 +16,7 @@ Usage:  python3 scripts/repo/build_archive_index.py [--check]
 Exit:   0 written or already current, 1 when --check found a stale file.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import hashlib

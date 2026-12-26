@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/tick/hud_systems
 execute if data storage vortex:engine pb_obj run scoreboard players operation $pb_mod vortex.tmp = $epoch vortex.time
 execute if data storage vortex:engine pb_obj run scoreboard players operation $pb_mod vortex.tmp %= $pb_four vortex.tmp

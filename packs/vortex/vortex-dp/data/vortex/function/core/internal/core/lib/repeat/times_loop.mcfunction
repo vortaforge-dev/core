@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/repeat/times_loop
 execute if score $rn_i vortex.tmp >= $rn_n vortex.tmp run return 0
 

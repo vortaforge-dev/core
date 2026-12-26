@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:core/internal/api/cmd/other/multi_cmd/check_condition
 # Public entry point. Evaluates the condition attached to the command

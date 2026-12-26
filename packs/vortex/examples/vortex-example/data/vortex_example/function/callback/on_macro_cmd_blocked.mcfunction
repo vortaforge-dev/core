@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:callback/on_macro_cmd_blocked
 # Listed in #vortex:callback/macro_cmd: runs when a $$(cmd) site is blocked because
 # module_macro_cmd is off. stack[-1].site is the blocked function path.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/replace
 # INPUT  macroengine:text: s, needle, rep (strings), n (int, optional: 0 all, +n first n, -n last n)
 # OUTPUT macroengine:text: out (string)   on failure: err, out unset

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/math/atan2 [MACRO]
 # Integer atan2 — returns angle in degrees × 1000 (range: -180000..180000)
 # Uses octant decomposition + lookup table (same scale as sin/cos: ×1000)

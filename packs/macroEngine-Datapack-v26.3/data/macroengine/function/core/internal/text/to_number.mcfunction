@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/to_number
 # INPUT  macroengine:text: s (string like "42", "-7", "3.14")
 # OUTPUT macroengine:text: out (int or double)   on failure: err, out unset

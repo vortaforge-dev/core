@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:world/entity/internal/random_dispatch  [INTERNAL — MACRO]
 # Called with "with storage vortex:engine _rnd".

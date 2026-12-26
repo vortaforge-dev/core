@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/schedule/run_as [MACRO]
 $execute if data storage vortex:engine schedules.$(key) run data remove storage vortex:engine schedules.$(key)
 

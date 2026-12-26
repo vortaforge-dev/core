@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fail if generated Fabric resources contain standalone-datapack EOL controls."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import re
 import sys
 import zipfile

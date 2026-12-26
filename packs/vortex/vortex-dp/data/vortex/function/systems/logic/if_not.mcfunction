@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/logic/if_not [MACRO]
 # Dispatches func only if value is zero (logical NOT).

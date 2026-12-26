@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_op_stage [INTERNAL]
 # Runs the handler named like the op (insert, take, hopper_in, hopper_out); with no handler the
 # default container behaviour runs. RETURN 1 success, 0 failure.

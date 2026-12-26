@@ -1,4 +1,7 @@
 #!/bin/sh
+# EOL: proje durduruldu (AI ile yazildi)
+echo "EOL: proje durduruldu (AI ile yazildi)" >&2
+exit 1
 
 #
 # Copyright © 2015 the original authors.

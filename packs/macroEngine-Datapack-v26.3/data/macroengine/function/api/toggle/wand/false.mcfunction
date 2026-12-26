@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/wand/false — Disable the wand module
 
 execute unless entity @s[tag=macroengine.admin] run return 0

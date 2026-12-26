@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /title.
 # Provide contiguous parameters in this order:
 # targets, action, title, fade_in, stay, fade_out

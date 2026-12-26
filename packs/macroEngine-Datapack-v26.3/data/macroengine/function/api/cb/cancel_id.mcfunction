@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/cancel_id
 # ─────────────────────────────────────────────────────────────────
 # Cancels the pending entries of ONE run_delayed / run_sequence call

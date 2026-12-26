@@ -20,6 +20,7 @@ permissions:
 
 jobs:
   modules:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Offline graph checks and Fabric builds
     runs-on: ubuntu-latest
     timeout-minutes: 30

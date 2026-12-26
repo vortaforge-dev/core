@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/wand/register_fn
 # Binds a function to a wand (carrot_on_a_stick).

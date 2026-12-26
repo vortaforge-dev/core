@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /debug.
 # Parameter order: action, target
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

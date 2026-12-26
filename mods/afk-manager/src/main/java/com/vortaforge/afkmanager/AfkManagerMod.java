@@ -46,6 +46,7 @@ public class AfkManagerMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         settings = SettingsFile.loadOrCreate(FabricLoader.getInstance().getConfigDir().resolve("afk-manager.json"), LOGGER);
         tracker = new IdleTracker<>(settings.afkAfterSeconds * 1000L, settings.kickAfterSeconds * 1000L);
 

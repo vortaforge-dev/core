@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cmd/other/multi_cmd_adv [MACRO]
 # Advanced multi-command execution with options.
 # INPUT (macro args): $(list) — command list; $(options) — options compound

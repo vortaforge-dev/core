@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/interaction/bind_use
 # Binds a function to an interaction entity use (right-click) event.
 #

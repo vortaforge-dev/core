@@ -17,6 +17,7 @@ Run: python3 tools/test_module_removal.py [--keep <module> ...]
 """
 
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import pathlib
 import shutil

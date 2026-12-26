@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/perm/default_on
 # Make "enforcement on" the DEFAULT. Takes effect when perm_enforce is created or reset (core/config/reset); it does not change the current state.
 

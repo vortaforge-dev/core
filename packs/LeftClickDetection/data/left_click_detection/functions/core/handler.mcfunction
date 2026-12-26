@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 #> left_click_detection:core/handler
 #
 # 左クリック時に呼び出される

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/channel/check — Per-tick-system rate guard [MACRO]
 #
 # Prevents a tick system's function (e.g. core/tick/admin_systems) from

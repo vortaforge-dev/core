@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# EOL: proje durduruldu (AI ile yazildi)
+echo "EOL: proje durduruldu (AI ile yazildi)" >&2
+exit 1
 # backup-org.sh
 # GitHub organization and/or personal-account backup: issues/PRs/releases/labels
 # + Actions/Dependabot/security metadata + (org only) team membership and repo

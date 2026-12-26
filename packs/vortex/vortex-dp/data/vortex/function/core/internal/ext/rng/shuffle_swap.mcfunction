@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/rng/shuffle_swap [MACRO] [INTERNAL]
 # $(i), $(j) are ints written by shuffle_step. Swaps two elements of _ext_shf.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/for_each/list [MACRO]
 $data modify storage vortex:engine _felist_state set value {func:"$(func)"}
 scoreboard players set $felist_i vortex.tmp 0

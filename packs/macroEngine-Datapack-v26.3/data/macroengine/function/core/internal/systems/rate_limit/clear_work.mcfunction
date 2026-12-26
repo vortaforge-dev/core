@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/systems/rate_limit/clear_work
 # Internal — do not call directly.
 #

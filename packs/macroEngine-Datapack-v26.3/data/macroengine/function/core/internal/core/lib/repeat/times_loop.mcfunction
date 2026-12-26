@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/core/lib/repeat/times_loop
 execute if score $rn_i macroengine.tmp >= $rn_n macroengine.tmp run return 0
 

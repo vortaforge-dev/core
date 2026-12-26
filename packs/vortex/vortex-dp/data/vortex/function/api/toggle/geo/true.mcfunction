@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/geo/true — Enable the geo/region_watch module
 
 execute unless entity @s[tag=vortex.admin] run return 0

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data remove storage guikit:work item
 data remove storage guikit:work count
 data modify storage guikit:work item set from storage guikit:act w.give

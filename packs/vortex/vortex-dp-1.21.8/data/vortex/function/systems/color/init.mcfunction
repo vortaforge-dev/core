@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/color/init
 # Called during engine load. Populates the named color lookup table
 # at vortex:engine color._names for O(1) validate checks.

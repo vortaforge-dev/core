@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # PUBLIC — vf_macro:trigger/setup
 # Creates permission-gated /trigger objectives and re-enables them for online players
 # (needed after /reload; on_join only fires for new logins).

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/interaction/on_use
 tag @s add macroengine.ia_active
 

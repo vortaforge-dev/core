@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data remove storage guikit:work url
 data modify storage guikit:work url set from storage guikit:act w.url
 execute unless data storage guikit:work url run return 0

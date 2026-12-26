@@ -23,6 +23,7 @@ Exit codes: 0 ok, 1 blocked/inconsistent, 2 usage error.
 Only the Python standard library is used; no network access.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import datetime as _dt

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/diagnostics/checks/module_one [MACRO: name]
 # Internal: checks one module. $(name) comes only from the constant list in checks/modules.
 # Codes: module.missing:<name>  module.invalid:<name>  module.mismatch:<name>

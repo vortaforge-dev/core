@@ -4,6 +4,7 @@ Run with:  python3 -m pytest scripts/tests   (or: python3 -m unittest discover s
 
 Nothing here starts, contacts or needs a Minecraft server.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import json
 import os
 import pathlib

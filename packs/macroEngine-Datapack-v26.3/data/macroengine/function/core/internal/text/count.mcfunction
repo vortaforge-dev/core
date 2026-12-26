@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/count
 # INPUT macroengine:text: s, needle.  RETURN number of non-overlapping occurrences.
 data modify storage macroengine:text n set value 0

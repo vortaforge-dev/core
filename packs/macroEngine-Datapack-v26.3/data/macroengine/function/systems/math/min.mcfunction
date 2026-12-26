@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/math/min [MACRO]
 execute if data storage macroengine:engine modules{math:0b} run return 0
 $scoreboard players set $min_a macroengine.tmp $(a)

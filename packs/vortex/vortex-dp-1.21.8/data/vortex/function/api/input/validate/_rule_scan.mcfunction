@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/validate/_rule_scan (internal)
 # Walks vortex:input_validate _r.pending; sets _r.hit 1b as soon as one entry equals _r.s.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

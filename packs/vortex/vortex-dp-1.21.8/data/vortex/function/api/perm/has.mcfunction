@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/perm/has [MACRO]
 execute if data storage vortex:engine modules{perm:0b} run return 0
 data modify storage vortex:output result set value 0b

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/cmd_gate/blocklist
 # Developer-controlled defaults for the dynamic-command blocklist. Change the
 # shipped defaults by editing THIS file in a pull request - there is no

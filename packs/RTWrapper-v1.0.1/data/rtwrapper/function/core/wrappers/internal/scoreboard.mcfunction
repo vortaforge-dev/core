@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /scoreboard.
 # Provide contiguous parameters in this order:
 # category, action, subject, objective, value, operation, source, source_objective

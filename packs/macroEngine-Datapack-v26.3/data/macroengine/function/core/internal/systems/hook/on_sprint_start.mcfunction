@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_sprint_start
 # @s = player who triggered the event
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"sprint_start"}

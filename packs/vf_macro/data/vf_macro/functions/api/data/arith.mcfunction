@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Written with AI (Claude, Anthropic)
 # PUBLIC API - vf_macro:api/data/arith
 #

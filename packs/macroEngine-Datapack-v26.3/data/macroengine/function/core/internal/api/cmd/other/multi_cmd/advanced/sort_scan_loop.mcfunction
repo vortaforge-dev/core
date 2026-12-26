@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/cmd/other/multi_cmd/advanced/internal/sort_scan_loop
 # Recursive: dequeue one item from _sort_buf and classify it.

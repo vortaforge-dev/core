@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/config/init
 # Single source of runtime configuration (replaces _rt_origin + scattered defaults).
 # Other packs may read vortex:engine config / vortex.meta scores; do not hardcode.

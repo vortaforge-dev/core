@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:player/var/add_clamped
 # Adds a delta to a player variable and clamps the result to [min, max] in one step

@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';

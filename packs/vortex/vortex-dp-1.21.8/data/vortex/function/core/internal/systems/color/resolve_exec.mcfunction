@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/color/resolve_exec [MACRO]
 # Called with storage vortex:engine color {} — reads palette.$(color).
 # If the key exists in palette, copies it to vortex:output result.

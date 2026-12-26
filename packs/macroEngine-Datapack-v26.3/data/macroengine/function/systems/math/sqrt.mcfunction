@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/math/sqrt [MACRO]
 execute if data storage macroengine:engine modules{math:0b} run return 0
 $scoreboard players set $sqrt_n macroengine.tmp $(value)

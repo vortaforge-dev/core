@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/string/progress_bar_self [MACRO]
 execute if data storage macroengine:engine modules{string:0b} run return 0
 $scoreboard players set $pbs_max macroengine.tmp $(pb_max)

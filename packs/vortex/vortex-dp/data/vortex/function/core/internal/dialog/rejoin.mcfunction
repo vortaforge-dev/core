@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/rejoin
 scoreboard players add @s vortex.dialog_leave 0
 scoreboard players operation @s vortex.dialog_seen = @s vortex.dialog_leave

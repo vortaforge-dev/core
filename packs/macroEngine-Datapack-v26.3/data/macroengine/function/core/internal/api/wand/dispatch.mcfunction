@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/wand/internal/dispatch
 # Called as @s. Compare held items with the bind list.
 

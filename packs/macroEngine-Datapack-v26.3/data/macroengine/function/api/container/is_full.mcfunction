@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/container/is_full
 # Condition: is every slot of the container occupied?
 # INPUT  macroengine:input x, y, z, size (int 1..256, optional: needed for modded or unknown blocks;

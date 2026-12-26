@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/store/_find_loop [INTERNAL]
 # Tries the candidate languages in order. Every candidate is validated first, because
 # stored language values are data a player or pack may have written.

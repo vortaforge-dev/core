@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/on_fish_caught
 # Binds a function or command to the "fish_caught" event.
 #

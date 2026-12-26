@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/team/count [MACRO]
 scoreboard players set $team_cnt vortex.tmp 0
 $execute as @a[team=$(team)] run scoreboard players add $team_cnt vortex.tmp 1

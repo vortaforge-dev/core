@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/to_string
 # Input:  macroengine:input value — numeric or any SNBT value to stringify
 # Output: macroengine:output string.result — string representation

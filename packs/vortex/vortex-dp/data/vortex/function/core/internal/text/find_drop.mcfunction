@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/find_drop [INTERNAL] pops the oldest match #tx_drop times
 data remove storage vortex:text idx[0]
 scoreboard players remove #tx_drop vortex.tmp 1

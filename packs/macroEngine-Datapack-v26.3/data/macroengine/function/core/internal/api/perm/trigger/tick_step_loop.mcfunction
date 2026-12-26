@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/perm/trigger/tick_step_loop
 execute unless data storage macroengine:engine _pt_names_tmp[0] run return 0
 

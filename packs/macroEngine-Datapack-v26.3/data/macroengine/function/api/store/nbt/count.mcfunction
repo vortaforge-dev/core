@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/nbt/count [MACRO]
 # RETURN the length of the list/string or the number of keys of the compound at
 # storage/path (0 when missing). Input (macro args): storage, path

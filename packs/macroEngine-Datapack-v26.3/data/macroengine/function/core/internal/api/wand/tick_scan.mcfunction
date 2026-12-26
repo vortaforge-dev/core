@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/wand/internal/tick_scan
 # Every tick: detect players with macroengine.right_click score 1+,
 # check their held item, run the matching bind.

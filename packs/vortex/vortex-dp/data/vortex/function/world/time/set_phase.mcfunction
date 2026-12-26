@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:world/time/set_phase
 # Sets the time of day from a phase name. Counterpart of world/time/phase.

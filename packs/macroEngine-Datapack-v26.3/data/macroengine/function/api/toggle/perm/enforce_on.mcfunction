@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/perm/enforce_on
 # Turn permission enforcement ON: api/perm/require and api/perm/check enforce again.
 

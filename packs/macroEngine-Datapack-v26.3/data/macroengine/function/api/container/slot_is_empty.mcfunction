@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/container/slot_is_empty
 # Condition: is this slot empty?
 # INPUT  macroengine:input x, y, z, slot

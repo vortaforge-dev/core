@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/container/slot_is_empty
 # Condition: is this slot empty?
 # INPUT  vortex:input x, y, z, slot

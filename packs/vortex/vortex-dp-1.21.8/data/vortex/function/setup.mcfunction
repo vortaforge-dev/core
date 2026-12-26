@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:setup — ordered load sequence (the old fake percentage output was removed:
 # it printed 20+ console lines per load and reported nothing real).
 

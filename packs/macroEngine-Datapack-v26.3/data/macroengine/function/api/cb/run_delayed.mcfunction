@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/run_delayed
 # ─────────────────────────────────────────────────────────────────
 # Schedules a command string to execute via command block after a delay.

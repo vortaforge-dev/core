@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/title/show_to_p [MACRO]
 # show_p for a named player. Input (macro arg): player. Storage input as show_p.
 execute if data storage macroengine:engine modules{title:0b} run return 0

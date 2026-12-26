@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/perm/group/list
 # Prints every group and its permission list to @s (storage, not per-player
 # tags - use api/perm/list {player:...} for one player's direct grants).

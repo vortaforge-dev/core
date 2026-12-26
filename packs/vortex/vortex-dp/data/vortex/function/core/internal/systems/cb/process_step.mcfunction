@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/cb/process_step
 # Pops first entry from _cb_work.
 # ticks_left == 1 → fire now.

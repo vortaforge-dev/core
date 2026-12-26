@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/block/register
 # Registers a custom block (a block entity backed by a container, or any block you handle yourself).
 #

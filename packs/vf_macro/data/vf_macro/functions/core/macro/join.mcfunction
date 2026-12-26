@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data remove storage vf_macro:out Command
 scoreboard players set #vf_macro.multi vf_macro 0
 

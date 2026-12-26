@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Finish for [11] macro/template
 # Page 1 = key name → tokens = [{key:"..."}]
 # The API looks up the key first in in.replace_list, then in vf_macro:args.

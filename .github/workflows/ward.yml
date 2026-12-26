@@ -63,6 +63,7 @@ concurrency:
 
 jobs:
   ward:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Ward tests (isolated server, CI only)
     runs-on: ubuntu-latest # GitHub-hosted only; never self-hosted
     timeout-minutes: 25

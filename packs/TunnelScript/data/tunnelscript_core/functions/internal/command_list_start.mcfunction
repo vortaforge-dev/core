@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Shared setup for any list of full command strings.
 # Used by ts:run_commands and ts:run_functions so both go through one iterator.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/log/clear
 # Usage: /function vortex:systems/log/clear
 # Clears the log buffer.

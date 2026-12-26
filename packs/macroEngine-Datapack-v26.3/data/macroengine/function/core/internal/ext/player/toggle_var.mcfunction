@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:core/internal/ext/player/toggle_var [MACRO] [INTERNAL]
 # $(player), $(key) validated by player/var/toggle.

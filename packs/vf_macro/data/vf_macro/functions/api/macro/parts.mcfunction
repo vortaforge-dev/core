@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # MULTI PARTS + placeholders via replace_list
 #
 # Single full command:

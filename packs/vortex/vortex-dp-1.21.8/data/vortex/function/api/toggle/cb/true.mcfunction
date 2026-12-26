@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/cb/true
 data modify storage vortex:engine config.module_cb set value 1b
 function vortex:core/config/apply

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/queue/push
 # Appends a function call to the rate-limited work queue.
 # The engine will execute it at up to work_queue_rate calls/tick.

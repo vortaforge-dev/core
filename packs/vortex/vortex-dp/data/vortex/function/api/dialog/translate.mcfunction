@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/translate [MACRO]
 $data modify storage vortex:dialog_i18n ctx.key set value "$(key)"
 $data modify storage vortex:dialog_i18n result set value {text:"[missing: $(key)]",color:"red"}

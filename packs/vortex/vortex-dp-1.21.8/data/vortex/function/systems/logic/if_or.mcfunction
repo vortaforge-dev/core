@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/logic/if_or [MACRO]
 # Dispatches func if EITHER a or b is non-zero (logical OR).
 # Composes with the other logic/if_* functions and any score-producing

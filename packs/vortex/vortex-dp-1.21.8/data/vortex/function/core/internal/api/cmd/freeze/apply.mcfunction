@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:api/cmd/freeze/internal/apply  [INTERNAL]
 # Runs AS the player to be frozen, AT their position.

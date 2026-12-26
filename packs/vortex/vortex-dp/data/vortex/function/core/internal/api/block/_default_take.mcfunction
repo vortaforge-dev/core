@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/block/_default_take [INTERNAL]
 # Default take: removes the stack of vortex:input slot (default: first occupied slot) and
 # writes it to vortex:output block.item.

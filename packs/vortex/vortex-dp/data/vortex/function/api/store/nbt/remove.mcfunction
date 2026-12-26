@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/remove [MACRO]
 # Removes storage/path. Input (macro args): storage, path
 execute if data storage vortex:engine modules{store:0b} run return 0

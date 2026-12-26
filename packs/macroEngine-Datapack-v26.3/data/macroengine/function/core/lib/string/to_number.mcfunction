@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/to_number
 # Input:  macroengine:input string — numeric string (e.g. "42" or "3.14")
 # Output: macroengine:output string.result — numeric NBT value

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_g_add [MACRO] [INTERNAL]
 # #st_by holds the amount; a missing value counts as 0.
 scoreboard players set #st_v macroengine.tmp 0

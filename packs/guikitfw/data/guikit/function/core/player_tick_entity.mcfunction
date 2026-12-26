@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 function guikit:internal/bind/me
 
 execute if data storage guikit:cfg {follow:1b} as @e[type=#guikit:container,tag=guikit.me,limit=1] run tp @s ~ ~1.2 ~

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/schedule/renew [MACRO]
 $execute unless data storage macroengine:engine schedules.$(key) run return 0
 $data modify storage macroengine:engine _sched_tmp set from storage macroengine:engine schedules.$(key)

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cooldown/remaining [MACRO]
 data modify storage vortex:output result set value 0
 $execute unless data storage vortex:engine cooldowns.$(player).$(key) run return 0

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Vortex player module — resolve (load step 2 of 3).
 # The module ships in exactly one flavour per pack, so there is nothing to
 # resolving the player module means initializing it directly.

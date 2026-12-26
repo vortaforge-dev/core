@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/add [MACRO]
 # Adds `by` (negative to subtract) to the integer at storage/path; a missing path counts as 0.
 # Input (macro args): storage, path, by.  RETURN the new value.

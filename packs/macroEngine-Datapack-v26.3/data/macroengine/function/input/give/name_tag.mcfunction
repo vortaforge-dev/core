@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:input/give/name_tag
 # Gives a marked name_tag ready for input capture.
 # The player renames it (via anvil) then holds it to submit.

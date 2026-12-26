@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Dry-run: report the command instead of executing it. No block is placed and
 # no forceload is taken, so a preview cannot touch the world at all.

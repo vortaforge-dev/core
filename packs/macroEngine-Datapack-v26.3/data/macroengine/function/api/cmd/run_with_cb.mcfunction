@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Add forceload
 execute if data storage macroengine:engine modules{cmd:0b} run return 0
 data modify storage macroengine:cmd_gate in.cmd set from storage macroengine:input cmd

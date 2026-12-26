@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/fiber/resume_exec [MACRO]
 # INPUT: $(id), $(func)
 # Fed from _fib_cur.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # ts_util:entity/tag_area is not available on the 1.19.2 build: it relies on function macros,
 # which Minecraft only added in 1.20.2. This stub explains the limitation and

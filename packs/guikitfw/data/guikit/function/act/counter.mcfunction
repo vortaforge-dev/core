@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data remove storage guikit:work key
 data modify storage guikit:work key set from storage guikit:act w.key
 execute if data storage guikit:act w.counter_score run data modify storage guikit:work key set from storage guikit:act w.counter_score

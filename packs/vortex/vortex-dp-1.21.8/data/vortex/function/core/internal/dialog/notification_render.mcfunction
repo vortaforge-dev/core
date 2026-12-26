@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/notification_render [MACRO]
 function vortex:api/dialog/begin
 $function vortex:api/dialog/title {text:$(title)}

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/log/info
 # Usage: $function vortex:systems/log/info {message:"[System] Something happened"}
 # Level: 3

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Set the run cooldown in game ticks (0 disables it).
 # Input: storage tunnelscript:in { "ticks": 20 }

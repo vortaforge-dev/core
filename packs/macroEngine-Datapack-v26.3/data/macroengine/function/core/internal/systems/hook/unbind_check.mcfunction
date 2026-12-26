@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/unbind_check [MACRO]
 # INPUT: $(event) — event field of the current bind
 # If it does not match _hook_filter_event, put back into hook_binds.

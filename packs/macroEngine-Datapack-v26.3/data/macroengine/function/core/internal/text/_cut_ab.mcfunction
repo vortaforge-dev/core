@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/_cut_ab
 # win = substring [#tx_a, #tx_b) of storage macroengine:text s. An empty range yields "" directly.
 execute if score #tx_a macroengine.tmp = #tx_b macroengine.tmp run data modify storage macroengine:text win set value ""

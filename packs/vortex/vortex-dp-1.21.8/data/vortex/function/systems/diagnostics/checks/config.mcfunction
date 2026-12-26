@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/diagnostics/checks/config
 # Internal: called by systems/diagnostics/collect. Checks that the runtime config exists and that
 # core/config/apply has copied it to the scores the engine reads. It checks presence only and does

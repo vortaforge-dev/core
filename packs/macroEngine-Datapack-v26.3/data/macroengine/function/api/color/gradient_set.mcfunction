@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/color/gradient_set [MACRO]
 # Registers a named gradient as an ordered list of color strings.
 # Steps are accessed by index via macroengine:api/color/lerp.

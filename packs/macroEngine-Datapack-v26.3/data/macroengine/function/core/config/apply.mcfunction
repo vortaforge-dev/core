@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/config/apply
 # Copies the runtime config in macroengine:engine config to the places the engine reads.
 # Called after every load, by core/config/set and by core/config/ensure. Values the engine

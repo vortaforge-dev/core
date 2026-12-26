@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/batch/flush_queue_func [MACRO]
 # INPUT: $(delay) — func is NBT-copied from _bfl_cur, not macro-spliced
 

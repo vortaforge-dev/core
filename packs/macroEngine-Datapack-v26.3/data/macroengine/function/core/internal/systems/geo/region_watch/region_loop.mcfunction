@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/region_watch/internal/region_loop
 # @s = the player being checked
 # Consumes _rw_iter list, calls check_region for each region.

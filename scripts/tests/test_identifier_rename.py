@@ -16,6 +16,7 @@ Run: python3 scripts/tests/test_identifier_rename.py
 """
 
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import pathlib
 import re

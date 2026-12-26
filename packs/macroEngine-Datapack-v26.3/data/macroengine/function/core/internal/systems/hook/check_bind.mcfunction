@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/check_bind [MACRO]
 # INPUT: $(event) - event field of the bind in _hook_ctx
 # If it matches _hook_fire_event, run func or cmd.

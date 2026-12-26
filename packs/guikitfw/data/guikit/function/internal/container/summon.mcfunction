@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Summon per-player entity container (guigen minecart / chest boat)
 data modify storage guikit:work ctype set from storage guikit:cfg container
 data modify storage guikit:work id set from storage guikit:in menu

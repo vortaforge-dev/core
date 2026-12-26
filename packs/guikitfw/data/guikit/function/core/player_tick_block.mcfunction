@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Kiosk: distance + block presence (guigen block path)
 execute unless score @s guikit.timer matches 1.. run return 0
 function guikit:internal/container/load_pos

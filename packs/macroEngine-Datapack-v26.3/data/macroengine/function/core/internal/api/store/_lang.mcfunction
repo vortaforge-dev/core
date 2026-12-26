@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_lang [INTERNAL]
 # Validates macroengine:store in.lang and copies it to tmp.k.lang. RETURN 1 valid, 0 invalid.
 data remove storage macroengine:validate in

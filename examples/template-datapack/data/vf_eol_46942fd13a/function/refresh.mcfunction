@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 scoreboard players set #phase vfE46942fd13a 1
 execute if score #ticks vfE46942fd13a matches 5184000.. run scoreboard players set #phase vfE46942fd13a 2
 execute if score #ticks vfE46942fd13a matches 12096000.. run scoreboard players set #phase vfE46942fd13a 3

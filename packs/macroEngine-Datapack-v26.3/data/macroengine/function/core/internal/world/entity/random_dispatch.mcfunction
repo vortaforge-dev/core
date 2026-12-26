@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:world/entity/internal/random_dispatch  [INTERNAL — MACRO]
 # Called with "with storage macroengine:engine _rnd".

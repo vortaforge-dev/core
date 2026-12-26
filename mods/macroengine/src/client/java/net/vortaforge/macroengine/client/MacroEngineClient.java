@@ -47,6 +47,7 @@ public final class MacroEngineClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         ClientLifecycleEvents.CLIENT_STARTED.register(MacroEngineClient::scheduleScan);
         registerTitleScreenNotice();
         LOG.info("macroEngine client ready");

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # @template ward:empty/3x3x3
 # @dummy ~1 ~ ~1
 # @max_ticks 60

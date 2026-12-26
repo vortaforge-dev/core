@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/inv/count_item [MACRO]
 scoreboard players set $inv_cnt macroengine.tmp 0
 $execute as @a[name=$(player),limit=1] run execute store result score $inv_cnt macroengine.tmp run clear @s *[minecraft:custom_data=$(custom_data)] 0

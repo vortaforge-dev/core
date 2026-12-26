@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/interaction/bind_attack
 # Binds a function to an interaction entity attack event.
 #

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/cmd/unfreeze
 # Releases a player previously frozen by macroengine:api/cmd/freeze.

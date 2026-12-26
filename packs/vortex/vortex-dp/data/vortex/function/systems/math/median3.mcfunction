@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:systems/math/median3 [MACRO]
 # Median (middle value) of three integers. Uses compare-and-swap, so there is no

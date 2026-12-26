@@ -7,6 +7,7 @@ than about GitHub being reachable. The previous PHP version had no tests at all;
 the only thing standing between a bad response and the deployed page was a human
 reading the log.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import importlib.util
 import json

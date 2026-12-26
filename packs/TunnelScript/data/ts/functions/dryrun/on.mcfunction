@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Preview mode: every command that reaches the runner is printed instead of
 # executed. Nothing is placed, no forceload is taken, the world is untouched.

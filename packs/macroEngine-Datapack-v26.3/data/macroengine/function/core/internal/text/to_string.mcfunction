@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/to_string
 # INPUT  macroengine:text: in (any value)    OUTPUT macroengine:text: out (string)   or err
 # RETURN 1 on success, 0 on failure.

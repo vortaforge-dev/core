@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/internal/apply_defaults
 # Fills in missing x/y/z fields before the macro call.
 execute unless data storage macroengine:input cb.x run data modify storage macroengine:input cb.x set value 0

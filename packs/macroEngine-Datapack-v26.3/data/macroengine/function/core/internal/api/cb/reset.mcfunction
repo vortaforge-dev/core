@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/internal/reset
 # Scheduled 2t after exec — cleans up the temporary command block.
 # Reads coordinates from transient cb_slot storage so reset targets

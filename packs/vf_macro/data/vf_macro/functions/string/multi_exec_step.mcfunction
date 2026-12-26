@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage vf_macro:string exec_list[0] run schedule function vf_macro:string/multi_exec_done 1t replace
 
 execute if data storage vf_macro:string exec_list[0] run data modify storage vf_macro:engine Command set from storage vf_macro:string exec_list[0]

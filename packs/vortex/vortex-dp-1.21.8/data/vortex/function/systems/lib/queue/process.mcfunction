@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/queue/process
 scoreboard players add $pq_depth vortex.tmp 1
 execute if score $pq_depth vortex.tmp > #queue_cap vortex.tick run return 0

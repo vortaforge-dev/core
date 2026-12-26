@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/back
 function vortex:core/internal/dialog/context
 data remove storage vortex:dialog_nav target

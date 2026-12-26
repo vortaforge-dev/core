@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/var/add [MACRO]
 $execute store result score $pvar vortex.tmp run data get storage vortex:engine players.$(player).$(key)
 $scoreboard players set $pamount vortex.tmp $(amount)

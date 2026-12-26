@@ -11,6 +11,7 @@ Usage:
     python3 tools/summarize.py modules.json --source "vortaforge-dev/core@main"
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import json

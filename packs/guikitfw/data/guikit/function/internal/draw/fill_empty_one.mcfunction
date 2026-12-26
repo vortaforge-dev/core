@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macro $(slot) $(filler)
 data modify storage guikit:work item set from storage guikit:work filler
 execute if score @s guikit.mode matches 1 run function guikit:internal/container/load_pos

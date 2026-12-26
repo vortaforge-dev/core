@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/nbt/set [MACRO]
 # Writes macroengine:store nbt.value to storage/path. Input (macro args): storage, path
 # Passing the value through storage means any SNBT is safe: no escaping needed.

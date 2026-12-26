@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/item/use_cooldown_apply
 # Internal — do not call directly. Final pass of api/item/use_cooldown.
 # Expects: {player:"...",slot:"...",vortex:{...}}

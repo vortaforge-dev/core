@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:input/private/anvil_tick  [INTERNAL]
 # @s = player with an open anvil session, at @s. Called every tick by input/anvil.
 

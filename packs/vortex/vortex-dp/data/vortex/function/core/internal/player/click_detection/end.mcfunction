@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # copy uuid
 scoreboard players operation #uuid.0 vortex.player_action.data = @s vortex.player_action.uuid.0
 scoreboard players operation #uuid.1 vortex.player_action.data = @s vortex.player_action.uuid.1

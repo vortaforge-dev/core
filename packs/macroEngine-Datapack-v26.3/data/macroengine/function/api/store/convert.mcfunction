@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/convert
 # Turns the string produced by api/store/render (or any string you put in
 # macroengine:store out.string) into forms other functions can use. Everything written

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_find_tpl [INTERNAL]
 # Language fallback order: in.lang, the executor's own "lang", global "lang", then "en_us".
 data modify storage macroengine:store tmp.langs set value []

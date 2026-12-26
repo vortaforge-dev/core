@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/interaction/false — Disable the interaction (IE) module
 
 execute unless entity @s[tag=macroengine.admin] run return 0

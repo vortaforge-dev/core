@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:api/store/nbt/move [MACRO]
 # Moves the value at <from> to <to> inside one storage, then removes <from>.

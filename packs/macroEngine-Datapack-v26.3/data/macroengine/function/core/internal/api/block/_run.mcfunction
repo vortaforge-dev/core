@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_run [INTERNAL]
 # validate stage, then op stage. Sets macroengine:output block {ok, denied}.
 data modify storage macroengine:output block set value {ok:0b,denied:0b}

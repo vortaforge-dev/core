@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/interaction/on_attack
 tag @s add vortex.ia_active
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:input/validate/length [MACRO]
 # Length check for captured text. Run it AFTER a capture, next to input/validate/check.

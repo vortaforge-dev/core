@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/load
 # Builds the lookup tables used by the text module (storage macroengine:text_map).
 # Idempotent; called from macroengine:setup.

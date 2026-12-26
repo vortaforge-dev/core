@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/string/to_uppercase_full
 # Full variant — covers full Unicode lowercase mapping (slower)
 # Input:  vortex:input string — string to convert

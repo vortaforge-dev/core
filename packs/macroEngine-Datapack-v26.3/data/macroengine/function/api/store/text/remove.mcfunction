@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/text/remove
 # Removes one language of a template. INPUT macroengine:store in.name, in.lang. RETURN 1 / 0.
 execute if data storage macroengine:engine modules{store:0b} run return 0

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/item/use_cooldown_check
 #
 # Reads minecraft:custom_data.vortex.cooldown_until from the target's

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/world/weather_set [MACRO] [INTERNAL]
 # $(weather) is one of clear|rain|thunder (checked by world/weather/set),

@@ -15,6 +15,7 @@ exists to make that server unreachable and to prove it:
 
 It never starts, stops or contacts a server itself. Run it only from CI.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import argparse
 import ipaddress
 import os

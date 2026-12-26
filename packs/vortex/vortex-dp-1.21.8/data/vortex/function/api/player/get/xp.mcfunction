@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/get/xp [MACRO]
 data modify storage vortex:output found set value 0b
 

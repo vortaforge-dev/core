@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/schedule/reset_do_cmd_as [MACRO]
 $data modify storage vortex:engine schedules.$(key).cmd set value "$(cmd)"
 $data modify storage vortex:engine schedules.$(key).interval set value $(interval)

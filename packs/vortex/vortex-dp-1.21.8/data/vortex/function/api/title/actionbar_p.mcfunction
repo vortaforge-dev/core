@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/title/actionbar_p
 # Action bar with %tokens% for @s. The text is rendered with api/store/render into a plain
 # string (vortex:store out.string); the component only exists while the command runs.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_size [INTERNAL, MACRO: x, y, z]
 # Slot count of the vanilla container at the position. RETURN 0 when unknown.
 # Double chests report the size of one half (each half is its own block entity).

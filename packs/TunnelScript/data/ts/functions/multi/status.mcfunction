@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Show the lengths of the main multi-action inputs/queues.
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run execute store result score #commands_len tunnelscript.vars run data get storage tunnelscript:in commands

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/region_watch/internal/tick_scan
 # Called directly from core/tick/queue_systems.mcfunction.
 # If region_watches is non-empty, checks all regions for each player.

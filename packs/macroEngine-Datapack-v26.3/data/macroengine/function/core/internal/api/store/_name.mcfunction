@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_name [INTERNAL]
 # Validates macroengine:store in.name and, when valid, copies it to tmp.k.name (the macro argument
 # compound used by every _g_* / _p_* function). RETURN 1 valid, 0 invalid.

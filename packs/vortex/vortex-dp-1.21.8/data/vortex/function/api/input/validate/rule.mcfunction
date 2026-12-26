@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/validate/rule [MACRO]
 # Checks one captured value against a named rule (see input/validate/rule_define).
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

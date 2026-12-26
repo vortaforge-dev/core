@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/main — load entry
 # data-loss is only a soft warning here; force-reload
 # (vortex:core/internal/load/force) applies immediately, no confirmation

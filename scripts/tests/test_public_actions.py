@@ -1,4 +1,5 @@
 """Offline tests for public composite action helpers, independent of GitHub."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import hashlib
 import importlib.util
 import os

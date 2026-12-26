@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:events/fire_as [MACRO]
 $data modify storage vortex:engine event_context.player set value "$(player)"
 

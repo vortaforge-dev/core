@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 scoreboard players set @s guikit.mode 0
 function guikit:internal/container/kill_mine
 function guikit:internal/container/summon

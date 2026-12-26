@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/ticks_to_time [MACRO]
 $scoreboard players set $ttt_t vortex.tmp $(ticks)
 

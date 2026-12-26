@@ -1,4 +1,5 @@
 """Static guard and archive-integrity checks; not a Minecraft runtime test."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import hashlib,json,unittest,zipfile
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]

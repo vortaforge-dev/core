@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 // Headless Spyglass check for a pure datapack repository.
 // Usage: node scripts/spyglass-check.mjs [projectRoot]
 // Exit code 1 when at least one error-level diagnostic is found.

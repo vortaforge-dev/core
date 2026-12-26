@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/run_sequence
 # ─────────────────────────────────────────────────────────────────
 # Schedules a list of commands to run sequentially, each separated

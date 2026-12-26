@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # When multi_exec is enabled → sequential full commands
 scoreboard players set #vf_macro.force_ok vf_macro 0
 execute if data storage vf_macro:config {multi_exec:1b} run scoreboard players set #vf_macro.force_ok vf_macro 1

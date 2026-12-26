@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/perm/enforce_off
 # Turn permission enforcement OFF: every api/perm/require and api/perm/check passes for everybody.
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — translate this tick's statistics into state
 # tags and one-shot event hooks.
 

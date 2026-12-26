@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/cb/seq_expand
 # Converts cb.cmds list + interval into individual cb_queue entries.
 # Each entry gets ticks_left = (index + 1) * interval.

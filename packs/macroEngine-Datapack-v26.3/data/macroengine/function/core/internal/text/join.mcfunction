@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/join
 # Concatenates the strings in macroengine:text pc into macroengine:text out.
 # Every entry must already be free of double quotes and backslashes (see safe).

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/macro_function/false - Disable macro-called function IDs: every `$function $(id)` line
 # Caller: vortex.admin tag required.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

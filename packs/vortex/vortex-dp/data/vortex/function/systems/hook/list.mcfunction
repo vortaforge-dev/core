@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/list
 # Shows all registered hook binds to vortex.admin players.
 

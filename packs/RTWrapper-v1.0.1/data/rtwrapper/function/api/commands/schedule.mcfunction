@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /schedule.
 # Parameter order: action, function_id, time, mode
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

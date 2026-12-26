@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/config/get
 # Reads one runtime config value.
 # INPUT  macroengine:engine config_in.key   any key from docs/config.md

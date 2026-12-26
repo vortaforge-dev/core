@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/dbg/trim_err
 # Keeps storage vortex:dbg err at 50 entries (drops the oldest).
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

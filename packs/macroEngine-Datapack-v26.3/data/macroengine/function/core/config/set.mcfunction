@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/config/set
 # Sets one runtime config value, validated against the schema and applied at once.
 # Unknown keys, wrong value types and unsafe strings change nothing.

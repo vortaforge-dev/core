@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/title/times [MACRO]
 # Sets title timing for a player without showing anything.
 # Input (macro args): player, fade_in, stay, fade_out (ticks)

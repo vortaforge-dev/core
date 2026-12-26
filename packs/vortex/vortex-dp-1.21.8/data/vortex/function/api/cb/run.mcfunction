@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cb/run
 # ─────────────────────────────────────────────────────────────────
 # Executes a raw command string via a temporary command block.

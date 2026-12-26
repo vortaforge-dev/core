@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/perm/false — Disable the perm module: permission checks pass for everybody
 
 # Who may flip it: a server/console executor (no entity) or a player with the vortex.admin tag.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/config/reset
 # Restores every runtime config value to its default and applies it.
 data remove storage macroengine:engine config

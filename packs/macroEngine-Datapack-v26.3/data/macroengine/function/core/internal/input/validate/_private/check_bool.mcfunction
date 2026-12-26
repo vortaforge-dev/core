@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:core/internal/input/validate/_private/check_bool  [INTERNAL]
 # ======================================================================================

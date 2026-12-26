@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/cb/internal/process_step
 # Pops first entry from _cb_work.
 # ticks_left == 1 → fire now.

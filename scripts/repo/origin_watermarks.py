@@ -27,6 +27,7 @@ Usage (from anywhere inside the repo):
 Maintainers run --write; contributors do not hand-edit these files (CONTRIBUTING.md).
 Resource packs (assets/ without data/) carry no watermark, same as build.gradle.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import argparse
 import json
 import os

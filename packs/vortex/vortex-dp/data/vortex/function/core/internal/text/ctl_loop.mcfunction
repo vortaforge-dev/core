@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/ctl_loop [INTERNAL]
 # Pops the first character of cf and compares it with \n, \r and \t.
 data modify storage vortex:text sc set string storage vortex:text cf 0 1

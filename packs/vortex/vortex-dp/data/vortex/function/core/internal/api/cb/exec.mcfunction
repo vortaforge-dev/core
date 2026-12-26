@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/cb/exec
 # Macro: called via "function ... with storage vortex:input cb"
 # Expected keys: cmd (string), x (int), y (int), z (int)

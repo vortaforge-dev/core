@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/player/assign_pid [MACRO]
 execute store result score $next_pid vortex.tmp run data get storage vortex:engine _pid_seq
 

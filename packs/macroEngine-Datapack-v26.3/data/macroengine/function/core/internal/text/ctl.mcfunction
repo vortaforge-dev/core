@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/ctl
 # RETURN 1 when macroengine:text s contains a newline, a carriage return or a tab, else 0.
 # Such characters cannot be substituted into a macro line, so validators reject them.

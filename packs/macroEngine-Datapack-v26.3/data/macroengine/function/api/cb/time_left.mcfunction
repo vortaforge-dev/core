@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/time_left
 # ─────────────────────────────────────────────────────────────────
 # Reports how long until the NEXT pending entry of one run_delayed /

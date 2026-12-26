@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/rng/coin_flip [MACRO]
 # Flips a fair coin using the seeded generator.

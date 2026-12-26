@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/math/lcm
 # EKOK (LCM) hesaplar: lcm(a,b) = |a*b| / gcd(a,b)

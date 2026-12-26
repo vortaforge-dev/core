@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:api/notice/show
 # Shows the "read before you use Vortex" dialog to @s (a player), built with the

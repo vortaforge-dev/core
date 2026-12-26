@@ -26,6 +26,7 @@ public class JoinThrottleMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         ThrottleSettings settings = SettingsFile.loadOrCreate(
                 FabricLoader.getInstance().getConfigDir().resolve("join-throttle.json"), LOGGER);
         JoinThrottle.configure(settings);

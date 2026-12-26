@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 forceload add 0 0
 execute unless data storage vf_macro:config engine_y run data modify storage vf_macro:config engine_y set value 0
 execute store result score #vf_macro.engine_y vf_macro run data get storage vf_macro:config engine_y

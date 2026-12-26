@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/wand/check_item [MACRO]
 # $(tag) → custom_data tag name
 # If the item in the player's main hand has this tag, run the bind.

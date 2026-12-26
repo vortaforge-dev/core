@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/log/error
 # Usage: $function macroengine:systems/log/error {message:"[System] Something failed"}
 # Level: 1 — always shown unless log is off

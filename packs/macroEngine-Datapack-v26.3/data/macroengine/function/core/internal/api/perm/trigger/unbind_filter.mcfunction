@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/perm/trigger/unbind_filter
 execute unless data storage macroengine:engine _pt_unbind[0] run return 0
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Snapshot click before anything mutates storage
 data modify storage guikit:act click set from storage guikit:ctx click
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Macro: called with storage rtwrapper:api trigger (fields: objective, optional enabled).
 # If "enabled" is absent, defaults to 1b (this is what api/trigger/enable.mcfunction relies
 # on - it does not set the field itself). api/trigger/disable.mcfunction sets it to 0b before

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/gamerule/read [MACRO]
 # Reads gamerule value from engine storage into output.
 # Called by get only.

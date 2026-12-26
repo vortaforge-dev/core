@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/replace
 # Input:  macroengine:input string  — original string
 #         macroengine:input find    — substring to replace

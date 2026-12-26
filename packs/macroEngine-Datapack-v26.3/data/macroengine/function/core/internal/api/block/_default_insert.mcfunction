@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_default_insert [INTERNAL]
 # Default insert: the item goes into the first free slot (the slot used is written to macroengine:input slot).
 execute unless data storage macroengine:input item.id run return 0

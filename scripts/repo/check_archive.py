@@ -50,6 +50,7 @@ Usage
     python3 scripts/repo/check_archive.py --strict   # warnings become failures
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import re

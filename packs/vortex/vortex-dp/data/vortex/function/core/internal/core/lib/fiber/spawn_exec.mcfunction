@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/fiber/spawn_exec [MACRO]
 # INPUT: $(id), $(func)
 

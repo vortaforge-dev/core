@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /tp.
 # Parameter order: target, x, y, z, rotation, facing_mode, facing_target, facing_anchor
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

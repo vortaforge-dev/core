@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage vf_macro:internal token_list[0] run scoreboard players set #vf_macro.resolve_done vf_macro 1
 
 execute if data storage vf_macro:internal token_list[0] run data modify storage vf_macro:internal current set from storage vf_macro:internal token_list[0]

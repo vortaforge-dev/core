@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/item/use_cooldown_check
 #
 # Reads minecraft:custom_data.macroengine.cooldown_until from the target's

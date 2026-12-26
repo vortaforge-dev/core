@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/perm/trigger/player_dispatch [MACRO]
 $scoreboard players operation $ptd_val macroengine.tmp = @s $(name)
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/interaction/bind_attack_do [MACRO] [INTERNAL]
 # Called by bind_attack with storage vortex:input {} to do the actual append.
 # INPUT: $(tag), $(func)

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Run pages[page].on_enter function list if present
 data modify storage guikit:work id set from storage guikit:ctx menu
 function guikit:internal/draw/load_menu with storage guikit:work

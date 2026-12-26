@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/logic/if_gt [MACRO]
 execute if data storage macroengine:engine modules{logic:0b} run return 0
 $scoreboard players set $if_a macroengine.tmp $(a)

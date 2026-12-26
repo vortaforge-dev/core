@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # AS dropped GUI item entity (guigen drop)
 data modify storage guikit:work thrower set from entity @s Thrower
 tag @a remove guikit.thrower

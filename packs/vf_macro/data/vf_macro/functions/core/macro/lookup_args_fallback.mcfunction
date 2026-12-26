@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Fallback key lookup in vf_macro:args
 scoreboard players set #vf_macro.key_found vf_macro 0
 

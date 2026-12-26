@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage guikit:work rewards[0] run return 0
 execute store result score #w guikit.tmp run data get storage guikit:work rewards[0].weight
 execute unless score #w guikit.tmp matches 1.. run scoreboard players set #w guikit.tmp 1

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — heartbeat.
 # Re-schedules itself, then runs the per-player pipeline for everyone online.
 

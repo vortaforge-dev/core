@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/queue/size
 # Writes the current work_queue item count to macroengine:output queue.size.
 # No macro input required.

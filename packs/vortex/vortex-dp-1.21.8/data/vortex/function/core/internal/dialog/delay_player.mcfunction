@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/delay_player [MACRO]
 $execute unless data storage vortex:dialog_db players.p$(id).delayed run return 0
 $execute store result score #delay_epoch vortex.dialog_tmp run data get storage vortex:dialog_db players.p$(id).delayed.epoch

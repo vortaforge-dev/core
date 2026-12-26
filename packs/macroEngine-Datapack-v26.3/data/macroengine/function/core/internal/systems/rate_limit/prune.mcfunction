@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/internal/prune — Remove hits outside the sliding window [MACRO]
 # Input: $(rule_key), macroengine:rate_limit.prune_before (int, from evaluate)
 #

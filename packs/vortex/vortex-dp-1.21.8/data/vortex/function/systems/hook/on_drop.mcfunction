@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/on_drop
 # Binds a function or command to the "drop_item" event.
 #

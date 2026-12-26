@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/events/uro_loop
 function macroengine:core/internal/events/uro_check with storage macroengine:engine _uro.src[0]
 data remove storage macroengine:engine _uro.src[0]

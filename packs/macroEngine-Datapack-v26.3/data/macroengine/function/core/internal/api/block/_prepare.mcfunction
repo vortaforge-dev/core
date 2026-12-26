@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_prepare [INTERNAL]
 # Shared first step of insert / take / hopper_in / hopper_out / validate.
 # Checks the block id (safe_name), the position and slot (as numbers), that the id is registered,

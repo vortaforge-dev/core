@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/run_cmd [MACRO]
 # INPUT: $(cmd)
 # @s = the triggering player

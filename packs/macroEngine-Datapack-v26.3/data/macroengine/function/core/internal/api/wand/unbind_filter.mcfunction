@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/wand/internal/unbind_filter
 # Write back entries from _wand_unbinds that do not match _wand_filter_tag.
 

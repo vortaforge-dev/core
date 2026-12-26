@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/diagnostics/checks/modules_step
 # Internal: recursive walk over macroengine:diagnostics work.pending (one name per call).
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/migrate — persistent-state migration chain
 #
 # Vortex keeps its persistent state in command storage (vortex:engine and the

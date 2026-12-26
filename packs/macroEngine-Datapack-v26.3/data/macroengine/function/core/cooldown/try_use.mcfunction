@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:core/cooldown/try_use
 # Atomic 'is it ready? then start it' for a cooldown. check + set in one call, so two

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:callback/dispatch_handler
 # Listed in #vortex:callback/dispatch, so it sees every callback. It only reads top (a copy of stack[-1])
 # and never removes it; the runner pops the entry afterwards.

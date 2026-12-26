@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/notifications_show [MACRO]
 $execute unless data storage vortex:dialog_db players.p$(id).notifications[0] run return 0
 $execute unless data storage vortex:dialog_db players.p$(id){notify_open:1b} run data modify storage vortex:dialog_db players.p$(id).notify_return set from storage vortex:dialog_db players.p$(id).view

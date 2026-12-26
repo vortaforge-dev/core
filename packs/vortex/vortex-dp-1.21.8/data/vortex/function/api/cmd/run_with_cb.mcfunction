@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Add forceload
 execute if data storage vortex:engine modules{cmd:0b} run return 0
 forceload add 0 0

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_using_item
 # @s = player who triggered the event
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"using_item"}

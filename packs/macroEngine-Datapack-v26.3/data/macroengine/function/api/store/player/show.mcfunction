@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/player/show
 # Reads the executor's per-player value (api/store/player/get) and prints it to @s with tellraw.
 #

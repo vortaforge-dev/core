@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/dbg/trim_out
 # Keeps storage vortex:dbg out at 50 entries (drops the oldest).
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

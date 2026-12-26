@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/pop [MACRO]
 # Removes the LAST element of the list at storage/path and puts it in vortex:store nbt.result.
 # Input (macro args): storage, path.  RETURN 1 when an element was popped, 0 for an empty/missing list.

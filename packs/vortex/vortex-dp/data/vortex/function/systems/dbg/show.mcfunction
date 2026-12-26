@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/dbg/show
 # Prints dbg.out and dbg.err to @s on request (this is the only place they reach chat).
 # Caller: vortex.admin tag required.
