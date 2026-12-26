@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Runs as the triggering player. Reads the value, resets + re-arms the trigger,
 # then routes to a public ts: function.

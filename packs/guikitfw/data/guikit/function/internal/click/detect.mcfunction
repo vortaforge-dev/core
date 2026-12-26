@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # click score: 0 idle, 1 detected (handler runs), 2 handled
 # NOTE: nothing in this pack calls this function. core/player_tick_entity and
 # core/player_tick_block run internal/click/shift and then internal/click/maybe_left,

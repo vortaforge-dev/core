@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/state/set_score
 # Sets a player's integer state on the macroengine.state scoreboard.
 # Usage: $function macroengine:core/state/set_score {value:1}

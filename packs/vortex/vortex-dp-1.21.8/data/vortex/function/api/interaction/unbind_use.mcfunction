@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/interaction/unbind_use [MACRO]
 execute if data storage vortex:engine modules{interaction:0b} run return 0
 execute unless data storage vortex:engine interaction_binds.use[0] run return 0

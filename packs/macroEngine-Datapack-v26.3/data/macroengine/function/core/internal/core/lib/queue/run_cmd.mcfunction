@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/core/lib/queue/run_cmd [MACRO]
 # Gated by systems/cmd_gate/check (config dynamic_cmd + cmd.dynamic permission + blocklist).
 

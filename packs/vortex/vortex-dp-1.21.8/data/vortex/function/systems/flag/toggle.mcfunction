@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/flag/toggle [MACRO]
 scoreboard players set $ftgl vortex.tmp 0
 $execute if data storage vortex:engine flags.$(key) run scoreboard players set $ftgl vortex.tmp 1

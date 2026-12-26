@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/interaction/check_bind [MACRO]
 $data modify storage macroengine:engine _dispatch.func set value "$(func)"
 $execute if entity @e[type=minecraft:interaction,tag=macroengine.ia_active,tag=$(tag),limit=1] run function #macroengine:internal/dispatch

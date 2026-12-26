@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/text/explain
 # Prints the NBT text-component rendering rules this module exists to

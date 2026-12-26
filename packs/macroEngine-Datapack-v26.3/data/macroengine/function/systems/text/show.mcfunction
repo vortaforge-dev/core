@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/text/show [MACRO]
 # Prints one NBT value to the caller, rendered as plain text.

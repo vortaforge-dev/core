@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/item/use_cooldown
 #
 # Stamps a per-item custom cooldown expiry tick under

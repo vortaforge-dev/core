@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:api/cmd/other/multi_cmd/advanced/internal/sort_append_loop
 # Recursive: drain _sort_tmp into _mcmd_queue one item at a time.

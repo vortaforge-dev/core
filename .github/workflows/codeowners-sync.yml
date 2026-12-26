@@ -13,6 +13,7 @@ permissions: {}
 
 jobs:
   sync:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     # Named for consistency: build.yml and backup-org.yml both name their jobs,
     # so the run page showed a bare "sync" here and nothing else.
     name: Generate and propose CODEOWNERS

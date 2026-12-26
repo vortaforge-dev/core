@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/cmd/other/multi_cmd/internal/step
 # Dequeue one command and execute it, then recurse

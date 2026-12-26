@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/tick/player_systems
 execute as @a[scores={vortex.run=1..}] run function #vortex:admin/run
 scoreboard players set @a[scores={vortex.run=1..}] vortex.run 0

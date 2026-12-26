@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/container/slot_set
 # Writes an item into one slot (replaces what was there).
 #

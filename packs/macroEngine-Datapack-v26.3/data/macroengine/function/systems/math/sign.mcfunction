@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/math/sign [MACRO]
 execute if data storage macroengine:engine modules{math:0b} run return 0
 $scoreboard players set $sign_v macroengine.tmp $(value)

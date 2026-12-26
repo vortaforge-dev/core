@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/events/register_once [MACRO] [INTERNAL]
 # $(event), $(func) validated by events/register_once.

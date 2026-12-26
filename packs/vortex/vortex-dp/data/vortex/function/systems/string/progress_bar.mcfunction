@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/string/progress_bar [MACRO]
 execute if data storage vortex:engine modules{string:0b} run return 0
 $scoreboard players set $pb1_seg vortex.tmp $(current)

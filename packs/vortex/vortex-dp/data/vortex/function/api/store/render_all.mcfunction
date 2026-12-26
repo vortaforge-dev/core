@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/render_all
 # Renders the same template once for every online player (each render runs as that player, so
 # %player%, %p:name% and %score:obj% resolve per recipient) and collects plain strings.

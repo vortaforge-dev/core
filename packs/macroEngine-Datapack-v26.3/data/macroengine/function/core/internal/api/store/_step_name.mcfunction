@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_step_name [INTERNAL]
 # The head follows an opening '%'. It is a token only when a closing '%' exists, i.e.
 # another segment follows; otherwise "%" + head is kept as text.

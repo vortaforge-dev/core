@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/gamerule/normalize_run  [INTERNAL]
 # Called by normalize, which resets the text buffers afterwards.
 data modify storage vortex:text s set from storage vortex:input rule

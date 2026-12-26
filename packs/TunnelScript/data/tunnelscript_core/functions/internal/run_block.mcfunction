@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Run the command string at storage tunnelscript:in cmd via a command block.
 # 1.19.2 has no macros, so this is how a runtime-built command gets executed.

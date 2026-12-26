@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/tick/player_systems
 execute as @a[scores={macroengine.run=1..}] run function #macroengine:admin/run
 scoreboard players set @a[scores={macroengine.run=1..}] macroengine.run 0

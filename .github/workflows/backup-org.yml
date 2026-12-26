@@ -110,6 +110,7 @@ concurrency:
 
 jobs:
   backup:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     # Named so the run page shows what the job does instead of the bare id.
     name: Back up organization / account
     runs-on: ubuntu-latest

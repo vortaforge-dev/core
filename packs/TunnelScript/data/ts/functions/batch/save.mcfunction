@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Save storage tunnelscript:in commands[] into a fixed batch slot (1..9).
 # Input: {slot:1,name:"starter",commands:["say hi","give @p apple"]}

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/fiber/internal/resume_dispatch [MACRO]
 # Dispatched via the queue -> queue_run_func -> #macroengine:internal/dispatch
 # -> core/dispatch/exec chain. core/dispatch/exec forwards the entire

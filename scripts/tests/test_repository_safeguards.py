@@ -8,6 +8,7 @@ tests keep the historical copies statically honest and assert that the live
 tree agrees with its switch allowlist and archive registry.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import os

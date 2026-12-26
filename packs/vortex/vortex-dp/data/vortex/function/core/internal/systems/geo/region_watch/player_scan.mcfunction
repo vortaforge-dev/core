@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/geo/region_watch/player_scan
 # @s = the player to check
 # Reads coordinates to storage, then iterates all regions.

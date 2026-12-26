@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:input/private/name_tag_capture  [INTERNAL — do not call directly]
 # ======================================================================================

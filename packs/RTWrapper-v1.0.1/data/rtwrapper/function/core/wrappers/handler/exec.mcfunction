@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Macro dispatch. `cmd` must match an internal wrapper dispatcher file name.
 # Dispatch is off by default (score #dynamic, rtw.config): rtwrapper:api/dynamic/on enables it.
 execute unless score #dynamic rtw.config matches 1 run return 0

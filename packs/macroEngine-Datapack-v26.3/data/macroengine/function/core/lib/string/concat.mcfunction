@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/concat
 # Input:  macroengine:input list   — list of strings to concatenate
 # Output: macroengine:output string.result — combined string

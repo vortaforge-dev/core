@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:world/entity/count_near
 # Counts entities of one type within a radius of the executor's position.

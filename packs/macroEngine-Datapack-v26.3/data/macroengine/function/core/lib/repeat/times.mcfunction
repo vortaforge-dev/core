@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/repeat/times [MACRO]
 $scoreboard players set $rn_n macroengine.tmp $(n)
 scoreboard players set $rn_i macroengine.tmp 0

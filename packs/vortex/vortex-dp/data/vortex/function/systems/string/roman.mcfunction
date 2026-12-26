@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/string/roman [MACRO]
 # Converts an integer 1..3999 to a Roman numeral string.

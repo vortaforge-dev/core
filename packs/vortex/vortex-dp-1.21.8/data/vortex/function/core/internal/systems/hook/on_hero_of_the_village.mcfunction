@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/on_hero_of_the_village
 # @s = player who triggered the event
 data modify storage vortex:engine _hook_fire_tmp set value {event:"hero_of_the_village"}

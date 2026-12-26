@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/shift [MACRO]
 # Removes the FIRST element of the list at storage/path (queue behaviour) into vortex:store nbt.result.
 # Input (macro args): storage, path.  RETURN 1 when an element was removed, 0 otherwise.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_reg_fn [INTERNAL, MACRO: k]
 # Register step for one handler key: absent is fine, present must be a valid function id.
 $execute unless data storage macroengine:input $(k) run return 1

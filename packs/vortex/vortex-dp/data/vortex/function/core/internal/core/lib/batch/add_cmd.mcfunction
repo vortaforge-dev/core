@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/batch/add_cmd [MACRO]
 # INPUT: $(id) — cmd is NBT-copied from vortex:input, not macro-spliced
 # Called with cmd field guaranteed.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_validate_stage [INTERNAL]
 # validate handler when registered, otherwise: the block must be a container. RETURN 1 allowed, 0 denied.
 data modify storage macroengine:block tmp.m.h set value "validate"

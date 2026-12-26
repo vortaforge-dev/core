@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:api/wand/register_cmd
 # Binds a raw command to a wand (carrot_on_a_stick).

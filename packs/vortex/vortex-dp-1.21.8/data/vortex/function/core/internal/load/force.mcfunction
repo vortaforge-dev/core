@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/force
 # Force reload: applies immediately. Discards live
 # engine state (global.loaded and everything load/all's "unless data"

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/config — Register or update a rate limit rule [MACRO]
 #
 # Creates or replaces a sliding window rule for any key.

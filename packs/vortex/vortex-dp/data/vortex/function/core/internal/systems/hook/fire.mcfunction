@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/fire [MACRO]
 # INPUT: $(event) — event name to fire
 # @s = the triggering player

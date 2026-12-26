@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:input/private/cbm_process  [INTERNAL — do not call directly]
 # ======================================================================================

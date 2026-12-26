@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Disable a registered RTWrapper trigger (score changes are ignored by poll until
 # re-enabled). No-op if unregistered.
 # Required storage keys: trigger.objective (string).

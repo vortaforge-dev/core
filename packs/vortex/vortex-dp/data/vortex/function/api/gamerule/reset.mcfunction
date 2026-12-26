@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/gamerule/reset [MACRO]
 # Removes a custom gamerule from engine storage entirely.
 # Does NOT touch vanilla /gamerule — this is for vortex-tracked rules only.

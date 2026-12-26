@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/queue/clear
 # Discards all pending work_queue items immediately.
 # No macro input required.

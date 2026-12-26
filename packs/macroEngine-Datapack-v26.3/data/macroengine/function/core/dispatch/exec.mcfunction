@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/dispatch/exec [MACRO]
 # THE ONLY file in macroengine that executes $function $(func).

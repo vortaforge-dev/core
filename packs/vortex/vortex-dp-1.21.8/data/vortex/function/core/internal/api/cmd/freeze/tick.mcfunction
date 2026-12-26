@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:core/internal/api/cmd/freeze/tick  [INTERNAL — runs via #vortex:loop]
 # Hooked into #vortex:loop (listed in tags/function/loop.json; core/tick runs that tag as every online player each tick).

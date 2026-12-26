@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/dispatch
 # Iterates _hook_iter list, runs matching events.
 

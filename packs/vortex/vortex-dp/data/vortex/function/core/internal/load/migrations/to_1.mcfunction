@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/migrations/to_1
 # Migration step: state schema 0 (legacy, no state_version recorded) → 1.
 #

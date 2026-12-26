@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — module marker (load step 1 of 3).
 # macroEngine targets a single Minecraft version per pack, so instead of
 # probing for installed library versions we simply pin the module marker

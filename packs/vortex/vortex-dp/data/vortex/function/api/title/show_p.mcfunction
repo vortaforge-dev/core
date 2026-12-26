@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/title/show_p - title + subtitle with %tokens% for @s
 #
 # Unlike title/show (which builds {"text":"$(title)"} and breaks on quotes or backslashes)

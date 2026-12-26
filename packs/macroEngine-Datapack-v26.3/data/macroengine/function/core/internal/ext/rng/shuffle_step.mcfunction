@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:core/internal/ext/rng/shuffle_step [INTERNAL]
 # One Fisher-Yates round: swap element #ext_shf_i with a random element 0..#ext_shf_i,

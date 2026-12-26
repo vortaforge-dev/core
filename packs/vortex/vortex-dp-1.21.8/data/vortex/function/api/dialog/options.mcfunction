@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/options [MACRO]
 $data modify storage vortex:dialog_layout escape set value $(escape)
 scoreboard players set #escape_valid vortex.dialog_tmp 0

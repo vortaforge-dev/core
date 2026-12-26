@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Called by quickshare:share with execution at the player (only when the
 # player's main hand is not empty).
 # Summons a scratch item entity, overwrites its Item with the player's mainhand

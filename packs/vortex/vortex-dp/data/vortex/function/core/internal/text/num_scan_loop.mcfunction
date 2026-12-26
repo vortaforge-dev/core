@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/num_scan_loop [INTERNAL] every character except the decimal point must be a digit
 execute unless score #tx_i vortex.tmp < #tx_len vortex.tmp run return 1
 execute if score #tx_i vortex.tmp = #tx_dotpos vortex.tmp run scoreboard players add #tx_i vortex.tmp 1

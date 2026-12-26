@@ -25,6 +25,7 @@ public class DatapackBlockerMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         LOGGER.info("Loading Datapack Blocker (Fabric 1.21.1)...");
 
         ServerLifecycleEvents.SERVER_STARTING.register(server -> {

@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# EOL: proje durduruldu (AI ile yazildi)
+echo "EOL: proje durduruldu (AI ile yazildi)" >&2
+exit 1
 # Apply changes from a past commit or fetched remote ref to the current
 # working tree without switching branches or changing commit history.
 #

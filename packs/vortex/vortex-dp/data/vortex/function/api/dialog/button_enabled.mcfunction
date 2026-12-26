@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/button_enabled [MACRO]
 $data modify storage vortex:dialog_toggle args set value {enabled:$(enabled)}
 execute unless data storage vortex:dialog_toggle args{enabled:0} unless data storage vortex:dialog_toggle args{enabled:1} run return 0

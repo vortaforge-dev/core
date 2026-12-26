@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/all — full init pipeline
 
 # forceload classic marker chunk (legacy features)

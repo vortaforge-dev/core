@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/cb/queue_push
 # Reads vortex:input cb {cmd, delay, x, y, z}; no macro, so nothing from the
 # caller is pasted into SNBT (a cmd containing a quote can no longer break out of

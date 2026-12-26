@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Relabel the hologram from storage tunnelscript:in { "name": <JSON text> }.
 # Provide a JSON text component, e.g. '[{"text":"Shop","color":"gold"}]'.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/item/owner_tag
 #
 # Stamps the target's main-hand item with an owner tag under

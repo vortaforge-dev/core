@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Raycast start
 # Reset distance counter (max 50 steps = 5 blocks)
 execute if data storage vortex:engine modules{hook:0b} run return 0

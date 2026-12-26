@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — cache the player's UUID into scores so other
 # systems can compare identities via scoreboard logic.
 

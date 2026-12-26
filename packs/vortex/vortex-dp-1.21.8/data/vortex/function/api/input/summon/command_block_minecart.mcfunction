@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/summon/command_block_minecart
 # Clear previous owner tag (multiplayer-safe)
 tag @a remove vortex.cbm_owner

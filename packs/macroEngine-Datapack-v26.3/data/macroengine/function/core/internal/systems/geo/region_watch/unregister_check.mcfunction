@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/region_watch/internal/unregister_check [MACRO]
 # INPUT: $(id) — _rw_cur'dan beslenir
 # If id does not match, add to _rw_new (keep).

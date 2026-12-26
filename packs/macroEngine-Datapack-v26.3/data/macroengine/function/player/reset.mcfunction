@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/reset [MACRO]
 $data remove storage macroengine:engine players.$(player)
 $data remove storage macroengine:engine cooldowns.$(player)

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /clone.
 # Parameter order: begin, end, destination, mask_mode, clone_mode, filter
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

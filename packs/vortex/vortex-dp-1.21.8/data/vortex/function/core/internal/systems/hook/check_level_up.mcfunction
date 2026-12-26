@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/check_level_up
 execute store result score $hlvl_cur vortex.tmp run data get entity @s XpLevel
 execute if score @s vortex.hook_lvl < $hlvl_cur vortex.tmp run scoreboard players operation @s vortex.hook_lvl_new = $hlvl_cur vortex.tmp

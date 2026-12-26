@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/internal/exec
 # Macro: called via "function ... with storage macroengine:input cb"
 # Expected keys: cmd (string), x (int), y (int), z (int)

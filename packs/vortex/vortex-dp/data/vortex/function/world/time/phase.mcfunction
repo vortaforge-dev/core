@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:world/time/phase
 # 26.x ("World Clocks") grammar: `time query day` returns ticks-into-day
 # (0..23999), which is what the ranges below need. The old `time query

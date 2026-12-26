@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Private — resolve current part (pure 1.16–1.20)
 # {key:"name"}           → lookup vf_macro:args.name

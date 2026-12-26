@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Storage removal: applies immediately — no permission check. This command
 # can destroy arbitrary storage data (including vortex's own engine
 # state) — callers should be careful with $(path).

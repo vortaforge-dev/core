@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/version/define
 # Single source of the pack's own version. Nothing else in this pack writes
 # global.version or vortex.meta #vortaforge.packs.vortex.version directly -

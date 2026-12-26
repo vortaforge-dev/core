@@ -18,6 +18,7 @@ permissions:
 
 jobs:
   public-reference:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Public cross-repository action reference
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -67,6 +68,7 @@ jobs:
         run: test "$RESULT" = failure
 
   new-actions:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Download, execute and Python actions
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -132,6 +134,7 @@ jobs:
         run: test "$RESULT" = failure
 
   new-public-reference:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: New actions through public repository reference
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -171,6 +174,7 @@ jobs:
           test "$IMPORTS" = json
 
   root-dispatch:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Root dispatcher
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -249,6 +253,7 @@ jobs:
         run: test "$RESULT" = failure
 
   root-public-reference:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Public root dispatcher reference
     runs-on: ubuntu-latest
     timeout-minutes: 10

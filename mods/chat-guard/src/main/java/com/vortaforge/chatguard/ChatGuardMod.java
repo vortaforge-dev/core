@@ -33,6 +33,7 @@ public class ChatGuardMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         settings = SettingsFile.loadOrCreate(FabricLoader.getInstance().getConfigDir().resolve("chat-guard.json"), LOGGER);
         limiter = new ChatLimiter<>(settings.maxMessages, settings.windowSeconds * 1000L,
                 settings.duplicateSeconds * 1000L, settings.maxLength, MAX_TRACKED_SENDERS);

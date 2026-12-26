@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/auto_refresh [MACRO]
 $data modify storage vortex:dialog_refresh requested set value $(ticks)
 execute store result score #refresh_ticks vortex.dialog_tmp run data get storage vortex:dialog_refresh requested

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Set the max actions processed per run (safety cap).
 # Input: storage tunnelscript:in { "value": 256 }

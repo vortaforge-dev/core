@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Stores #vf_macro.value into args under path given by in.path if set, else "value"
 # Default:

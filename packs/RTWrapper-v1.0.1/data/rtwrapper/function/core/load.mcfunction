@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper core bootstrap.
 # Scoreboards are intentionally stable fake-player state; existing values are not overwritten.
 

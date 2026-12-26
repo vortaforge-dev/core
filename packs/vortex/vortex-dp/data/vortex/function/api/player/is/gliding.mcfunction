@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:api/player/is/gliding
 # Checks whether the named player is currently gliding with an elytra.

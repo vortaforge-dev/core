@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/internal/systems/rng/_auto_seed
 # First-use seeding. Called only when rng.state does not exist yet, so

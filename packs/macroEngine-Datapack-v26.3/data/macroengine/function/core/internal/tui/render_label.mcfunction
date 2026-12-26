@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/tui/render_label [INTERNAL]
 # Renders macroengine:tui in.label (with %tokens%, in.args) into the plain string macroengine:tui l.
 # Leaves l unset when in.label is missing or the template is invalid.

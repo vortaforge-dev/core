@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/to_number
 # INPUT  vortex:text: s (string like "42", "-7", "3.14")
 # OUTPUT vortex:text: out (int or double)   on failure: err, out unset

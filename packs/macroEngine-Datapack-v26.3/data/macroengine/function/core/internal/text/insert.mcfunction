@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/insert
 # INPUT  macroengine:text: s, ins (strings), at (int, 0..length)
 # OUTPUT macroengine:text: out (string)   on failure: err, out unset

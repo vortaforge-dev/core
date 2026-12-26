@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Public action 1 — perm 0. Lines gated by the player's vfm_perm score.
 tellraw @s [{"text":"===== VF Macro Trigger Menu (v1.6.3) =====","color":"gold","bold":true}]
 tellraw @s [{"text":"Your permission level: ","color":"gray"},{"score":{"name":"@s","objective":"vfm_perm"},"color":"yellow"}]

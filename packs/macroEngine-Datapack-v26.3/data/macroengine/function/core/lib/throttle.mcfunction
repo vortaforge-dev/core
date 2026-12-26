@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/throttle [MACRO]
 scoreboard players set $thr_go macroengine.tmp 1
 

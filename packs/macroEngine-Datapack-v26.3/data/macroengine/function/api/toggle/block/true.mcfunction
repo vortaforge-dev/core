@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/block/true — Enable the block module
 
 execute unless entity @s[tag=macroengine.admin] run return 0

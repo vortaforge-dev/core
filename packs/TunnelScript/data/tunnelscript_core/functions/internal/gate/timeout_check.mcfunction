@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Runs every tick from tick.mcfunction. If a gate has been pending for 600+
 # ticks (30 real seconds at normal tick rate), auto-cancel it.

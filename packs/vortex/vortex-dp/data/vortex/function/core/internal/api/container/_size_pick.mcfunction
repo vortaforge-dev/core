@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/container/_size_pick [INTERNAL, MACRO: src, ovr]
 # Sets #ct_size (vortex.tmp) from vortex:input <ovr> when given, else from the block
 # at vortex:container <src> {x,y,z}. RETURN 1 when 1..256, else 0.

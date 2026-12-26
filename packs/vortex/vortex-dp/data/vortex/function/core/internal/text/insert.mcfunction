@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/insert
 # INPUT  vortex:text: s, ins (strings), at (int, 0..length)
 # OUTPUT vortex:text: out (string)   on failure: err, out unset

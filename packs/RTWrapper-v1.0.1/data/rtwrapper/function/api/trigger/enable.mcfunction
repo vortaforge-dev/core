@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Enable a registered RTWrapper trigger (it will fire again when set). No-op if unregistered
 # or already enabled.
 # Required storage keys: trigger.objective (string).

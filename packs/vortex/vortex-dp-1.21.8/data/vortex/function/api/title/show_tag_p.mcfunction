@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/title/show_tag_p [MACRO]
 # show_p for every online player carrying a tag. Input (macro arg): tag. Storage input as show_p.
 execute if data storage vortex:engine modules{title:0b} run return 0

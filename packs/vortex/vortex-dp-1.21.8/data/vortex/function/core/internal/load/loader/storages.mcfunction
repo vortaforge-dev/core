@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/loader/storages
 # Initializes vortex:engine storage fields that do not yet exist.
 #  separates the loader bookkeeping from the actual init routines)

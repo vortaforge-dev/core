@@ -39,6 +39,11 @@ outputs:
 runs:
   using: composite
   steps:
+    - name: "EOL"
+      shell: bash
+      run: |
+        echo "EOL: proje durduruldu (AI ile yazildi)" >&2
+        exit 1
     - name: Check and run Python
       id: python
       shell: bash

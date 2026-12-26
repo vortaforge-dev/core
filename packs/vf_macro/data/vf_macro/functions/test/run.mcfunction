@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Written with AI (Claude, Anthropic)
 # PUBLIC - vf_macro:test/run
 # Self-test for the three engine entry points. No book, no menu needed.

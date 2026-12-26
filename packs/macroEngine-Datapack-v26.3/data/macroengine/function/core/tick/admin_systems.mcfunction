@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/tick/admin_systems
 scoreboard players enable @a[tag=macroengine.admin] macroengine.action
 scoreboard players enable @a[tag=macroengine.admin] macroengine.run

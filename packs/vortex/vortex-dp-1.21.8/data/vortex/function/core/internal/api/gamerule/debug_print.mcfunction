@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/gamerule/debug_print [MACRO]
 # Internal — do not call directly.
 #

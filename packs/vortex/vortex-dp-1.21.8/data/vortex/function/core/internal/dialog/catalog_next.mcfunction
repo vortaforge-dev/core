@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/catalog_next
 scoreboard players operation #target vortex.dialog_tmp = #page vortex.dialog_tmp
 scoreboard players add #target vortex.dialog_tmp 1

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cb/list
 # ─────────────────────────────────────────────────────────────────
 # Prints pending queue entries to the executor.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 forceload add 1 1
 setblock 1 0 1 minecraft:oak_sign{Text1:'{"text":""}'} replace

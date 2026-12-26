@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/wand/internal/give_lore_exec [MACRO]
 # INPUT (macro): $(player), $(tag), $(name), $(lore), $(color)
 #

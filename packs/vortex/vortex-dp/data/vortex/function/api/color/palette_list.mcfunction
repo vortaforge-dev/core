@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/color/palette_list
 # Prints all registered palette entries to the calling player.
 # Requires vortex.admin tag.

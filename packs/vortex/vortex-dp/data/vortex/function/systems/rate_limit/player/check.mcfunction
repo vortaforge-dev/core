@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/rate_limit/player/check — Per-player sliding window check [MACRO]
 #
 # Builds the compound key "player:<key>:<player>" and ensures the bucket exists.

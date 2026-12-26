@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/bind_exec [MACRO]
 # INPUT: $(event) - required
 # macroengine:input.func OR macroengine:input.cmd - one must exist

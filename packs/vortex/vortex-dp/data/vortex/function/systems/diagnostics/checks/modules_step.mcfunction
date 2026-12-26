@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/diagnostics/checks/modules_step
 # Internal: recursive walk over vortex:diagnostics work.pending (one name per call).
 

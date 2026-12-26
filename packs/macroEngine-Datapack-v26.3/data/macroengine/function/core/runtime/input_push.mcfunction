@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/runtime/input_push
 data modify storage macroengine:engine _input_stack append value {}
 

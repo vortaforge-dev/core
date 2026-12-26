@@ -17,6 +17,7 @@ permissions:
 
 jobs:
   datapack-guard:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Datapack guard (new datapacks, blocklist, kill switch)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -151,6 +152,7 @@ jobs:
           retention-days: 14
 
   verify:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Verify, test and package
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -299,6 +301,7 @@ jobs:
           retention-days: 7
 
   guigenmc-package:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: guigenmc source and wheel package
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -351,9 +354,9 @@ jobs:
           retention-days: 7
 
   gate:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Quality gate
     needs: [datapack-guard, verify, guigenmc-package]
-    if: always()
     runs-on: ubuntu-latest
     outputs:
       verified: ${{ steps.gate.outputs.verified }}

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/notice/load [INTERNAL]
 # Registers the per-player "has seen the notice" flag. Called from vortex:setup after the
 # dialog module is loaded. Players who have not seen the notice get it on the next tick

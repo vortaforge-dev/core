@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/container/info
 # One-call summary of a container block: size, used and free slots, first free slot.
 # INPUT  macroengine:input x, y, z, size (int 1..256, optional: needed for modded or unknown blocks;

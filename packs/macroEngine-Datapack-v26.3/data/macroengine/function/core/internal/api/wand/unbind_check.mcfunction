@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/wand/internal/unbind_check [MACRO]
 # $(tag) is the tag of the current record. Add back if it does not match _wand_filter_tag.
 

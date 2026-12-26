@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/load/cleanup
 # Full reverse of loader/scoreboards + loader/storages + the third (other.mcfunction)
 # load-time file. Undoes every init action from those three, in reverse order

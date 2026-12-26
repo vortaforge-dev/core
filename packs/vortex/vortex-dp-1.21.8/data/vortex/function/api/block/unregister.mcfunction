@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/block/unregister
 # Removes a registered custom block.
 # INPUT  vortex:input id   RETURN 1 done, 0 refused. Same caller rule as register.

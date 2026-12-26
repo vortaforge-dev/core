@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/cb/internal/tick
 # Called each tick when cb_queue is non-empty.
 # Processes all entries: decrements ticks_left, fires those that reach 0.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:hook/register
 # Binds the example's processing function to the player_death hook, once.
 # Hook binds live in storage (vortex:engine hook_binds) and survive

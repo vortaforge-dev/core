@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/lib/batch/flush
 # Splits batch jobs across spread_over ticks and adds them to process_queue.

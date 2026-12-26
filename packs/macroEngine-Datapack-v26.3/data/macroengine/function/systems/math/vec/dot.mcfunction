@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/math/vec/dot
 # Computes the dot product of two vectors. (ax*bx + ay*by + az*bz)

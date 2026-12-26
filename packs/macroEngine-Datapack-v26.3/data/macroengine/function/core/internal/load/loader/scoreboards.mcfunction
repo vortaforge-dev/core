@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/load/loader/scoreboards
 # (moved from macroengine:core/internal/load/load/scoreboards in v26.3 — load/ vs loader/
 #  separates the loader bookkeeping from the actual init routines)

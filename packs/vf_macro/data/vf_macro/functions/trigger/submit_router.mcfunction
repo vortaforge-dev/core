@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Private — dispatches vfm_submit by (vfm_action, vfm_step), then resets and
 # re-enables triggers (vanilla disables a trigger after each use).
 #

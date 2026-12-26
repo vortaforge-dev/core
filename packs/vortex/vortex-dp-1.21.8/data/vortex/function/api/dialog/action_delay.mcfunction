@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/action_delay [MACRO]
 $data modify storage vortex:dialog_delay args set value {ticks:$(ticks),callback:$(callback),payload:$(payload)}
 execute store result score #delay vortex.dialog_tmp run data get storage vortex:dialog_delay args.ticks

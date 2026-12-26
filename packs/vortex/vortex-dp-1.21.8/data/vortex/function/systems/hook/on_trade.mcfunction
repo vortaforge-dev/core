@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/on_trade
 # Advancement reward: runs when villager_trade triggers.
 # @s = the trading player

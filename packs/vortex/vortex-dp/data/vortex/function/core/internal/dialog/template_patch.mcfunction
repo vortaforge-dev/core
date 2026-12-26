@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/template_patch [MACRO]
 $execute if data storage vortex:dialog_work dialog.actions[{action:{command:"/trigger vortex.dialog_click set $(old)"}}] run data modify storage vortex:dialog_work dialog.actions[{action:{command:"/trigger vortex.dialog_click set $(old)"}}].action.command set value "/trigger vortex.dialog_click set $(new)"
 $execute if data storage vortex:dialog_work dialog.exit_action{action:{command:"/trigger vortex.dialog_click set $(old)"}} run data modify storage vortex:dialog_work dialog.exit_action.action.command set value "/trigger vortex.dialog_click set $(new)"

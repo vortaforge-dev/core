@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Extract the current action, decrement counter, dispatch if it's a cmd type.
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run scoreboard players remove #counter tunnelscript.vars 1

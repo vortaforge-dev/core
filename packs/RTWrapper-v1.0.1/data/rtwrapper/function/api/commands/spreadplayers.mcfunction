@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /spreadplayers.
 # Parameter order: center, spread_distance, max_range, height_mode, respect_teams, targets
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

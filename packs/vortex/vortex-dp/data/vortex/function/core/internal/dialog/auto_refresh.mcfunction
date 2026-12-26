@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/auto_refresh
 # Stop first: a missing/broken renderer must not loop every tick.
 function vortex:api/dialog/auto_refresh_stop

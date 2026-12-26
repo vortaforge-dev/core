@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/perm/trigger/check_bind
 execute unless data storage macroengine:engine _ptd_binds[0] run return 0
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/diagnostics/report
 # Prints a human-readable health report to @s. Collects first (systems/diagnostics/collect), so the
 # data is also left in vortex:output diagnostics. Read-only: it never changes engine state.

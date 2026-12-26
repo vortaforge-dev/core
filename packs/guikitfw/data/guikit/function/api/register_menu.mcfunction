@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # guikit :: api/register_menu
 # Input storage guikit:in: {id:"shop", menu:{...full menu object...}}
 # Writes into guikit:lib and rebuilds reg entry.

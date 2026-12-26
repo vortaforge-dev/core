@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 'use strict';
 
 // Minecraft 26.x pack.mcmeta constraints:

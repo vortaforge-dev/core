@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/perm/group/create [MACRO]  INPUT: $(group)
 # Creates an empty permission group. A group's permissions become effective
 # through the existing perm.<name> tags when the group is assigned, so

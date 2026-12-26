@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/dbg/err [MACRO]
 # Storage-based error line: same as systems/dbg/out but into storage vortex:dbg err.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

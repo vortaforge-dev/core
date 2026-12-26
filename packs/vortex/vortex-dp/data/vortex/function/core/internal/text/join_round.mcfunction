@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/join_round [INTERNAL] one reduction round, repeats until one entry is left
 data modify storage vortex:text nl set value []
 function vortex:core/internal/text/join_take

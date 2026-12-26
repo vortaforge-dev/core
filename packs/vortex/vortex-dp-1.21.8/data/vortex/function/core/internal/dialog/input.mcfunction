@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/input
 scoreboard players operation #ticket vortex.dialog_tmp = @s vortex.dialog_input
 scoreboard players operation #digit vortex.dialog_tmp = @s vortex.dialog_input

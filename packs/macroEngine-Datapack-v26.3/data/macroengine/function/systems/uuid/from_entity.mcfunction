@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ============================================================
 # macroengine:systems/uuid/from_entity
 # Converts the current entity's (@s) UUID to a hex string

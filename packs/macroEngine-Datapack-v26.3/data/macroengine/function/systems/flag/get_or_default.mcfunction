@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/flag/get_or_default
 # Returns 1b if the flag is set, otherwise stores the given default.

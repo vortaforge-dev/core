@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute store result storage vf_macro:in b int 1 run scoreboard players get @s vfm_num
 scoreboard players set @s vfm_num 0
 scoreboard players set @s vfm_step 3

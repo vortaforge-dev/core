@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macro $(key)
 $execute if score @s $(key) matches 1 run scoreboard players set #tog guikit.tmp 0
 $execute unless score @s $(key) matches 1 run scoreboard players set #tog guikit.tmp 1

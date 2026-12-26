@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/region_watch/internal/fire_leave [MACRO]
 # INPUT: $(on_leave) — from _rw_cur; called ONLY when on_leave field exists.
 # @s = player leaving the region

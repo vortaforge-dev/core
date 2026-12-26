@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/button_tooltip [MACRO]
 # Whole-component substitution preserves rich tooltips and quoting.
 execute unless data storage vortex:dialog_work dialog.actions[-1] run return 0

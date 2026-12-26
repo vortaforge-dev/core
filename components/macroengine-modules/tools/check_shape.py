@@ -20,6 +20,7 @@ Usage:
     python3 tools/check_shape.py --baseline old.json
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import json

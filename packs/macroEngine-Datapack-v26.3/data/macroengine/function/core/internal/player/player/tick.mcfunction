@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — per-player tick pipeline (@s = one player).
 # Order matters: clear last tick's state, refresh identity, detect movement,
 # dispatch accumulated events, let click detection run, zero the counters,

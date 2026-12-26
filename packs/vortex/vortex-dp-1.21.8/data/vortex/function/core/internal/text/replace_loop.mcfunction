@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/replace_loop [INTERNAL] emits "text before match" + replacement per match
 execute unless data storage vortex:text idx[0] run return 0
 execute store result score #tx_k vortex.tmp run data get storage vortex:text idx[0]

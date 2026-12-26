@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/exec [MACRO]
 # INPUT: $(func) — guaranteed present (check_bind ensures func exists)
 # @s = the triggering player

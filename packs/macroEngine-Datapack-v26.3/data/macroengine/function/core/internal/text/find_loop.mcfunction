@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/find_loop [INTERNAL] one window comparison per call
 scoreboard players operation #tx_a macroengine.tmp = #tx_i macroengine.tmp
 scoreboard players operation #tx_b macroengine.tmp = #tx_i macroengine.tmp

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ============================================================
 # macroengine:systems/uuid/match
 # Compares @s entity's UUID with macroengine:input value

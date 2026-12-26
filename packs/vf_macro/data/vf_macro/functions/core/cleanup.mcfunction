@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data remove storage vf_macro:internal current
 data remove storage vf_macro:internal resolve_list
 data remove storage vf_macro:internal token_list

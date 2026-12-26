@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/var/swap [MACRO]
 $data modify storage vortex:engine _swap.tmp set from storage vortex:engine players.$(player_a).$(key)
 $data modify storage vortex:engine players.$(player_a).$(key) set from storage vortex:engine players.$(player_b).$(key)

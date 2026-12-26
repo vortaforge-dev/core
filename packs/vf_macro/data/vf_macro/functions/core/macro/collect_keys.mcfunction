@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 data modify storage vf_macro:internal present_keys set value []
 execute if data storage vf_macro:args name run data modify storage vf_macro:internal present_keys append value "name"

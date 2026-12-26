@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/block/_run [INTERNAL]
 # validate stage, then op stage. Sets vortex:output block {ok, denied}.
 data modify storage vortex:output block set value {ok:0b,denied:0b}

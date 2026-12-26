@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /tick.
 # Provide contiguous parameters in this order:
 # action, value

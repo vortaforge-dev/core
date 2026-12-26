@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/geo/region_watch/internal/unregister_exec [MACRO]
 # INPUT: $(id)
 # region_watches in list format — always run filter,

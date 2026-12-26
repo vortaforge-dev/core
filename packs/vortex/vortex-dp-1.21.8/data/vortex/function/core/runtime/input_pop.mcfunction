@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/runtime/input_pop
 data remove storage vortex:input player
 data remove storage vortex:input key

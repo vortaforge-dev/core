@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # The work queue (and its drain loop) is the lib module. Reached through the
 # queue_process slot, so an install without lib simply has nothing to drain.
 function #macroengine:hook/queue_process

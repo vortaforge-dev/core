@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/math/vec/internal/normalize_exec [MACRO]
 # INPUT: $(x), $(y), $(z)
 # Compute length via math/distance3d, then ×1000 / length

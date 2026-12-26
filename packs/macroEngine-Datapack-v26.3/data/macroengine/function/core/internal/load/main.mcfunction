@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/load/main — load entry
 # Initial load runs unblocked — must not stall server startup. Reload
 # data-loss is only a soft warning here; force-reload

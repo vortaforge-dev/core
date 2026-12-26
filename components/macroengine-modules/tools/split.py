@@ -34,6 +34,7 @@ Usage:
     python3 tools/split.py --source <pack-dir> --out <dir>
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import json

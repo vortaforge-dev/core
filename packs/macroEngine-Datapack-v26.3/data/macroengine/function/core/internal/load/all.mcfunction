@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/load/all — full init pipeline (no fork / rt_origin / confirm gates)
 
 # forceload classic marker chunk (legacy features)

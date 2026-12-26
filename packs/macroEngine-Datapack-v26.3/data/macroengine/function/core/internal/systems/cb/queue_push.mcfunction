@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/cb/internal/queue_push
 # Reads macroengine:input cb {cmd, delay, x, y, z}; no macro, so nothing from the
 # caller is pasted into SNBT (a cmd containing a quote can no longer break out of

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # vf_macro:string/replace
 # 1.16–1.19.3 cannot do arbitrary substring replace (no set string).

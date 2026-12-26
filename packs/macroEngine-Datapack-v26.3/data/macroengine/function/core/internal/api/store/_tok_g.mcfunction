@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_tok_g [INTERNAL]  token %g:name%
 data modify storage macroengine:store tmp.rest set string storage macroengine:store tmp.nm 2
 data remove storage macroengine:validate in

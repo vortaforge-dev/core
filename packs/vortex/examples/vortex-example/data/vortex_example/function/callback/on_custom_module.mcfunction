@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:callback/on_custom_module
 # Registered in #vortex:callback/dispatch. The runner has no per-module tag
 # for user modules, so this handler claims only the callbacks whose args

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/title/show_raw — Atomic title display with raw JSON [MACRO]
 # Like title/show but accepts full serialized JSON component strings,
 # allowing gradients, translate, score, selector, and nbt text sources.

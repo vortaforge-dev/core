@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/debounce/run [MACRO]
 $execute if data storage macroengine:engine schedules.$(key) run return 0
 

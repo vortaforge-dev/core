@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/private/anvil_open  [INTERNAL]
 # Reward of the vortex:input/anvil_open advancement. @s = player who just
 # opened an anvil. Starts (or restarts) the anvil session; see input/anvil.

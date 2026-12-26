@@ -23,12 +23,12 @@ jobs:
     uses: ./.github/workflows/quality.yml
 
   publish:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Publish packs-latest
     needs: quality
     # Keep publishing paused until the append-only design and required
     # release-environment reviewers are verified. Do not enable by changing
     # this condition alone.
-    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
 

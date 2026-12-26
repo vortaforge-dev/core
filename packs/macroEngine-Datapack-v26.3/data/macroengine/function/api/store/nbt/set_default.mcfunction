@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/nbt/set_default [MACRO]
 # Writes macroengine:store nbt.value to storage/path ONLY when the path does not exist yet
 # (first-run initialisation that never overwrites live data).

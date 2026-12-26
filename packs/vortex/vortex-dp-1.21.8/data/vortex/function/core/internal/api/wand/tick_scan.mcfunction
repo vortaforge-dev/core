@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/wand/tick_scan
 # Every tick: detect players with vortex.right_click score 1+,
 # check their held item, run the matching bind.

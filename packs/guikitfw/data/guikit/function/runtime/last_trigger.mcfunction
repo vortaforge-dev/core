@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 scoreboard players set @s guikit.last 0
 scoreboard players enable @s guikit.last
 execute unless score @s guikit.pid matches 1.. run function guikit:runtime/assign_pid

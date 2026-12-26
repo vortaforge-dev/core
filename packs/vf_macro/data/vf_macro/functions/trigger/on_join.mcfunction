@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 scoreboard players enable @s vfm_menu
 scoreboard players enable @s vfm_submit
 scoreboard players enable @s vfm_num

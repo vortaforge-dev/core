@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/state/toggle [MACRO]
 scoreboard players set $st_tog vortex.tmp 0
 $execute if data storage vortex:engine {states:{$(player):"$(on)"}} run scoreboard players set $st_tog vortex.tmp 1

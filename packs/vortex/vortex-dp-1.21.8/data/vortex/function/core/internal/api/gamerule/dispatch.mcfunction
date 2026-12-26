@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/gamerule/dispatch
 # Evaluates the value and calls the appropriate callback function.
 # Called exclusively by vortex:api/gamerule/set — do NOT call directly.

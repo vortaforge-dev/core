@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/slot_clear_do [INTERNAL]
 # Body of api/container/slot_clear.
 data modify storage macroengine:output container set value {ok:0b}

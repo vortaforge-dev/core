@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/flag/list_systems — List all tick systems with their current on/off state
 tellraw @s [{"text":"[DL] Tick Systems","color":"gold","bold":true}]
 tellraw @s [{"text":"time: ","color":"gray"},{"score":{"name":"#sys_time","objective":"macroengine.tick_flags"},"color":"yellow"}]

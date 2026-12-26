@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';

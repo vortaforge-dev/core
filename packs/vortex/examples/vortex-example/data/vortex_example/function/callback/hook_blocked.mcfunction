@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:callback/hook_blocked
 # Registered in #vortex:callback/macro_function. This is how processing
 # bound through the hook module still happens when macro_function is OFF:

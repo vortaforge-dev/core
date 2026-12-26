@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:systems/rng/shuffle
 # Shuffles a list with the seeded generator (Fisher-Yates), so a shuffle can be replayed

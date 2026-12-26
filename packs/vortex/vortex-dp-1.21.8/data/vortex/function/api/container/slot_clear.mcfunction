@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/container/slot_clear
 # Empties one slot.
 # INPUT  vortex:input x, y, z, slot

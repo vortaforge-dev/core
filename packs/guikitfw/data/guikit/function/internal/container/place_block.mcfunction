@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Place block container at menu.pos [x,y,z] (or menu.container.pos)
 # Sets player guikit.bx/by/bz and mode=1
 data remove storage guikit:work pos

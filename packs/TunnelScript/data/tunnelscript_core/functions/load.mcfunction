@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # TunnelScript 1.1.0 - bootstrap (Minecraft 1.19.2)
 # 1.19.2 has no function macros, so dynamic commands run through a command block

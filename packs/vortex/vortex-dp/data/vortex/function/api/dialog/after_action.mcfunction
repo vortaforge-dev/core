@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/after_action [MACRO]
 $data modify storage vortex:dialog_layout after set value "$(value)"
 scoreboard players set #after_ok vortex.dialog_tmp 0

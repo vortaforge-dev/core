@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/container/transfer
 # Hopper-like transfer: moves ONE STACK from a source container to the first free slot of a target.
 #

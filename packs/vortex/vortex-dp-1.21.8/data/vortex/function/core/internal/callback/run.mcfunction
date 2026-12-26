@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/callback/run
 # THE shared callback runner. Every callback in the pack goes through here: the public
 # api/callback/run is a thin wrapper.

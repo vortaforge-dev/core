@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/on_killed_by_arrow
 # Reward: killed_by_arrow advancement (entity_killed_player + killing_blow arrow)
 execute if data storage macroengine:engine modules{hook:0b} run return 0

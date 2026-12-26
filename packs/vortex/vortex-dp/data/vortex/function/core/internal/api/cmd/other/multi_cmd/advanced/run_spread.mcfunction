@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:api/cmd/other/multi_cmd/advanced/internal/run_spread
 # Spreads _mcmd_queue execution: one item per tick.

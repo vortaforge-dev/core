@@ -7,6 +7,7 @@ repository was removed for "enforcing nothing" - a policy that is not wired
 into something that actually runs is documentation, not a guard.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import pathlib

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cooldown/pause
 # Pauses an active cooldown, saving the remaining ticks.
 # Params: player, key

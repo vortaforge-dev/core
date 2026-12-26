@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/get [MACRO]
 # Reads one NBT value into vortex:store nbt.result.
 # Input (macro args): storage (e.g. "mypack:data"), path (e.g. "player.stats")

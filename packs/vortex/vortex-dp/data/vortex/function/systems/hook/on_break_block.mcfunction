@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/on_break_block
 # Reward: break_block advancement (item_durability_changed, delta max -1)
 # Feeds both break_block and using_item hooks.

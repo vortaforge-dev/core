@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/cooldown/detail [MACRO]
 data merge storage macroengine:output {active:0b,remaining:0,expires:0}
 

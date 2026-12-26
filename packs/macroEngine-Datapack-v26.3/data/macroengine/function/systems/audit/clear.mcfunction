@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/audit/clear
 # Empties the audit trail. ADMIN ONLY. Leaves one tombstone entry so the clear is itself
 # recorded (who cleared it, and when).

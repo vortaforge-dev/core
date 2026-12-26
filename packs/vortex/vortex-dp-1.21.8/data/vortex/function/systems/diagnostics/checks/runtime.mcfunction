@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/diagnostics/checks/runtime
 # Internal: called by systems/diagnostics/collect. Engine load flag, tick pause state, log and audit.
 # Issue:   engine.not_loaded

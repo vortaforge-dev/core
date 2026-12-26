@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:core/internal/api/cmd/other/multi_cmd/exec_group_splice_rest
 # Appends the entries still queued behind the group, one at a time, to

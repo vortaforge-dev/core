@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:demo/show_result
 # Prints vortex:input_validate result: valid, or the error.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md in the repo root.

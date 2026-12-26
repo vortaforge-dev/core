@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_tok_score_build [MACRO] [INTERNAL]
 # $(obj) was checked with safe_name: no quote, backslash, brace, bracket or whitespace.
 # Reads the score with the scoreboard itself, so no text component is involved. The range

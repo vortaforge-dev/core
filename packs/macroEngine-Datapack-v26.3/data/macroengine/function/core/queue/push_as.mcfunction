@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/queue/push_as
 # Appends a function to the work queue, tagged to execute AS a specific player.
 # The player must be online when the item is processed; if offline, it is skipped.

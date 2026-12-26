@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/ctl_loop [INTERNAL]
 # Pops the first character of cf and compares it with \n, \r and \t.
 data modify storage macroengine:text sc set string storage macroengine:text cf 0 1

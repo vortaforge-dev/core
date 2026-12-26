@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Executes whichever action is recorded in the pending gate, then clears it.
 # Called only from ts:gate/yes after the requester match has been verified.

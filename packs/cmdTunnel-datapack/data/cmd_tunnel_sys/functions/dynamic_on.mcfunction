@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Allow cmd_tunnel_sys:run to execute the command stored in
 # cmd_tunnel_sys:input temp.cmd. OFF is the default.

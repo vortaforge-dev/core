@@ -1,3 +1,5 @@
+@rem EOL: proje durduruldu (AI ile yazildi)
+exit /b 1
 @rem
 @rem Copyright 2015 the original author or authors.
 @rem

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/form_code [MACRO]
 # Fixed-width decimal pattern from trusted developer; 1..6 digits. inputs must output digits.
 $data modify storage vortex:dialog_work route set value {label:$(label),callback:$(callback),payload:$(payload),min:$(min),max:$(max),digits:$(digits),suffix:"$(pattern)"}

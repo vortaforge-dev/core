@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/store/_resolve [INTERNAL]
 # tmp.segs[0] is a name between two '%'. Appends exactly one entry to tmp.frags.
 data modify storage macroengine:store tmp.nm set from storage macroengine:store tmp.segs[0]

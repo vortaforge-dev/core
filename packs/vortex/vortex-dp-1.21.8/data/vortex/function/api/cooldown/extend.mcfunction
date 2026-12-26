@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/cooldown/extend [MACRO]
 execute store result score $ce_base vortex.tmp run scoreboard players get $epoch vortex.time
 scoreboard players operation $ce_exp vortex.tmp = $ce_base vortex.tmp

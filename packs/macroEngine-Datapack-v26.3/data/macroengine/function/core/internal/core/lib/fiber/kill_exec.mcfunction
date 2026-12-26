@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/fiber/internal/kill_exec [MACRO]
 # INPUT: $(id)
 

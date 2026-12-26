@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/color/validate_exec [MACRO]
 # Internal — called by api/color/validate.
 # Sets vortex:output result to 1b if $(color) is a known named color,

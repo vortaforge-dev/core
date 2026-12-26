@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/render
 # Fills a template and returns a PLAIN STRING (no text component, no tellraw).
 #

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/once/cmd [MACRO]
 $execute if data storage macroengine:engine once_keys.$(key) run return 0
 

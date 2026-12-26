@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ============================================================
 # vortex:systems/uuid/store
 # Caches @s entity's UUID as both string and int array

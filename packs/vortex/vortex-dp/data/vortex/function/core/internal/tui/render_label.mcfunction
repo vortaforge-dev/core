@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/tui/render_label [INTERNAL]
 # Renders vortex:tui in.label (with %tokens%, in.args) into the plain string vortex:tui l.
 # Leaves l unset when in.label is missing or the template is invalid.

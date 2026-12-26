@@ -18,6 +18,7 @@ Checks:
   8. modules reach core only through declared hooks; core never names a module
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import json

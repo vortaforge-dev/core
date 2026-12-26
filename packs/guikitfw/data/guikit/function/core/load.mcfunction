@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # guikit :: core/load
 # Framework bootstrap. Does not seed any menu.
 

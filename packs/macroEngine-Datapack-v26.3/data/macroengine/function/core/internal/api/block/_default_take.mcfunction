@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/block/_default_take [INTERNAL]
 # Default take: removes the stack of macroengine:input slot (default: first occupied slot) and
 # writes it to macroengine:output block.item.

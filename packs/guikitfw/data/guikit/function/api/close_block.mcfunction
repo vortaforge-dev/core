@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 function guikit:runtime/menu_hooks_close
 function #guikit:on_close
 function guikit:internal/container/load_pos

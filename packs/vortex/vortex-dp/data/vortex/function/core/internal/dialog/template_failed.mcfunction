@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/template_failed
 scoreboard players set #template_ok vortex.dialog_tmp 0
 # Invalidate the draft owner so a partially rekeyed template cannot be shown.

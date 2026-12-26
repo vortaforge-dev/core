@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/gamerule/set [MACRO]
 # Sets a custom gamerule value, persists it in storage, and dispatches
 # a callback function when the value matches a defined condition.

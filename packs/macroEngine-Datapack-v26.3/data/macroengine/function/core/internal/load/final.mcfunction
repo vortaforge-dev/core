@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/load/final
 data modify storage macroengine:engine global.version set value "v26.3"
 scoreboard players set #vortaforge.packs.macroengine.version macroengine.meta 263

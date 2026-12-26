@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/cmd/other/multi_cmd/utils/clear_queue
 # Clear the queue

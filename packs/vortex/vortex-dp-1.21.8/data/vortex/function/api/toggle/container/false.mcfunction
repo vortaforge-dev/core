@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/container/false — Disable the container module
 
 execute unless entity @s[tag=vortex.admin] run return 0

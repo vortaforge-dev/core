@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/cb/cancel_step
 # Pops the first entry of _cb_cwork; keeps it in cb_queue unless its id == #cb_cid.
 

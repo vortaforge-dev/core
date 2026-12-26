@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:callback/log_site [MACRO]
 # Writes the blocked site to dbg.out. $(site) is a constant from the guard line, not player input.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md in the repo root.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/concat
 # INPUT  vortex:text: list (list of strings; numbers are converted)
 # OUTPUT vortex:text: out (string)   on failure: err, out unset

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/split_chars [INTERNAL] one entry per character
 scoreboard players operation #tx_a macroengine.tmp = #tx_i macroengine.tmp
 scoreboard players operation #tx_b macroengine.tmp = #tx_i macroengine.tmp

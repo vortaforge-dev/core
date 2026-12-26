@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/string/concat
 # Input:  vortex:input list   — list of strings to concatenate
 # Output: vortex:output string.result — combined string

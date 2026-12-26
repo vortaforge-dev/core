@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/slot_set_do [INTERNAL]
 # Body of api/container/slot_set (no module gate, so api/block can reuse it).
 data modify storage macroengine:output container set value {ok:0b}

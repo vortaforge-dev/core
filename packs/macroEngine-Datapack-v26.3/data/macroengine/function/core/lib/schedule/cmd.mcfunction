@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────
 # macroengine:core/lib/schedule/cmd
 # Repeating command scheduler at a fixed interval.

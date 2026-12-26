@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/load
 # Builds the lookup tables used by the text module (storage vortex:text_map).
 # Idempotent; called from vortex:setup.

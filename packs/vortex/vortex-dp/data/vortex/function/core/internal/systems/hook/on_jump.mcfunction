@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/on_jump
 # Bridge: #vortex:core/internal/player/jumped → #vortex:events/on_jump
 # Executor: @s = jumping player

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/runtime/input_push
 data modify storage vortex:engine _input_stack append value {}
 

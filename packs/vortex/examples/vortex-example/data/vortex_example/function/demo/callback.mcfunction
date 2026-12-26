@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:demo/callback
 # Fires the shared callback runner. The handler is registered in
 # data/vortex/tags/function/callback/dispatch.json and compares the ID itself.

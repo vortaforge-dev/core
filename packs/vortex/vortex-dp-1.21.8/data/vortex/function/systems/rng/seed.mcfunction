@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/rng/seed [MACRO]
 # Sets the generator state explicitly. Two runs started from the same

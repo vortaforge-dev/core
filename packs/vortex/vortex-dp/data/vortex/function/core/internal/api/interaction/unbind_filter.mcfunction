@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/interaction/unbind_filter
 execute unless data storage vortex:engine _ia_ubinds[0] run return 0
 

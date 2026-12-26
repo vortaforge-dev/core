@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_src_first [INTERNAL, MACRO: x, y, z]
 # Writes the slot of the first occupied entry to macroengine:container tmp.k.slot (nothing if empty).
 $execute unless data block $(x) $(y) $(z) Items[0] run return 0

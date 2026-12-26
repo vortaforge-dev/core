@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_killed_by_arrow
 # @s = player who triggered the event
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"killed_by_arrow"}

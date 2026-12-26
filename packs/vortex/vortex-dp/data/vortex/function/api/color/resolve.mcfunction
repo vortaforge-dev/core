@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/color/resolve [MACRO]
 # Looks up a named palette entry or returns the value as-is if not found.
 # Use this to map short alias keys (e.g. "brand", "danger", "info") to hex.

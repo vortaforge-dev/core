@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/cooldown/resume
 # Resumes a previously paused cooldown.
 # Params: player, key

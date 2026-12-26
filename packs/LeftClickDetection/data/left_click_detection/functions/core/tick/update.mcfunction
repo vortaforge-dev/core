@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 #> left_click_detection:core/tick/update
 #
 # 検知用のエンティティを更新する

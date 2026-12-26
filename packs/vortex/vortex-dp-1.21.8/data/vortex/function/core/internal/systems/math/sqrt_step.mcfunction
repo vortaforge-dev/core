@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/math/sqrt_step
 scoreboard players operation $sqrt_mid vortex.tmp = $sqrt_lo vortex.tmp
 scoreboard players operation $sqrt_mid vortex.tmp += $sqrt_hi vortex.tmp

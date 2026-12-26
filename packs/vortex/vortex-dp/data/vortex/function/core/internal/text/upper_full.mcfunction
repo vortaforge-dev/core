@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/upper_full
 # INPUT  vortex:text: s    OUTPUT vortex:text: out   (or err)   RETURN 1 on success, 0 on failure
 # Case mapping for the whole BMP (simple one-to-one mappings).

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:world/entity/for_each_in_radius
 # Runs a function as every entity of a given type within radius

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute store result score #vf_macro.value vf_macro run scoreboard players get @s vfm_num
 function vf_macro:api/data/from_score
 tellraw @s [{"text":"[VF Macro Trigger] ","color":"aqua"},{"text":"args.value = ","color":"white"},{"nbt":"value","storage":"vf_macro:args","color":"yellow"},{"text":" (data/from_score)","color":"white"}]

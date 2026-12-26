@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/scan_deny_loop [INTERNAL]
 scoreboard players operation #tx_a vortex.tmp = #tx_i vortex.tmp
 scoreboard players operation #tx_b vortex.tmp = #tx_i vortex.tmp

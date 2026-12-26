@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/native_action/suggest_command [MACRO]
 # Native client button action. No server callback ticket is allocated.
 $data modify storage vortex:dialog_work dialog.actions append value {label:$(label),width:150,action:{type:"minecraft:suggest_command",command:"$(command)"}}

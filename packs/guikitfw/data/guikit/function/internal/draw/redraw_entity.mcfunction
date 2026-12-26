@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 function guikit:internal/bind/me
 execute unless entity @e[type=#guikit:container,tag=guikit.me,limit=1] run return 0
 

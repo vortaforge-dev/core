@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /rotate.
 # Provide contiguous parameters in this order:
 # target, rotation_or_facing, facing_position, facing_entity, facing_anchor

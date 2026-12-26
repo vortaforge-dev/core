@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/concat
 # INPUT  macroengine:text: list (list of strings; numbers are converted)
 # OUTPUT macroengine:text: out (string)   on failure: err, out unset

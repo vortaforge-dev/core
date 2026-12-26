@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Finish for [12] macro/parts
 # Each book page becomes one part (up to 5).
 # Heuristic per page:

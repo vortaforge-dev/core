@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/private/anvil_end  [INTERNAL]
 # @s = player. Closes the anvil session.
 tag @s remove vortex.anvil_session

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/find
 # Input:  macroengine:input string  — haystack string
 #         macroengine:input find    — substring to search

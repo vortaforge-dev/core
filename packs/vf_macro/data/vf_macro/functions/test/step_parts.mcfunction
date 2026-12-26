@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Private - scheduled by test/run
 data modify storage vf_macro:args cmd set value "scoreboard players set #vf_macro.test_parts vf_macro 1"
 data modify storage vf_macro:in parts set value [{key:"cmd"}]

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/on_entity_kill
 # Reward: entity_kill advancement (player_killed_entity trigger)
 execute if data storage vortex:engine modules{hook:0b} run return 0

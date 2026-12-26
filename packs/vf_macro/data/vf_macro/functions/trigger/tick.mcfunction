@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Private — #minecraft:tick. Poll triggers and join scan.
 execute as @a[tag=!vfm_joined] run function vf_macro:trigger/on_join
 execute as @a[scores={vfm_menu=1..}] run function vf_macro:trigger/route

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/item/durability_overlay
 #
 # Stamps a secondary, datapack-tracked durability counter under

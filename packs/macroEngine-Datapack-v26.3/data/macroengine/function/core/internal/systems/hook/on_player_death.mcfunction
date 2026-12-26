@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_player_death
 # @s = the triggering player
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"player_death"}

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Place, arm and pulse the command block, then schedule its cleanup.
 # Position 0 -64 0 is forceloaded for the brief moment it is needed.

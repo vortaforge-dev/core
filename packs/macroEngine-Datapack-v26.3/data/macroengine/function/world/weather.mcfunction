@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:world/weather
 # Reads the current weather at the executor's position, using the pack's own predicates.

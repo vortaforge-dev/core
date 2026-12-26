@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/cb/queue_size
 # ─────────────────────────────────────────────────────────────────
 # Returns the number of pending delayed CB commands.

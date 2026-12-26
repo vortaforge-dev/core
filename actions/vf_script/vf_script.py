@@ -3,6 +3,7 @@
 
 This is not a sandbox: pip packages and the user program run with job privileges.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import ast
 import hashlib
 import json

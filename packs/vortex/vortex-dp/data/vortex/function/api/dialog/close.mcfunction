@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/close
 # Idempotent: emit on_close only for an active library session.
 dialog clear @s

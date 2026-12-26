@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # DailyBonus - runs once on datapack (re)load
 scoreboard objectives add db_last_day dummy
 scoreboard objectives add db_gameday dummy

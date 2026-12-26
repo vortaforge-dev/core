@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless data storage vf_macro:internal free_list[0] run scoreboard players set #vf_macro.free_done vf_macro 1
 
 execute if data storage vf_macro:internal free_list[0] run data modify storage vf_macro:internal free_item set from storage vf_macro:internal free_list[0]

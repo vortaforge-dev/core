@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/events/fire_next
 data modify storage macroengine:engine _dispatch.func set from storage macroengine:engine _event_tmp[0].func
 function #macroengine:internal/dispatch

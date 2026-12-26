@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/tui/render_hover [INTERNAL]
 # Renders vortex:tui in.hover (with %tokens%, in.args) into the plain string vortex:tui h.
 # Falls back to "Click to run" when in.hover is missing or invalid.

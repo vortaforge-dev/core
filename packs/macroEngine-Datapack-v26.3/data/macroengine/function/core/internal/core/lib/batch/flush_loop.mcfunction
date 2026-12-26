@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/batch/internal/flush_loop
 # Consumes _bfl_items. For each item:
 # delay = floor($bfl_idx * $bfl_spread / $bfl_total)

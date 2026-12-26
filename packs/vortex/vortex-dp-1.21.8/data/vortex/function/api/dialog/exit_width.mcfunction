@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/exit_width [MACRO]
 # Resize an existing multi-action exit button before show.
 $data modify storage vortex:dialog_width args set value {width:$(width)}

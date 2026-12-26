@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/interaction/internal/bind_use_do [MACRO] [INTERNAL]
 # Called by bind_use with storage macroengine:input {} to do the actual append.
 # INPUT: $(tag), $(func)

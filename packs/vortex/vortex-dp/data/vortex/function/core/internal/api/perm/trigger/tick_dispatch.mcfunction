@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/perm/trigger/tick_dispatch [MACRO]
 $execute as @a[scores={$(name)=1..}] run function vortex:core/internal/api/perm/trigger/player_dispatch with storage vortex:engine _pt_tick_ctx
 

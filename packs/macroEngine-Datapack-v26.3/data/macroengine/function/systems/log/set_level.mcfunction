@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/log/set_level
 # Usage: $function macroengine:systems/log/set_level {level:3}
 # Sets the active log level:

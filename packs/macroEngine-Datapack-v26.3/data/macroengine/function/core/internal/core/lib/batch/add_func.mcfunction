@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/batch/internal/add_func [MACRO]
 # INPUT: $(id) — func is NBT-copied from macroengine:input, not macro-spliced
 # Called with func field guaranteed.

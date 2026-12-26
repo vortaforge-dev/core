@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/diagnostics/checks/modules
 # Internal: called by systems/diagnostics/collect. Verifies the apply contract for every module:
 # vortex:engine modules.<name> must exist, be a byte 0b/1b, and equal config.module_<name>.

@@ -37,6 +37,7 @@ public class TpaMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         settings = SettingsFile.loadOrCreate(FabricLoader.getInstance().getConfigDir().resolve("tpa.json"), LOGGER);
         book = new RequestBook<>(settings.expirySeconds * 1000L, settings.cooldownSeconds * 1000L, MAX_COOLDOWN_ENTRIES);
 

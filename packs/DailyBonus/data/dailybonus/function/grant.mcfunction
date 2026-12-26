@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Called as the player whose db_last_day is behind the current in-game day.
 # Marks them caught up first, so a mid-loot-table crash or a repeated call
 # in the same tick can't hand out the bonus twice.

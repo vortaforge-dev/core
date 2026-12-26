@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:systems/hook/on_bred_animals
 # Binds a function or command to the "bred_animals" event (fires when a player breeds two animals).

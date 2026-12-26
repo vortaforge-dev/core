@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/unbind_exec [MACRO]
 # INPUT: $(event)
 # Filters all binds belonging to $(event) from hook_binds.

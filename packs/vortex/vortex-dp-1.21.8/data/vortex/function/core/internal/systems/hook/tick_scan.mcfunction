@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/hook/tick_scan
 # Her tick'te hook event'lerini tespit eder.
 # Runs only if hook_binds is non-empty.

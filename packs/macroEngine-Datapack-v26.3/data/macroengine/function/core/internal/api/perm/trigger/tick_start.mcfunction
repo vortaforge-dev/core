@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Module toggle guard — skips this module when disabled via macroengine:api/toggle/perm/false
 execute unless data storage macroengine:engine {modules:{perm:1b}} run return 0
 scoreboard players operation #scan_mod macroengine.tick = #tick_ctr macroengine.tick

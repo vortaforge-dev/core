@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/nbt/toggle [MACRO]
 # Flips the byte flag at storage/path (missing counts as 0b -> becomes 1b).
 # Input (macro args): storage, path.  RETURN the new value (0 or 1).

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/cooldown/pause
 # Pauses an active cooldown, saving the remaining ticks.
 # Params: player, key

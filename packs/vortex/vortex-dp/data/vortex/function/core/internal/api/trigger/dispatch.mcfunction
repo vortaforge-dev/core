@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/trigger/dispatch
 scoreboard players operation $tc_player vortex.tmp = @s vortex.action
 

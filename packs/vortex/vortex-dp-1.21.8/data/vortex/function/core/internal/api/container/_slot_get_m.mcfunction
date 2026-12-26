@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/container/_slot_get_m [INTERNAL, MACRO: x, y, z, slot]
 $execute unless data block $(x) $(y) $(z) Items run return 0
 data modify storage vortex:output container.ok set value 1b

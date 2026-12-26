@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/store/_tok_ent [INTERNAL]  tokens %health% %food% %xp_level% %dimension%
 # Reads the executor's data directly and stores a plain string in tmp.val (unset for non-players).
 execute unless entity @s[type=player] run return 0

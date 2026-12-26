@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/validate/rule_define [MACRO]
 # Defines (or replaces) a named input rule. Rules never block anything by themselves:
 # YOUR datapack calls input/validate/rule and acts on the answer.

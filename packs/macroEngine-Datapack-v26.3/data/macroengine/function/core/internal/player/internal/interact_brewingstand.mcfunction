@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroEngine player module — advancement relay for 'interact_brewingstand'.
 # Advancements can only reward plain functions, so this entry exists to
 # forward the trigger into the internal dispatch tag, which other packs

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/logic/if_not_eq [MACRO]
 execute if data storage vortex:engine modules{logic:0b} run return 0
 $scoreboard players set $if_a vortex.tmp $(a)

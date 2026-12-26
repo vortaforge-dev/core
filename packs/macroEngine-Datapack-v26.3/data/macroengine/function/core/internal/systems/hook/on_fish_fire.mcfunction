@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_fish_fire
 # @s = the fishing player
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"fish_caught"}

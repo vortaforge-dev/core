@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:events/unregister_one [MACRO]
 $execute unless data storage vortex:engine events.$(event) run return 0
 

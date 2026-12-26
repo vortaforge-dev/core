@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/catalog_filter [MACRO]
 $data modify storage vortex:dialog_filter model set value {title:$(title),size:$(size),page:$(page),items:[]}
 $data modify storage vortex:dialog_filter queue set value $(items)

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Priority enqueue: same request shapes as api/enqueue, but inserts at the FRONT
 # of the queue (index 0) instead of appending. Use when a dependent pack needs its
 # action to run before whatever is already queued (e.g. an urgent correction),

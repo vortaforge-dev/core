@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/events/has_func [MACRO] [INTERNAL]
 # $(event), $(func) validated by events/has_func.

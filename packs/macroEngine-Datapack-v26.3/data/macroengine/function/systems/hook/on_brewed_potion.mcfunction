@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:systems/hook/on_brewed_potion
 # Binds a function or command to the "brewed_potion" event (fires when a player takes a potion out of a brewing stand).

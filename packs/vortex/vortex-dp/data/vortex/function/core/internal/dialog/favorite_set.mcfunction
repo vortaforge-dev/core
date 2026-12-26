@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/favorite_set [MACRO]
 $execute unless data storage vortex:dialog_db players.p$(id).favorites run data modify storage vortex:dialog_db players.p$(id).favorites set value []
 $execute store result score #favorites vortex.dialog_tmp run data get storage vortex:dialog_db players.p$(id).favorites

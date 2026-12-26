@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/macro_cmd/true - Enable macro-executed commands: every `$$(cmd)` line
 # Caller: vortex.admin tag required.
 # AI-assisted: written with Claude (Anthropic); see CREDITS.md.

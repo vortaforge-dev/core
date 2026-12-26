@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/string/to_number
 # Input:  vortex:input string — numeric string (e.g. "42" or "3.14")
 # Output: vortex:output string.result — numeric NBT value

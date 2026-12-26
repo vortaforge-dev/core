@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/nbt/get [MACRO]
 # Reads one NBT value into macroengine:store nbt.result.
 # Input (macro args): storage (e.g. "mypack:data"), path (e.g. "player.stats")

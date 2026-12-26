@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/expired
 scoreboard players add @s vortex.dialog_expire 1
 scoreboard players add #expired vortex.dialog_stat 1

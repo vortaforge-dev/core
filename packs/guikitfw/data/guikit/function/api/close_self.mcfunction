@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # /trigger guikit.close
 scoreboard players set @s guikit.close 0
 scoreboard players enable @s guikit.close

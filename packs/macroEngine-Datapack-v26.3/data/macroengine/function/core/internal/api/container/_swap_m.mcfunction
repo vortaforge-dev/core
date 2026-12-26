@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_swap_m [INTERNAL, MACRO: x, y, z, slot, slot2]
 $execute unless data block $(x) $(y) $(z) Items run return 0
 data remove storage macroengine:container tmp.a

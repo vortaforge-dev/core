@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/string/replace
 # Input:  vortex:input string  — original string
 #         vortex:input find    — substring to replace

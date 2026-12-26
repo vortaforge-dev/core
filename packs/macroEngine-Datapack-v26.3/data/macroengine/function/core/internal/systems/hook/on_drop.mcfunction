@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_drop
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"drop_item"}
 function macroengine:core/internal/systems/hook/fire with storage macroengine:engine _hook_fire_tmp

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/has
 # INPUT vortex:text: s, needle.  RETURN 1 if s contains needle, else 0.
 data modify storage vortex:text n set value 1

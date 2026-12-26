@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/get/gamemode [MACRO]
 # Returns the gamemode of a named player as an integer.
 #

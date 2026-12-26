@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /damage.
 # Provide contiguous parameters in this order:
 # target, amount, damage_type, location_or_by, source, cause

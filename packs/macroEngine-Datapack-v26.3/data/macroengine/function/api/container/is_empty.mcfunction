@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/container/is_empty
 # Condition: does the container hold no items at all?
 # INPUT  macroengine:input x, y, z

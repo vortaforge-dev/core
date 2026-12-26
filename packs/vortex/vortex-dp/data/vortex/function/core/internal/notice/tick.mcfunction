@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/notice/tick [INTERNAL]
 # Shows vortex:api/notice/show once to every player who has not seen it. The flag is set only
 # when the dialog was really shown, so a player with another dialog open is retried later.

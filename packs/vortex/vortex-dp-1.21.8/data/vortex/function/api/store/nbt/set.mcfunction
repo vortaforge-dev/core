@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/set [MACRO]
 # Writes vortex:store nbt.value to storage/path. Input (macro args): storage, path
 # Passing the value through storage means any SNBT is safe: no escaping needed.

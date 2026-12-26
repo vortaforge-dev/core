@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Uses guikit:predicate/weather_*
 data modify storage guikit:work wx set from storage guikit:cond current.weather
 execute unless data storage guikit:work wx run data modify storage guikit:work wx set value "clear"

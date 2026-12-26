@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/concat_loop [INTERNAL]
 execute unless data storage macroengine:text cl[0] run return 1
 data modify storage macroengine:text s set string storage macroengine:text cl[0]

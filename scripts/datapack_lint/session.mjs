@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';

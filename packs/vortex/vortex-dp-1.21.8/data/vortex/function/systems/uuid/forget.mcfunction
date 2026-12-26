@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ============================================================
 # vortex:systems/uuid/forget
 # Deletes a UUID entry from the cache

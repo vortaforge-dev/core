@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/delay_set [MACRO]
 $execute if data storage vortex:dialog_db players.p$(id).delayed run return 0
 $data modify storage vortex:dialog_db players.p$(id).delayed set value {ticks:$(ticks),callback:$(callback),payload:$(payload)}

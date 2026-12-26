@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';

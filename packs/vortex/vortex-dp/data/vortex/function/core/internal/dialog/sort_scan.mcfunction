@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/sort_scan
 execute unless data storage vortex:dialog_sort scan[0] run return 0
 scoreboard players set #sort_candidate vortex.dialog_tmp 0

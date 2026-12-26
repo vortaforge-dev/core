@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Helper: evaluate the cooldown window using the world game time.
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run execute store result score #now tunnelscript.vars run time query gametime

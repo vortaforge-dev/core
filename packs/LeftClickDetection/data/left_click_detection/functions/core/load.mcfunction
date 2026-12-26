@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 #> left_click_detection:core/load
 #
 # load時に実行される

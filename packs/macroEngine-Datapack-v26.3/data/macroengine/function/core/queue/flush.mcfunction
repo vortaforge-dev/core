@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/queue/flush
 # Processes ALL remaining work_queue items in a single tick.
 # WARNING: large queues will cause a lag spike. Use only when you know

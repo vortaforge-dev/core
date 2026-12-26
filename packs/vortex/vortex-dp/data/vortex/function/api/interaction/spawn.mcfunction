@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/interaction/spawn [MACRO]
 execute if data storage vortex:engine modules{interaction:0b} run return 0
 $summon minecraft:interaction ~ ~ ~ {width:$(width), height:$(height), response:$(response), Tags:["vortex.interaction","vortex.ia_new"]}

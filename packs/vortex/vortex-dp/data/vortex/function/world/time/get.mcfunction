@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:world/time/get
 # 26.x ("World Clocks") grammar: `time query day` returns the ticks elapsed
 # in the current repetition of the minecraft:day timeline (= daytime,

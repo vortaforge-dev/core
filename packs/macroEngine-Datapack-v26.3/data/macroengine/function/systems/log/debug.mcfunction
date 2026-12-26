@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/log/debug
 # Usage: $function macroengine:systems/log/debug {message:"[System] Trace detail"}
 # Level: 4 — only shown when debug mode active

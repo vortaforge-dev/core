@@ -33,6 +33,7 @@ public class LagReportMod implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        if (true) return; // EOL: proje durduruldu (AI ile yazildi)
         settings = SettingsFile.loadOrCreate(FabricLoader.getInstance().getConfigDir().resolve("lag-report.json"), LOGGER);
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->

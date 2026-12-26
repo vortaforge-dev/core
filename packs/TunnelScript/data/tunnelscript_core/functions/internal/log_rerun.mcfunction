@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Copy the newest log entry back into the runner input and run it.
 # The cooldown guard still applies, exactly as for a normal ts:run_command.

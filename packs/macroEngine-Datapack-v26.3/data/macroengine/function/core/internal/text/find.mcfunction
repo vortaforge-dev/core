@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/find
 # Positions of non-overlapping occurrences of a needle in a string.
 # INPUT  macroengine:text: s (string), needle (string), n (int, optional)

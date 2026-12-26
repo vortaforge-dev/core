@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/title/clear [MACRO]
 # Clears the title currently shown to a player. Input (macro arg): player
 execute if data storage vortex:engine modules{title:0b} run return 0

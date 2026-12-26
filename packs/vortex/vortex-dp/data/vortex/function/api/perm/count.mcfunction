@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:api/perm/count
 # Counts the permissions stored for one player (api/perm/grant entries).

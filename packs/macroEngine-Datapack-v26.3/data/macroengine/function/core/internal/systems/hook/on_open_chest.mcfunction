@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/on_open_chest
 data modify storage macroengine:engine _hook_fire_tmp set value {event:"open_chest"}
 function macroengine:core/internal/systems/hook/fire with storage macroengine:engine _hook_fire_tmp

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /loot.
 # Parameter order: action, target, target_slot, source_kind, source, tool
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

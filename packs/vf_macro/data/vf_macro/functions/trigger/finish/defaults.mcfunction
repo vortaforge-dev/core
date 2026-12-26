@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Finish for [20] data/defaults
 # Book page 1 = default name, page 2 = default amount
 # Builds the compound that api/data/defaults expects: in.defaults

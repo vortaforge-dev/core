@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/geo/region_watch/unregister_exec [MACRO]
 # INPUT: $(id)
 # region_watches in list format — always run filter,

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ============================================================
 # macroengine:systems/uuid/internal/match_fire [MACRO]
 # Runs the uuid/match callback.

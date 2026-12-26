@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Load a batch slot (1..9) and immediately run it with ts:run_commands.
 # Input: {slot:1}

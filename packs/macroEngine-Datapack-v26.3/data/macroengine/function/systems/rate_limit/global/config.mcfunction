@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/global/config — Register a global (server-wide) rate limit [MACRO]
 #
 # Usage:

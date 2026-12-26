@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/text/split
 # INPUT  macroengine:text: s, sep (strings; "" splits into characters),
 #          n (int, optional: 0 all, +n first n separators, -n last n separators),

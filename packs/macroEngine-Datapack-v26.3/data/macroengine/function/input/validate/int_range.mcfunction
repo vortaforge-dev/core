@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:input/validate/int_range [MACRO]
 # Whole-number check PLUS range check for captured text, in one call. Wraps

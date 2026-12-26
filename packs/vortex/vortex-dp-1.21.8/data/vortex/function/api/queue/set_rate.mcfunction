@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/queue/set_rate
 # Sets how many work_queue items are processed per tick.
 # Default: 1. Raise for faster throughput; lower to reduce tick cost.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:events/register_once
 # Like events/register, but does nothing when the same function is already registered

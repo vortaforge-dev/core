@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/wand/check_next
 # Iterate bind list: match the tag of the held item.
 

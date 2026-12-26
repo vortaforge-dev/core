@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Euclidean step: a = b, b = a % b — repeat until b is zero
 execute if score $gcd_b vortex.tmp matches 0 run return 0
 

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/systems/math/sqrt_step
 scoreboard players operation $sqrt_mid macroengine.tmp = $sqrt_lo macroengine.tmp
 scoreboard players operation $sqrt_mid macroengine.tmp += $sqrt_hi macroengine.tmp

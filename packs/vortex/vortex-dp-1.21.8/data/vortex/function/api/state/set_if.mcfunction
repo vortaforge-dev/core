@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:api/state/set_if
 # Compare-and-set for a player state: change the state to <to> only while it is still <from>.

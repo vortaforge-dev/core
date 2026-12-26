@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Run many limited typed actions. Only cmd/command action types are handled
 # on 1.19.2 because dynamic dispatch needs macros.

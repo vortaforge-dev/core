@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/audit/show
 # Prints the latest 10 audit entries to the caller. ADMIN ONLY (tag vortex.admin).
 # A server/console executor (no entity) is treated as trusted, same as api/perm/grant.

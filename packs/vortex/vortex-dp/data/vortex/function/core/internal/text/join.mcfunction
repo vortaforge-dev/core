@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/join
 # Concatenates the strings in vortex:text pc into vortex:text out.
 # Every entry must already be free of double quotes and backslashes (see safe).

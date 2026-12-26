@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /setworldspawn.
 # Parameter order: pos, angle
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

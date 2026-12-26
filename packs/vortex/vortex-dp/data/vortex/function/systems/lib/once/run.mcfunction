@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/once/run [MACRO]
 $execute if data storage vortex:engine once_keys.$(key) run return 0
 

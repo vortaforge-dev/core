@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/global/check — Global sliding window check [MACRO]
 #
 # Convenience wrapper for global (server-wide) rate limits.

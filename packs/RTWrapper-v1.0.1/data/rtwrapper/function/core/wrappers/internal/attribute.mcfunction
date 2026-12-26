@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /attribute.
 # Provide contiguous parameters in this order:
 # target, attribute, action, value, modifier_id, modifier_value, modifier_operation

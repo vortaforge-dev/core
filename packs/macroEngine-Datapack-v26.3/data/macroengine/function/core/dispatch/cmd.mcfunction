@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/dispatch/cmd [MACRO]
 # AI-assisted: written with Claude (Anthropic). See CREDITS.md at the repo root.

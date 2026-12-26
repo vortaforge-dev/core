@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:core/internal/api/cmd/other/multi_cmd/cond_all_loop [MACRO]
 # INPUT: $(d) — nesting depth. Consumes _mcmd_all_list_<d> one child at a

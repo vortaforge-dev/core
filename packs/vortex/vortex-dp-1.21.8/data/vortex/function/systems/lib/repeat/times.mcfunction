@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/lib/repeat/times [MACRO]
 $scoreboard players set $rn_n vortex.tmp $(n)
 scoreboard players set $rn_i vortex.tmp 0

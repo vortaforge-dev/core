@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/color/palette_delete [MACRO]
 # Removes a color alias from the runtime palette.
 #

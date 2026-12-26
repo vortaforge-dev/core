@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Uses: internal.seg, internal.find, internal.new, internal.cur_key
 # On match: appends left, new, right to out.resolved and sets seg_done=1

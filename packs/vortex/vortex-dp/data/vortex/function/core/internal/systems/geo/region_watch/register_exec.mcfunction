@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/geo/region_watch/register_exec [MACRO]
 # INPUT: $(id), $(x1), $(y1), $(z1), $(x2), $(y2), $(z2)
 #        $(on_enter), $(on_leave) — opsiyonel func

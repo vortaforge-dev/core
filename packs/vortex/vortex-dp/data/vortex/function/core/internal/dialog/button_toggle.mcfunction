@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/button_toggle [MACRO]
 $execute if data storage vortex:dialog_work disabled_last{index:$(index)} if score #enabled vortex.dialog_tmp matches 1 run data modify storage vortex:dialog_work dialog.actions[-1].action set from storage vortex:dialog_work disabled_last.action
 $execute if data storage vortex:dialog_work disabled_last{index:$(index)} if score #enabled vortex.dialog_tmp matches 1 run data remove storage vortex:dialog_work disabled_last

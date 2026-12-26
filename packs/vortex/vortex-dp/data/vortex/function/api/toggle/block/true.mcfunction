@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/toggle/block/true — Enable the block module
 
 execute unless entity @s[tag=vortex.admin] run return 0

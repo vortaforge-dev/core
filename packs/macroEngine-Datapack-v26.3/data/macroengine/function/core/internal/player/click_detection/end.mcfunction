@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # copy uuid
 scoreboard players operation #uuid.0 player_action.data = @s player_action.uuid.0
 scoreboard players operation #uuid.1 player_action.data = @s player_action.uuid.1

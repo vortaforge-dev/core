@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/color/palette_list
 # Prints all registered palette entries to the calling player.
 # Requires macroengine.admin tag.

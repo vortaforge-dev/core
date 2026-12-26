@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/text/label [MACRO]
 # Prints "label: value" for one NBT value, so list-style output does not

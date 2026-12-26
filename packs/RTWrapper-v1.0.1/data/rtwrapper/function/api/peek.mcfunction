@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Read-only queue inspection: reports the next queued action's cmd (and queue[0] existence)
 # WITHOUT consuming it — unlike run_next/run_actions this never dequeues or dispatches.
 # Useful for a dependent pack that wants to check what's about to run before draining.

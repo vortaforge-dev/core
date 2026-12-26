@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/rng/chance [MACRO]
 # Writes 1 to macroengine:output result with probability percent/100,

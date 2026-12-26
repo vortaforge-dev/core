@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/sound/play
 # Entity-targeted playsound wrapper.
 # Runs at the executor's position — call inside  execute as <target> at @s  if

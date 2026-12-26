@@ -10,6 +10,7 @@ in the same release. A warning written with the wrong field name for the pack's
 target is a command error on the exact version the pack was built for -- worse
 than no warning, because it fails at run time in front of a player.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import importlib.util
 import hashlib

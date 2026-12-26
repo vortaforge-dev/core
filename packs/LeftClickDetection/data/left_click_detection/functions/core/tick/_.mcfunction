@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 #> left_click_detection:core/tick/_
 #
 # tick時に実行される

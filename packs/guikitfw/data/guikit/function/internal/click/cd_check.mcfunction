@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 scoreboard players set #cd_block guikit.tmp 0
 # per-widget cd score: guikit.cd is shared; use id hash via storage key in player data
 # Simple global: if guikit.cd > 0 block (coarse). Prefer per-id later.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/internal/run_cmd [MACRO]
 # INPUT: $(cmd)
 # @s = the triggering player

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/runtime/input_pop
 data remove storage macroengine:input player
 data remove storage macroengine:input key

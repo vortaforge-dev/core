@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/title/broadcast — Broadcast title + subtitle + times to all players [MACRO]
 # Sends a complete title display (timing + title + subtitle) to every online player.
 # Unlike cmd/title_all which only sends a plain title to @a with no subtitle or

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex_example:demo/module
 # Module-specific callbacks. Setting `module` on the callback makes the
 # runner fire that module's tag before the shared #vortex:callback/dispatch.

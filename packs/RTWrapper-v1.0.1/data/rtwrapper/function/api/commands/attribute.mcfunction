@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Direct named-parameter API for /attribute.
 # Parameter order: target, attribute, action, value, modifier_id, modifier_value, modifier_operation
 data modify storage rtwrapper:runtime current.params set from storage rtwrapper:api params

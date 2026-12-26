@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Confirm the currently pending gated action. Only the entity holding the
 # tunnelscript_gate_owner tag (set when the gate was requested) may confirm.

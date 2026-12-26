@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/item/owner_tag_apply
 # Internal — do not call directly. Second pass of api/item/owner_tag.
 # Expects: {player:"...",slot:"...",vortex:{...}}

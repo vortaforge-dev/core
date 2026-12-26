@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/gamerule/get [MACRO]
 # Reads a custom gamerule value from storage into macroengine:output gamerule.
 #

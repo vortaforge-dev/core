@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/title/show — Atomic title display [MACRO]
 # Sets display timing then shows title + subtitle for one player in a single call.
 # Unlike calling cmd/title_times + cmd/title + cmd/subtitle separately,

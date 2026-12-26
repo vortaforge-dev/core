@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # macroengine:input/private/sign_capture  [INTERNAL]
 # MC 26.3-pre-3

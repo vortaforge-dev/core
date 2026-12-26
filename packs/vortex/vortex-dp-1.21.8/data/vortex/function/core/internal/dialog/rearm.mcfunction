@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/rearm
 scoreboard players set @s vortex.dialog_click 0
 scoreboard players enable @s vortex.dialog_click

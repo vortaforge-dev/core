@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/string/to_uppercase_full
 # Full variant — covers full Unicode lowercase mapping (slower)
 # Input:  macroengine:input string — string to convert

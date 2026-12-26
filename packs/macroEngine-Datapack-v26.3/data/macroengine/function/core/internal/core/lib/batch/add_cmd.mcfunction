@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/batch/internal/add_cmd [MACRO]
 # INPUT: $(id) — cmd is NBT-copied from macroengine:input, not macro-spliced
 # Called with cmd field guaranteed.

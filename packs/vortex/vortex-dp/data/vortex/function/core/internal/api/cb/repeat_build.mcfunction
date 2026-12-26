@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/cb/repeat_build [INTERNAL]
 # Appends vortex:input cb.cmd to cb.cmds, #cb_rep_n times (counts #cb_rep_n down to 0).
 data modify storage vortex:input cb.cmds append from storage vortex:input cb.cmd

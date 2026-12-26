@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/item/hidden_flag
 #
 # Appends a named boolean flag to minecraft:custom_data.macroengine.flags on the

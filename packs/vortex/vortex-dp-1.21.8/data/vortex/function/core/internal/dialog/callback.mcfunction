@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/callback [MACRO]
 # Trusted typed action arrays; copy before invoking any reentrant renderer.
 execute unless data storage vortex:dialog_dispatch stack run data modify storage vortex:dialog_dispatch stack set value []

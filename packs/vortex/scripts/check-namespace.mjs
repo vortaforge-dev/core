@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 // Namespace discipline check for the Vortex datapack.
 // Usage: node scripts/check-namespace.mjs [packRoot]   (default: vortex-dp)
 //

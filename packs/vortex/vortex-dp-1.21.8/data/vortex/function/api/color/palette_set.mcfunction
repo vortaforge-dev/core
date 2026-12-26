@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/color/palette_set [MACRO]
 # Registers a named color alias in the runtime palette.
 # Existing key is overwritten.

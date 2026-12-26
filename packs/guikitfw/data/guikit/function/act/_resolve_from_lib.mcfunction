@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 data modify storage guikit:work id set from storage guikit:ctx menu
 function guikit:internal/draw/load_menu with storage guikit:work
 execute store result storage guikit:work page int 1 run scoreboard players get @s guikit.page

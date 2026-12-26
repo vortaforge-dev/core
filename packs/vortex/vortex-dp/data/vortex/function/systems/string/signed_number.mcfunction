@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/string/signed_number [MACRO]
 # Formats a number with an explicit sign: positives get a leading "+".

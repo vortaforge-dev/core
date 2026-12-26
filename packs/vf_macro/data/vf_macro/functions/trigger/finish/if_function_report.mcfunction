@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Private — scheduled by finish/if_function. The command-block engine is a
 # single shared resource (same limitation the base pack already has), so this
 # reports the global #vf_macro.if_success to whichever player(s) are waiting.

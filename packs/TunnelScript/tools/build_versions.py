@@ -19,6 +19,7 @@ Where <target> is one of: 1.21.6 | 1.21.4 | 1.21.1 | 1.20.4
 This tool never stores credentials of any kind and produces deterministic
 output so the release branches stay byte-for-byte reproducible.
 """
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import os

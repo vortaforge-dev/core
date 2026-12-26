@@ -52,6 +52,7 @@ Usage
 """
 
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import argparse
 import hashlib

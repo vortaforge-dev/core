@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Strict GNU-style SHA-256 manifest verification; no shell or network."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import hashlib
 import os
 import re

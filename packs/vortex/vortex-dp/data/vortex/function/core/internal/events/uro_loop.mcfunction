@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/events/uro_loop
 function vortex:core/internal/events/uro_check with storage vortex:engine _uro.src[0]
 data remove storage vortex:engine _uro.src[0]

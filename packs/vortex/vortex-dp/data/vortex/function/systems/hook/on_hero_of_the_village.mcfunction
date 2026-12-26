@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/hook/on_hero_of_the_village
 # Reward: hero_of_the_village advancement (raid victory)
 execute if data storage vortex:engine modules{hook:0b} run return 0

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/world/count_near [MACRO] [INTERNAL]
 # $(type) validated as namespace:path, $(r) is an int clamped to 1..1024.

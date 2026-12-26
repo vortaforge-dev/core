@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Private - scheduled by test/step_template
 execute if score #vf_macro.test_run vf_macro matches 1 run tellraw @a [{"text":"[VF Macro Test] ","color":"aqua"},{"text":"macro/run: PASS","color":"green"}]
 execute unless score #vf_macro.test_run vf_macro matches 1 run tellraw @a [{"text":"[VF Macro Test] ","color":"aqua"},{"text":"macro/run: FAIL","color":"red"}]

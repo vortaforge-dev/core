@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/systems/math/vec/normalize_exec [MACRO]
 # INPUT: $(x), $(y), $(z)
 # Compute length via math/distance3d, then ×1000 / length

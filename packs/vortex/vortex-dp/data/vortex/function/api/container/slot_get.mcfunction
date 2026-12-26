@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/container/slot_get
 # Reads one slot of a container block.
 #

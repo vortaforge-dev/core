@@ -21,6 +21,7 @@ makes before it runs anything.
 Run:  python3 scripts/tests/test_backup_dry_run.py
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import os
 import re

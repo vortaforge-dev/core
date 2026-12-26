@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/store/player/get
 # per-player value of the executor (@s must be a player)
 #

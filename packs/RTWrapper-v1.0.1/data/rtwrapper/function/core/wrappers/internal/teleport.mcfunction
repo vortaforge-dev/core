@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /teleport.
 # Provide contiguous parameters in this order:
 # target, x, y, z, rotation, facing_mode, facing_target, facing_anchor

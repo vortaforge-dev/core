@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/get/online_count
 scoreboard players set $poc macroengine.tmp 0
 execute as @a run scoreboard players add $poc macroengine.tmp 1

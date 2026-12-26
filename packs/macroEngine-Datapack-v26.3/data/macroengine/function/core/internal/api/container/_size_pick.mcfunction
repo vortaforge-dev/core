@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/api/container/_size_pick [INTERNAL, MACRO: src, ovr]
 # Sets #ct_size (macroengine.tmp) from macroengine:input <ovr> when given, else from the block
 # at macroengine:container <src> {x,y,z}. RETURN 1 when 1..256, else 0.

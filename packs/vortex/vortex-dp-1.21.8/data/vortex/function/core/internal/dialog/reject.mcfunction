@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/reject
 scoreboard players add @s vortex.dialog_reject 1
 scoreboard players add #rejected vortex.dialog_stat 1

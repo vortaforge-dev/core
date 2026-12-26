@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/wand/give_lore_exec [MACRO]
 # INPUT (macro): $(player), $(tag), $(name), $(lore), $(color)
 #

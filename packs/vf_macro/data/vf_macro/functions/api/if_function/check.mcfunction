@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Private — scheduled by if_function/run
 # Maps the (now-available) return state + command-block success into #vf_macro.if_success

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute if score #phase vfE46942fd13a matches 1..2 run scoreboard players add #ticks vfE46942fd13a 1
 function vf_eol_46942fd13a:refresh
 execute unless score #last vfE46942fd13a = #phase vfE46942fd13a run function vf_eol_46942fd13a:notice

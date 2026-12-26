@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/validate/_fid_loop [INTERNAL]
 # Checks every entry of macroengine:validate fid.segs with safe_name (an empty entry fails).
 execute unless data storage macroengine:validate fid.segs[0] run return 1

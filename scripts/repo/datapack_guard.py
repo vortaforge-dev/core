@@ -56,6 +56,7 @@ Design notes
   drive-by PRs, and it makes every exception explicit and reviewable.
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import fnmatch
 import json

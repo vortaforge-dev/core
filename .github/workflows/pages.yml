@@ -59,9 +59,9 @@ concurrency:
 
 jobs:
   build:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Build site
     runs-on: ubuntu-latest
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -116,6 +116,7 @@ jobs:
           path: _site
 
   deploy:
+    if: false  # EOL: proje durduruldu (AI ile yazildi)
     name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest

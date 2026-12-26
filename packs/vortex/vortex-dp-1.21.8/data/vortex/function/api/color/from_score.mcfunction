@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/color/from_score [MACRO]
 # Maps an integer score range to a color using a threshold table.
 # Useful for health bars, progress displays, danger indicators.

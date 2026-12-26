@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:core/internal/api/cmd/freeze/tick  [INTERNAL — runs via #macroengine:loop]
 # Hooked into #macroengine:loop (listed in tags/function/loop.json; core/tick runs that tag as every online player each tick).

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/toggle/perm/true — Enable the perm module (permission checks work again)
 
 # Who may flip it: a server/console executor (no entity) or a player with the macroengine.admin tag.

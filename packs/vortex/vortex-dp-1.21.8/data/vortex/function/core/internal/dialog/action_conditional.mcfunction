@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/dialog/action_conditional
 data modify storage vortex:dialog_conditional args set from storage vortex:dialog_dispatch stack[-1].current
 data modify storage vortex:dialog_conditional args.payload set from storage vortex:dialog_action payload

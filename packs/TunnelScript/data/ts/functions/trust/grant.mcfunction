@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Grant the calling entity permission to use the gated dangerous actions
 # (run_command, run_commands, batch/run, batch/delete, and the input/log/

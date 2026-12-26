@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/block/list
 # Prints the registered custom blocks to @s.
 execute if data storage macroengine:engine modules{block:0b} run return 0

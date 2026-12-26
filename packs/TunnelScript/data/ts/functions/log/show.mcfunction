@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Print the recorded commands. The log is capped at #log_max entries.
 execute if data storage vf_eol_601484f105:lifecycle {phase:1} run tellraw @s {"text":"[TunnelScript] command log","color":"aqua","bold":true}

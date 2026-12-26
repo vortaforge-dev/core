@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:systems/dbg/out [MACRO]
 # Storage-based debug line. Replaces chat tellraw spam: nothing is printed, the line goes to
 # storage vortex:dbg out (ring buffer, newest last, 50 entries). Read it with systems/dbg/show.

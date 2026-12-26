@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ======================================================================================
 # vortex:core/internal/ext/api/perm_count [MACRO] [INTERNAL]
 # $(player) has already been validated by api/perm/count.

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Module toggle guard — skips this module when disabled via vortex:api/toggle/perm/false
 execute unless data storage vortex:engine {modules:{perm:1b}} run return 0
 scoreboard players operation #scan_mod vortex.tick = #tick_ctr vortex.tick

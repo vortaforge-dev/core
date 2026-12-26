@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # vortex:systems/string/roman_join [MACRO, internal]
 # Joins the four Roman digit groups produced by string/roman.

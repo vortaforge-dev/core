@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/container/slot_get_do [INTERNAL]
 data modify storage vortex:output container set value {ok:0b,empty:1b}
 execute unless data storage vortex:input slot run return 0

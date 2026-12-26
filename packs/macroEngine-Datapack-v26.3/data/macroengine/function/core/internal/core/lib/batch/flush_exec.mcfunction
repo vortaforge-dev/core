@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/lib/batch/internal/flush_exec [MACRO]
 # INPUT: $(id)
 # For each item, delay = floor(idx * spread_over / total) is computed.

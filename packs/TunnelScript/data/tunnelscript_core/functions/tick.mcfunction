@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Tick hook. Public trigger + minecart input scanner + queue processor.
 # No replay of user action lists; the queue only runs captured minecart input.

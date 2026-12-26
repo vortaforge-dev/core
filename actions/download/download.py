@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Clone a public vortaforge repo to a new path under the caller workspace."""
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 import os
 import re
 import subprocess

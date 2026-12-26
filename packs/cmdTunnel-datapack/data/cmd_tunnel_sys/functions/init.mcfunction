@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 execute if data storage vf_eol_f11a08b8a7:lifecycle {phase:1} run gamerule commandBlockOutput false
 execute if data storage vf_eol_f11a08b8a7:lifecycle {phase:1} run scoreboard objectives add cmd_tunnel_cfg dummy

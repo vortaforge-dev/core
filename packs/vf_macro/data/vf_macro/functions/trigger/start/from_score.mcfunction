@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 execute unless score @s vfm_perm matches 1.. run function vf_macro:trigger/perm_denied
 execute if score @s vfm_perm matches 1.. run scoreboard players set @s vfm_action 23
 execute if score @s vfm_perm matches 1.. run scoreboard players set @s vfm_step 1

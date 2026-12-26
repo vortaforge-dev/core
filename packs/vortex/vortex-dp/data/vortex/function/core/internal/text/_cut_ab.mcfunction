@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/text/_cut_ab
 # win = substring [#tx_a, #tx_b) of storage vortex:text s. An empty range yields "" directly.
 execute if score #tx_a vortex.tmp = #tx_b vortex.tmp run data modify storage vortex:text win set value ""

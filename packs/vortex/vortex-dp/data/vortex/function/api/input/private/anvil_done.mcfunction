@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/input/private/anvil_done  [INTERNAL]
 # @s = player, at @s, with the renamed carrier on the cursor. Capture, then end
 # the session (capture fires the #vortex:input/anvil hook).

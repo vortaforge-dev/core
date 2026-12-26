@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/cmd/other/multi_cmd/cond_tag_simple
 # Normalises the string shorthand into {name:"...",has:1b} and hands off.
 

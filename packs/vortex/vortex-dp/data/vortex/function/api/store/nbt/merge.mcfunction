@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/store/nbt/merge [MACRO]
 # Merges the compound in vortex:store nbt.value into storage/path. Input (macro args): storage, path
 execute if data storage vortex:engine modules{store:0b} run return 0

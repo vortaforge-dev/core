@@ -42,6 +42,7 @@ a definition would be wrong.
 """
 
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import pathlib

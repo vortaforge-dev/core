@@ -1,3 +1,4 @@
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 'use strict';
 // Offline tests for dpgen's config validation and file-map generation.
 // Run with: npm test   (uses the built-in node:test runner, Node >= 18)

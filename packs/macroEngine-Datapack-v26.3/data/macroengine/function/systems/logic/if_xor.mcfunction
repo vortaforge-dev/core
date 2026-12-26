@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:systems/logic/if_xor [MACRO]
 # Dispatches func only if EXACTLY ONE of a and b is non-zero (logical XOR).

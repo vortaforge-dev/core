@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/get/online_count
 scoreboard players set $poc vortex.tmp 0
 execute as @a run scoreboard players add $poc vortex.tmp 1

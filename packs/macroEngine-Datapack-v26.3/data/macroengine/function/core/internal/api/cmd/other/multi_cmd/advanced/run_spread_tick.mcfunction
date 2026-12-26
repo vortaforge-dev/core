@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # ─────────────────────────────────────────────────────────────────
 # macroengine:api/cmd/other/multi_cmd/advanced/internal/run_spread_tick
 # Called once per tick by `schedule` to process the next spread command.

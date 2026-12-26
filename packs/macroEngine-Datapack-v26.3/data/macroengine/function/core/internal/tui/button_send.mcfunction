@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:core/internal/tui/button_send [INTERNAL, MACRO]
 # Sends one clickable button to @s. The ONLY macro argument is $(fn), which tui/button has already
 # checked with systems/validate/function_id while it was still data. Label and hover text come from

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # RTWrapper generated named-parameter dispatcher for /item.
 # Provide contiguous parameters in this order:
 # action, target_kind, target, slot, modifier, source_kind, source, source_slot, item, count

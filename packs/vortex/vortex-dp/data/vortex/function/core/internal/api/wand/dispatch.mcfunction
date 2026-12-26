@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/wand/dispatch
 # Called as @s. Compare held items with the bind list.
 

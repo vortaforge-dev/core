@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:player/is/flying
 # Checks whether the named player is currently flying (creative/spectator flight or elytra).
 # Params: player

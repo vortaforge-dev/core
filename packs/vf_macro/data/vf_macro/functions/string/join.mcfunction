@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # vf_macro:string/join
 # Input : storage vf_macro:string in.list  (list of plain strings)

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+throw new Error("EOL: proje durduruldu (AI ile yazildi)");
 'use strict';
 
 const fs = require('fs');

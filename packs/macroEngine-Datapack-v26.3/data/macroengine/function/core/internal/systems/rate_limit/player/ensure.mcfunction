@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/rate_limit/player/internal/ensure — Seed player bucket from template [MACRO]
 # Input: $(tpl), $(full)
 # Called only when bucket doesn't exist yet for this player.

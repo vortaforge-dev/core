@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/color/init
 # Called during engine load. Populates the named color lookup table
 # at macroengine:engine color._names for O(1) validate checks.

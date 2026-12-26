@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/item/_custom_data_write [MACRO]
 # Internal - writes custom_data once item_id / item_count are known.
 # 26.3 notes: `item modify entity ... {inline JSON}` is silently ignored, and

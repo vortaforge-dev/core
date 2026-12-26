@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/perm/require_eval  [INTERNAL — macro function]
 # Only ever called by api/perm/require AFTER $(perm) passed systems/validate/safe_name.
 # Do not call directly with unvalidated input.

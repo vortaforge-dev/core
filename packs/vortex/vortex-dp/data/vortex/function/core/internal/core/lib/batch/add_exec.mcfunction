@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/lib/batch/add_exec [MACRO]
 # INPUT: $(id)
 # func or cmd field existence is checked outside the macro,

@@ -9,6 +9,7 @@ is a case that floor got wrong, or a way it could come back.
 Run:  python3 tools/test_check_manifest_parity.py
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import re

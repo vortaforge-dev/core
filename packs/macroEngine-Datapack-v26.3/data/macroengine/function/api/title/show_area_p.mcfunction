@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/title/show_area_p [MACRO]
 # show_p for every player within `radius` blocks of the position the function runs at.
 # Input (macro arg): radius. Storage input as show_p.

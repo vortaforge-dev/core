@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Cancel the currently pending gated action. Anyone can cancel (safety
 # valve in case the requester disconnects) - clears the owner tag from

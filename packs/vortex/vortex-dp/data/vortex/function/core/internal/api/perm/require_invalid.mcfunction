@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/api/perm/require_invalid  [INTERNAL]
 # The permission name failed validation. The raw value is NOT echoed or stored.
 playsound vortex:perm.denied master @s ~ ~ ~ 1 1

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 execute if data storage vf_macro:string parts[0] unless data storage vf_macro:string parts[1] run data modify storage vf_macro:out Command set from storage vf_macro:string parts[0]
 execute if data storage vf_macro:string parts[0] unless data storage vf_macro:string parts[1] run data modify storage vf_macro:in Command set from storage vf_macro:out Command

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/on_eat
 # Binds a function or command to the "eat" event.
 #

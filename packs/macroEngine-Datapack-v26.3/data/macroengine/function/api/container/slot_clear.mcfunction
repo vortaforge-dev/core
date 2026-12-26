@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:api/container/slot_clear
 # Empties one slot.
 # INPUT  macroengine:input x, y, z, slot

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/hook/on_open_chest
 # Binds a function or command to the "open_chest" event.
 #

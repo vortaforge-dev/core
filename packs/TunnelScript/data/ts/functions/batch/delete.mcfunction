@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # EOL entry guard; legacy Minecraft requires each command to be gated.
 # Delete a batch slot (1..9). Input: {slot:1}
 # Requires the tunnelscript.trusted tag, and requires confirmation

@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/player/get/name
 # Resolves the executor's profile name and UUID into vortex:names temp.
 # Uses a short-lived marker armor_stand at the execution position instead of a block,

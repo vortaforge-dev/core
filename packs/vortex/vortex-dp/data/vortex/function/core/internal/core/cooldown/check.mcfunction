@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:core/internal/core/cooldown/check [MACRO]
 data modify storage vortex:output result set value 1b
 

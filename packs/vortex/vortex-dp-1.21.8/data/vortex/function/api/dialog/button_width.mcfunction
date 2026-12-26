@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # vortex:api/dialog/button_width [MACRO]
 # Resize the most recently appended action button; call before show/notice/confirmation.
 $data modify storage vortex:dialog_width args set value {width:$(width)}

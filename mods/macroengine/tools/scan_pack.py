@@ -15,6 +15,7 @@ Usage:
     python3 tools/scan_pack.py <pack-dir> [--json]
 """
 from __future__ import annotations
+raise SystemExit("EOL: proje durduruldu (AI ile yazildi)")
 
 import json
 import re

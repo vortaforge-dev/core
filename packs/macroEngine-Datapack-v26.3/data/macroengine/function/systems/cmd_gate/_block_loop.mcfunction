@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:systems/cmd_gate/_block_loop [INTERNAL]
 # Walks macroengine:cmd_gate tmp.pending once, comparing each entry with
 # tmp.root. String equality is the data-modify trick used by

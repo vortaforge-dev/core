@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # Helper for finish/parts. Expects storage vf_macro:internal page = the page string.
 # If that exact string exists as a key under vf_macro:args, append {key:page},
 # otherwise append {value:page}.

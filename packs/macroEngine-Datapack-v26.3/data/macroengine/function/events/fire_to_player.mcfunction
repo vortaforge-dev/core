@@ -1,3 +1,5 @@
+# EOL: proje durduruldu (AI ile yazildi)
+return 0
 # macroengine:events/fire_to_player [MACRO]
 $execute unless data storage macroengine:engine events.$(event) run return 0
 
